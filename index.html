@@ -3,262 +3,1006 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lissette Delgado-Cruzata, PhD, MPH</title>
-<meta name="description" content="Dr. Lissette Delgado-Cruzata — Associate Professor of Molecular Biology at John Jay College (CUNY). Research on breast cancer risk, epigenetics, and health disparities.">
+<title>Dr. Lissette Delgado-Cruzata · Molecular Epidemiologist & STEM Equity Leader</title>
+<meta name="description" content="Dr. Lissette Delgado-Cruzata, PhD, MPH: Associate Professor of Molecular Biology at John Jay College (CUNY). Epigenetics of breast cancer and chronic disease, international collaboration, and research to expand who gets to do science.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#1b2430; --muted:#5b6675; --line:#e4e0d8;
-    --bg:#fbf9f5; --card:#ffffff;
-    --accent:#0f5e63; --accent-soft:#e3f0ef; --warm:#c2683e;
-    --max:1080px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
-  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2}
-  a{color:var(--accent)}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+:root{
+  --ink:#16202b; --ink-2:#2b3846; --muted:#5d6876; --line:#e6e1d7;
+  --bg:#faf7f1; --paper:#ffffff;
+  --teal:#0e5d62; --teal-2:#137a80; --teal-soft:#e2efee;
+  --clay:#c0623a; --clay-soft:#f6e4da; --gold:#d7a441;
+  --night:#0f1c26;
+  --max:1160px; --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+a{color:var(--teal)}
+img,video{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;font-weight:600;color:var(--clay)}
+.muted{color:var(--muted)}
 
-  /* Nav */
-  header{position:sticky;top:0;z-index:10;background:rgba(251,249,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{font-family:Fraunces,serif;font-weight:600;font-size:1.1rem;text-decoration:none;color:var(--ink)}
-  .links{display:flex;gap:26px;list-style:none}
-  .links a{text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:500}
-  .links a:hover{color:var(--accent)}
-  .menu-btn{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--ink)}
+/* ---------- NAV ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(250,247,241,.9);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{font-family:Fraunces,serif;font-weight:600;font-size:1.08rem;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--clay)}
+.links{display:flex;gap:24px;list-style:none}
+.links a{text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:500;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--clay);transition:width .25s}
+.links a:hover,.links a.active{color:var(--ink)}
+.links a:hover::after,.links a.active::after{width:100%}
+.menu-btn{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--ink)}
 
-  /* Hero */
-  .hero{padding:80px 0 64px;display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
-  .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:600;color:var(--warm);margin-bottom:14px}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:18px}
-  .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin-bottom:28px}
-  .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.93rem;text-decoration:none}
-  .btn.primary{background:var(--accent);color:#fff}
-  .btn.ghost{border:1.5px solid var(--accent);color:var(--accent)}
-  .photo{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(150deg,var(--accent-soft),#f3e6dc);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;text-align:center;padding:20px;overflow:hidden}
-  .photo img{width:100%;height:100%;object-fit:cover}
+/* ---------- HERO ---------- */
+.hero{padding-top:64px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{overflow-wrap:anywhere;font-size:clamp(2.1rem,5.4vw,4rem);margin:14px 0 18px}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--teal)}
+.hero .lead{font-size:1.14rem;color:var(--muted);max-width:33em;margin-bottom:28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;text-decoration:none;transition:transform .2s,box-shadow .2s;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(14,93,98,.18)}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.ghost{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
 
-  /* Sections */
-  section{padding:72px 0;border-top:1px solid var(--line)}
-  .sec-head{margin-bottom:36px}
-  .sec-head h2{font-size:clamp(1.7rem,3.5vw,2.3rem)}
-  .sec-head p{color:var(--muted);margin-top:8px;max-width:40em}
-  .two{display:grid;grid-template-columns:1.5fr 1fr;gap:48px}
-  .facts{list-style:none;border-left:3px solid var(--accent);padding-left:20px}
-  .facts li{margin-bottom:14px}
-  .facts strong{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.collage{position:relative;height:560px}
+.collage .tile{position:absolute;border-radius:var(--r);overflow:hidden;box-shadow:0 20px 50px rgba(22,32,43,.18);background:#ddd}
+.collage .tile img,.collage .tile video{width:100%;height:100%;object-fit:cover}
+.collage .t1{width:62%;height:82%;left:0;top:4%;z-index:2}
+.collage .t2{width:44%;height:46%;right:0;top:0;z-index:1;transform:rotate(2deg)}
+.collage .t3{width:42%;height:42%;right:4%;bottom:0;z-index:3;transform:rotate(-2deg)}
+.collage .badge{position:absolute;left:3%;bottom:2%;z-index:4;background:var(--paper);border-radius:14px;padding:14px 18px;box-shadow:0 12px 30px rgba(22,32,43,.15);max-width:230px}
+.collage .badge b{display:block;font-family:Fraunces,serif;font-size:1.05rem}
+.collage .badge small{color:var(--muted);font-size:.8rem}
+.live{position:absolute;top:12px;left:12px;background:rgba(15,28,38,.7);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.08em;padding:4px 10px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff5a4e;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
-  .card h3{font-size:1.2rem;margin-bottom:10px}
-  .card p{color:var(--muted);font-size:.96rem}
-  .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:28px 0 64px}
+.stat{border-top:2px solid var(--ink);padding-top:14px}
+.stat .num{font-family:Fraunces,serif;font-size:2.4rem;font-weight:600;line-height:1}
+.stat p{font-size:.88rem;color:var(--muted);margin-top:6px}
 
-  .pubs{list-style:none}
-  .pubs li{padding:18px 0;border-bottom:1px solid var(--line)}
-  .pubs .year{font-weight:600;color:var(--warm);font-size:.85rem}
-  .pubs .title{font-weight:600;display:block;margin:2px 0}
-  .pubs .meta{color:var(--muted);font-size:.92rem}
+/* marquee */
+.marquee{overflow:hidden;background:var(--ink);color:#f3efe6;padding:16px 0;white-space:nowrap}
+.marquee .track{display:inline-block;animation:scroll 40s linear infinite}
+.marquee span{font-family:Fraunces,serif;font-style:italic;font-size:1.25rem;margin:0 28px}
+.marquee span.dot{color:var(--gold);font-style:normal;margin:0}
+@keyframes scroll{to{transform:translateX(-50%)}}
 
-  .timeline{list-style:none}
-  .timeline li{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:12px 0}
-  .timeline .yr{font-weight:600;color:var(--accent)}
+/* ---------- SECTIONS ---------- */
+section{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;margin-bottom:44px}
+.sec-num{font-family:Fraunces,serif;font-size:4.2rem;line-height:.85;color:var(--clay);font-weight:400}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.sec-head p{color:var(--muted);margin-top:10px;max-width:44em}
 
-  .contact{background:var(--accent);color:#eaf4f3;border-radius:24px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
-  .contact h2{color:#fff;margin-bottom:10px}
-  .contact a{color:#fff}
-  .contact ul{list-style:none}
-  .contact li{margin-bottom:10px}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pillar{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;text-decoration:none;color:inherit;transition:transform .25s,border-color .25s;display:flex;flex-direction:column}
+.pillar:hover{transform:translateY(-4px);border-color:var(--teal)}
+.pillar .ic{width:44px;height:44px;border-radius:12px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-size:1.3rem;margin-bottom:16px}
+.pillar h3{font-size:1.15rem;margin-bottom:8px}
+.pillar p{font-size:.92rem;color:var(--muted);flex:1}
+.pillar .go{margin-top:14px;font-size:.85rem;font-weight:600;color:var(--teal)}
 
-  .todo{background:#fff4d6;border:1px dashed #d9a521;color:#7a5a00;font-size:.85rem;padding:2px 8px;border-radius:6px}
+/* research tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tab{border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2);padding:10px 18px;border-radius:999px;font:500 .9rem Inter,sans-serif;cursor:pointer;transition:all .2s}
+.tab:hover{border-color:var(--teal)}
+.tab[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.panel{display:none;background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;animation:fade .4s ease}
+.panel.show{display:grid;grid-template-columns:1fr 1.15fr}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.panel .intro{padding:40px;background:linear-gradient(160deg,var(--teal-soft),#f5efe6)}
+.panel .intro h3{font-size:1.7rem;margin:10px 0 14px}
+.panel .intro p{color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:rgba(255,255,255,.75);border:1px solid var(--line);font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:999px;color:var(--ink-2)}
+.panel .lists{padding:36px 40px}
+.panel h4{font-family:Inter,sans-serif;font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 12px}
+.panel h4:not(:first-child){margin-top:28px}
+.pubs{list-style:none}
+.pubs li{padding:14px 0;border-bottom:1px solid var(--line)}
+.pubs li:last-child{border:0}
+.pubs .what{font-weight:600;display:block;line-height:1.4}
+.pubs .cite{font-size:.86rem;color:var(--muted)}
+.pubs .cite a{font-weight:600;text-decoration:none;white-space:nowrap}
+.yr{display:inline-block;font-size:.74rem;font-weight:700;color:var(--clay);background:var(--clay-soft);padding:2px 8px;border-radius:6px;margin-right:6px}
+.add{border:1.5px dashed #cfc6b6;border-radius:12px;padding:12px 16px;color:var(--muted);font-size:.86rem;margin-top:10px}
 
-  footer{padding:40px 0;color:var(--muted);font-size:.85rem;text-align:center}
+/* global */
+#global{background:var(--night);color:#e9eef1;position:relative;overflow:hidden}
+#global .sec-head p{color:#a9b6bf}
+#global .sec-num{color:var(--gold)}
+.globe-wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.mapbox{position:relative;border-radius:24px;background:radial-gradient(ellipse at 40% 40%,#18303f,#0b161e 70%);border:1px solid #20323f;overflow:hidden}
+.mapbox svg{width:100%;height:auto;display:block}
+.arc{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:6 7;opacity:.85;animation:dash 30s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-600}}
+.pin{cursor:pointer}
+.pin circle.halo{fill:var(--gold);opacity:.25;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.4);opacity:0}}
+.pin text{fill:#e9eef1;font:600 15px Inter,sans-serif}
+.pin text.sub{fill:#93a4b0;font-weight:400;font-size:12px}
+.places{display:grid;gap:14px}
+.place{border:1px solid #23394a;border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.03);transition:border-color .25s,background .25s;cursor:pointer}
+.place:hover,.place.on{border-color:var(--gold);background:rgba(215,164,65,.08)}
+.place .where{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.place h3{font-size:1.2rem;margin:4px 0 6px;color:#fff}
+.place p{font-size:.92rem;color:#b5c2cb}
+.quote{margin-top:48px;border-left:3px solid var(--gold);padding:6px 0 6px 24px;font-family:Fraunces,serif;font-style:italic;font-size:1.45rem;color:#fff;max-width:38em}
+.quote small{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:.85rem;color:#93a4b0;margin-top:10px}
 
-  @media (max-width:820px){
-    .links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
-    .links.open{display:flex}
-    .links a{display:block;padding:14px 24px}
-    .menu-btn{display:block}
-    .hero,.two,.contact{grid-template-columns:1fr}
-    .hero{padding-top:48px;gap:32px}
-    .photo{max-width:320px}
-    .contact{padding:32px}
-    section{padding:56px 0}
-  }
+/* equity */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:transform .25s}
+.card:hover{transform:translateY(-3px)}
+.card .tag{display:inline-block;background:var(--teal-soft);color:var(--teal);font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:14px;letter-spacing:.02em}
+.card .tag.clay{background:var(--clay-soft);color:var(--clay)}
+.card h3{font-size:1.35rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.96rem}
+.card .big{font-family:Fraunces,serif;font-size:2.6rem;color:var(--teal);line-height:1;margin:16px 0 4px}
+.feature{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:0;padding:0;overflow:hidden}
+.feature .txt{padding:36px}
+.feature .vid{position:relative;min-height:320px;background:#000}
+.feature .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent,rgba(0,0,0,.35));border:0;cursor:pointer;color:#fff}
+.play span{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--teal);display:grid;place-items:center;font-size:1.6rem;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .2s}
+.play:hover span{transform:scale(1.08)}
+.play.hidden{display:none}
+.cap{position:absolute;left:16px;bottom:14px;color:#fff;font-size:.82rem;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+.talks{list-style:none;margin-top:14px}
+.talks li{padding:10px 0;border-top:1px solid var(--line);font-size:.93rem}
+
+/* students */
+.phd{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}
+.phd span{font-family:Fraunces,serif;font-size:1.25rem;padding:10px 20px;border-radius:999px;background:var(--paper);border:1px solid var(--line);transition:all .25s}
+.phd span:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.story{background:var(--paper);border-radius:var(--r);padding:26px;border:1px solid var(--line);position:relative}
+.story::before{content:"“";position:absolute;top:6px;right:20px;font-family:Fraunces,serif;font-size:4rem;color:var(--clay-soft);line-height:1}
+.story h4{font-size:1.1rem;margin-bottom:8px}
+.story p{font-size:.92rem;color:var(--muted)}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
+.course{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.course code{font:700 .76rem Inter,sans-serif;color:var(--clay);letter-spacing:.06em}
+.course div{font-weight:600;margin-top:2px;font-size:.95rem}
+.course small{color:var(--muted)}
+
+/* gallery */
+#gallery{background:#f2ede3}
+.masonry{columns:3 280px;column-gap:16px}
+.m{break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;background:#ddd}
+.m img,.m video{width:100%;height:auto;transition:transform .5s}
+.m:hover img,.m:hover video{transform:scale(1.03)}
+.m .lbl{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:.83rem;font-weight:500}
+.m.ph{cursor:default;background:repeating-linear-gradient(45deg,#ebe4d6,#ebe4d6 12px,#e5ddcd 12px,#e5ddcd 24px);display:grid;place-items:center;text-align:center;color:#8a7c64;font-size:.86rem;padding:30px;border:1.5px dashed #cdbfa5}
+.m.ph b{display:block;font-family:Fraunces,serif;font-size:1.05rem;color:#6f6250;margin-bottom:4px}
+.lightbox{position:fixed;inset:0;background:rgba(10,16,22,.92);display:none;place-items:center;z-index:100;padding:24px}
+.lightbox.open{display:grid}
+.lightbox img,.lightbox video{max-height:86vh;max-width:92vw;border-radius:12px}
+.lightbox button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
+
+/* leadership */
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.timeline{list-style:none;position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 24px}
+.timeline li::before{content:"";position:absolute;left:-28px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.timeline li.hl::before{border-color:var(--clay);background:var(--clay)}
+.timeline .when{font-size:.78rem;font-weight:700;color:var(--clay);letter-spacing:.05em}
+.timeline b{display:block;font-size:1rem;margin:2px 0}
+.timeline p{font-size:.9rem;color:var(--muted)}
+.roles{display:grid;gap:14px}
+.role{display:grid;grid-template-columns:46px 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.role .ic{width:46px;height:46px;border-radius:12px;background:var(--clay-soft);color:var(--clay);display:grid;place-items:center;font-size:1.2rem}
+.role b{display:block}
+.role span{font-size:.9rem;color:var(--muted)}
+
+/* talks / media */
+.yt{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--teal),var(--night));display:grid;place-items:center;color:#fff;text-align:center;cursor:pointer}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt .inner{padding:30px}
+.yt .inner h3{font-size:1.5rem;margin:14px 0 6px}
+.yt .inner p{color:#cfe1e2;font-size:.9rem}
+
+/* contact */
+.contact{background:var(--teal);color:#e6f2f1;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;border:60px solid rgba(255,255,255,.06)}
+.contact h2{color:#fff;font-size:2.4rem;margin-bottom:12px}
+.contact a{color:#fff}
+.contact ul{list-style:none;position:relative;z-index:1}
+.contact li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:.95rem}
+.contact li small{display:block;color:#a7cfcc;font-size:.74rem;text-transform:uppercase;letter-spacing:.1em}
+
+footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* responsive */
+@media (max-width:980px){
+  .pillars{grid-template-columns:1fr 1fr}
+  .panel.show,.globe-wrap,.lead-grid,.feature{grid-template-columns:1fr}
+  .stories{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 0}
+  .links.open{display:flex}
+  .links a{display:block;padding:12px 24px}
+  .menu-btn{display:block}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:36px;gap:36px}
+  .pin text{font-size:26px}.pin text.sub{display:none}
+  .collage{height:440px}
+  .stats{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr;gap:6px}
+  .sec-num{font-size:3rem}
+  section{padding:68px 0}
+  .panel .intro,.panel .lists{padding:28px}
+  .contact{grid-template-columns:1fr;padding:34px}
+  .feature .vid{min-height:240px}
+}
+@media (max-width:480px){
+  .pillars{grid-template-columns:1fr}
+  .collage{height:380px}
+  .collage .badge{left:auto;right:0;bottom:-4%}
+}
+
+/* ---------- v2 additions ---------- */
+.collage .tile img{object-position:center 30%}
+/* journey */
+#journey{padding:80px 0;background:#f2ede3}
+.journey{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;scrollbar-width:thin}
+.jstep{flex:0 0 250px;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.jstep::before{content:"";position:absolute;top:-1px;left:22px;right:22px;height:3px;background:var(--teal);border-radius:0 0 3px 3px}
+.jstep.hl::before{background:var(--clay)}
+.jstep .when{font-family:Fraunces,serif;font-size:1.5rem;color:var(--teal);line-height:1}
+.jstep.hl .when{color:var(--clay)}
+.jstep b{display:block;margin:10px 0 4px;font-size:.98rem;line-height:1.35}
+.jstep p{font-size:.86rem;color:var(--muted)}
+.jnav{display:flex;gap:8px;justify-content:flex-end;margin-top:-8px}
+.jnav button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-size:1.1rem;cursor:pointer}
+.jnav button:hover{background:var(--ink);color:#fff}
+
+/* research panel v2 */
+.fund{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.fund div{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.84rem}
+.fund div b{color:var(--teal)}
+.pres{list-style:none}
+.pres li{padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.45}
+.pres li:last-child{border:0}
+.pres .k{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-right:6px;background:var(--teal-soft);color:var(--teal)}
+.pres .k.inv{background:var(--clay-soft);color:var(--clay)}
+.pres .k.st{background:#efe8f6;color:#6b4a94}
+.pres small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.seepubs{margin-top:22px;background:none;border:1.5px solid var(--teal);color:var(--teal);padding:10px 18px;border-radius:999px;font:600 .88rem Inter,sans-serif;cursor:pointer}
+.seepubs:hover{background:var(--teal);color:#fff}
+
+/* publication explorer */
+#publications{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ptools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.ptools input{flex:1 1 240px;padding:11px 16px;border:1.5px solid var(--line);border-radius:999px;font:400 .95rem Inter,sans-serif;background:var(--bg)}
+.ptools input:focus{outline:none;border-color:var(--teal)}
+.pf{border:1.5px solid var(--line);background:var(--bg);padding:8px 14px;border-radius:999px;font:500 .84rem Inter,sans-serif;cursor:pointer;color:var(--ink-2)}
+.pf.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pcount{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.plist{list-style:none}
+.plist li{display:grid;grid-template-columns:84px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);animation:fade .35s ease}
+.plist .y{font-family:Fraunces,serif;font-size:1.4rem;color:var(--clay);line-height:1.1}
+.plist .y small{display:block;font-family:Inter,sans-serif;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.plist .t{font-weight:600;line-height:1.4}
+.plist .a{font-size:.86rem;color:var(--muted);margin-top:4px}
+.plist .a b{color:var(--ink)}
+.plist .tg{display:inline-block;font-size:.7rem;font-weight:600;color:var(--teal);background:var(--teal-soft);padding:2px 8px;border-radius:999px;margin:6px 6px 0 0}
+.plist a.go{font-size:.82rem;font-weight:600;text-decoration:none;margin-left:6px}
+.more{display:block;margin:22px auto 0;background:var(--ink);color:#fff;border:0;padding:12px 24px;border-radius:999px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+
+/* students v2 */
+.alumni{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.alum{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.alum .dest{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--clay)}
+.alum h4{font-size:1.1rem;margin:6px 0}
+.alum p{font-size:.88rem;color:var(--muted);flex:1}
+.alum .aw{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.alum .aw span{font-size:.72rem;font-weight:600;background:#fbf3dc;color:#8a6414;padding:3px 9px;border-radius:999px}
+.progs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.progs span{font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--paper);padding:7px 14px;border-radius:999px}
+.photo-band{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:40px}
+.photo-band figure{position:relative;border-radius:20px;overflow:hidden;cursor:zoom-in}
+.photo-band img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.photo-band figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:.86rem}
+
+/* equity timeline */
+.etl{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:8px 0 40px;position:relative}
+.etl::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line)}
+.etl div{position:relative;padding:34px 12px 0 0}
+.etl div::before{content:"";position:absolute;top:8px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.etl div.hl::before{background:var(--clay);border-color:var(--clay)}
+.etl b{display:block;font-family:Fraunces,serif;font-size:1.2rem;color:var(--teal)}
+.etl span{font-size:.84rem;color:var(--muted);display:block;line-height:1.4}
+
+/* award band */
+.award{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;overflow:hidden;background:var(--night);color:#e9eef1;margin-bottom:56px}
+.award .imgs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;min-height:420px}
+.award .imgs img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.award .imgs img:first-child{grid-row:1/3}
+.award .txt{padding:44px}
+.award .txt h3{font-size:2rem;color:#fff;margin:12px 0}
+.award .txt p{color:#b5c2cb}
+.award .eyebrow{color:var(--gold)}
+
+/* video duo */
+.vduo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.vduo .meta{margin-top:14px}
+.vduo .meta b{font-family:Fraunces,serif;font-size:1.2rem;display:block}
+.vduo .meta span{font-size:.88rem;color:var(--muted)}
+
+.lists2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.mini{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+.mini h4{font-family:Inter,sans-serif;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.mini ul{list-style:none}
+.mini li{font-size:.9rem;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mini li:last-child{border:0}
+
+@media (max-width:980px){
+  .alumni{grid-template-columns:1fr 1fr}
+  .award,.vduo,.photo-band,.lists2{grid-template-columns:1fr}
+  .etl{grid-template-columns:1fr 1fr 1fr;row-gap:20px}
+  .etl::before{display:none}
+}
+@media (max-width:600px){
+  .alumni{grid-template-columns:1fr}
+  .etl{grid-template-columns:1fr 1fr}
+  .award .txt{padding:28px}
+  .award .imgs{min-height:300px}
+  .plist li{grid-template-columns:60px 1fr;gap:12px}
+}
 </style>
 </head>
 <body>
-
-<header>
+<header id="hdr">
   <div class="wrap nav">
-    <a href="#top" class="brand">L. Delgado-Cruzata</a>
-    <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
-    <ul class="links" onclick="this.classList.remove('open')">
-      <li><a href="#about">About</a></li>
+    <a href="#top" class="brand">L. Delgado-Cruzata<span>.</span></a>
+    <button class="menu-btn" aria-label="Open menu" id="menuBtn">☰</button>
+    <ul class="links" id="links">
       <li><a href="#research">Research</a></li>
+      <li><a href="#global">Global</a></li>
       <li><a href="#publications">Publications</a></li>
-      <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#mentoring">Mentoring</a></li>
+      <li><a href="#equity">STEM Equity</a></li>
+      <li><a href="#students">Students</a></li>
+      <li><a href="#gallery">In Action</a></li>
+      <li><a href="#leadership">Leadership</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO -->
-  <div class="wrap hero">
-    <div>
-      <p class="eyebrow">Molecular Biology · Cancer Epidemiology · Health Equity</p>
-      <h1>Lissette Delgado-Cruzata, PhD, MPH</h1>
-      <p class="lead">Associate Professor of Molecular Biology at John Jay College of Criminal Justice (CUNY) and Fulbright Scholar, studying who is at higher risk of breast cancer, and why outcomes differ for Latina, Black, and Brown women.</p>
-      <div class="btns">
-        <a class="btn primary" href="#research">Explore research</a>
-        <a class="btn ghost" href="cv.pdf">Download CV</a>
-      </div>
+
+<!-- ================= HERO ================= -->
+<div class="wrap hero">
+  <div class="rv">
+    <p class="eyebrow">Molecular Epidemiology · Health Equity · STEM Mentorship</p>
+    <h1>Lissette Delgado&#8209;Cruzata, <em>PhD, MPH</em></h1>
+    <p class="lead">Associate Professor of Molecular Biology at John Jay College of Criminal Justice (CUNY). She studies how epigenetic marks connect ancestry, environment and lifestyle to cancer and chronic disease, and she builds programs that widen who gets to do that science.</p>
+    <div class="btns">
+      <a class="btn primary" href="#research">Explore her research →</a>
+      <a class="btn ghost" href="#publications">Publications</a>
     </div>
-    <!-- Replace with: <img src="headshot.jpg" alt="Dr. Lissette Delgado-Cruzata"> -->
-    <div class="photo">Headshot goes here<br>(save as headshot.jpg)</div>
   </div>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="wrap two">
+  <div class="collage rv" aria-label="Photos and video of Dr. Delgado-Cruzata">
+    <div class="tile t1">
+      <video src="media/hero-loop.mp4" poster="media/hero-loop.jpg" autoplay muted loop playsinline></video>
+      <span class="live">VOICES FACULTY MEETING</span>
+    </div>
+    <div class="tile t2"><img src="media/reunion/podium-speaking.jpg" alt="Dr. Delgado-Cruzata speaking at the 2026 Alumni Reunion"></div>
+    <div class="tile t3"><img src="media/reunion/award-with-student.jpg" alt="Dr. Delgado-Cruzata with a student at the award ceremony" style="object-position:center 20%"></div>
+    <div class="badge"><b>2026 Distinguished Faculty Award</b><small>John Jay College Alumni Association</small></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats rv">
+    <div class="stat"><div class="num">$<span data-count="500">500</span>K</div><p>NSF grant she has led as PI since 2024 to help students finish STEM degrees</p></div>
+    <div class="stat"><div class="num"><span data-count="20">20</span>+</div><p>Peer-reviewed papers in epigenetics, cancer and chronic disease</p></div>
+    <div class="stat"><div class="num">~<span data-count="30">30</span>/yr</div><p>First-year women in science mentored through her peer program since 2020</p></div>
+    <div class="stat"><div class="num">2021–22</div><p>Fulbright Scholar at Brazil's National Cancer Institute</p></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>DNA methylation</span><span class="dot">✦</span><span>Breast cancer disparities</span><span class="dot">✦</span><span>Genetic ancestry</span><span class="dot">✦</span><span>Rheumatoid arthritis</span><span class="dot">✦</span><span>Peer mentoring</span><span class="dot">✦</span><span>Culturally affirming teaching</span><span class="dot">✦</span><span>Havana → New York → Rio de Janeiro</span><span class="dot">✦</span>
+  <span>DNA methylation</span><span class="dot">✦</span><span>Breast cancer disparities</span><span class="dot">✦</span><span>Genetic ancestry</span><span class="dot">✦</span><span>Rheumatoid arthritis</span><span class="dot">✦</span><span>Peer mentoring</span><span class="dot">✦</span><span>Culturally affirming teaching</span><span class="dot">✦</span><span>Havana → New York → Rio de Janeiro</span><span class="dot">✦</span>
+</div></div>
+
+<!-- ================= PILLARS ================= -->
+<section style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="pillars">
+      <a class="pillar rv" href="#research"><div class="ic">🧬</div><h3>Cancer & chronic disease</h3><p>Epigenetic biomarkers of breast cancer, rheumatoid arthritis and other diseases in minority populations.</p><span class="go">Research →</span></a>
+      <a class="pillar rv" href="#global"><div class="ic">🌎</div><h3>International collaboration</h3><p>Partnerships in Brazil and Serbia, and a career that began in Havana.</p><span class="go">Global work →</span></a>
+      <a class="pillar rv" href="#equity"><div class="ic">🔬</div><h3>Women & minorities in science</h3><p>Over a decade of funded work on who enters science and who stays.</p><span class="go">STEM equity →</span></a>
+      <a class="pillar rv" href="#leadership"><div class="ic">🏛️</div><h3>Leadership & service</h3><p>VOICES, FEMMS, college governance, peer review and service to her field.</p><span class="go">Leadership →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">✦</div>
       <div>
-        <div class="sec-head"><h2>About</h2></div>
-        <p>Dr. Delgado-Cruzata is Associate Professor of Molecular Biology in the Department of Sciences at John Jay College. She earned her B.S. in Biochemistry at the University of Havana and her PhD at Columbia University's Mailman School of Public Health, where she also completed a fellowship in the Cancer Epidemiology Program.</p>
-        <p style="margin-top:14px"><span class="todo">TODO: paste her preferred long bio here</span></p>
-      </div>
-      <ul class="facts">
-        <li><strong>Position</strong>Associate Professor, Department of Sciences, John Jay College (CUNY)</li>
-        <li><strong>Education</strong>PhD, Columbia University Mailman School of Public Health<br>B.S. Biochemistry, University of Havana</li>
-        <li><strong>Honors</strong>Fulbright Scholar · NSF HSI STEM grant</li>
-        <li><strong>Languages</strong><span class="todo">TODO</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- RESEARCH -->
-  <section id="research">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Research</h2>
-        <p>Her lab combines molecular biology and epidemiology to understand breast cancer risk and the disparities in who survives it.</p>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Fulbright · Brazil</span>
-          <h3>Breast cancer in Black and Brown Brazilian women</h3>
-          <p>Fieldwork with Brazil's National Cancer Institute (INCA) in Rio de Janeiro on health outcomes and disparities, including a rise in breast cancer among women in their 20s and 30s.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Health disparities</span>
-          <h3>Breast cancer among Latinas</h3>
-          <p>Why Latinas in the U.S. are diagnosed with breast cancer less often than other groups yet are more likely to die from it.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Molecular epidemiology</span>
-          <h3><span class="todo">TODO: third project</span></h3>
-          <p>e.g., epigenetic markers of cancer risk, or her forensic and collaborative work. Replace with her own description.</p>
-        </div>
+        <h2>From the bench in Havana to a lab of her own</h2>
+        <p>Her path through yeast genetics, molecular epidemiology and her own research program at John Jay. Swipe or use the arrows.</p>
       </div>
     </div>
-  </section>
-
-  <!-- PUBLICATIONS -->
-  <section id="publications">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Selected Publications</h2>
-        <p>Full list on <a href="#" class="todo">Google Scholar</a> · <a href="#" class="todo">PubMed</a></p>
-      </div>
-      <ul class="pubs">
-        <!-- Copy this block for each publication -->
-        <li>
-          <span class="year">YEAR</span>
-          <a class="title" href="#">Publication title</a>
-          <span class="meta">Authors (<b>Delgado-Cruzata L</b>). <i>Journal Name</i>, vol(issue), pages.</span>
-        </li>
-        <li>
-          <span class="year">YEAR</span>
-          <a class="title" href="#">Publication title</a>
-          <span class="meta">Authors (<b>Delgado-Cruzata L</b>). <i>Journal Name</i>, vol(issue), pages.</span>
-        </li>
-        <li>
-          <span class="year">YEAR</span>
-          <a class="title" href="#">Publication title</a>
-          <span class="meta">Authors (<b>Delgado-Cruzata L</b>). <i>Journal Name</i>, vol(issue), pages.</span>
-        </li>
-      </ul>
+    <div class="journey rv" id="journeyTrack">
+      <div class="jstep"><div class="when">1992</div><b>B.Sc. in Biochemistry</b><p>University of Havana, Cuba</p></div>
+      <div class="jstep"><div class="when">1992–96</div><b>Researcher</b><p>National Center for Scientific Research, Havana</p></div>
+      <div class="jstep"><div class="when">1997–2002</div><b>Senior Laboratory Technician</b><p>Departments of Genetics & Development and Microbiology, Columbia University</p></div>
+      <div class="jstep"><div class="when">2003</div><b>MPH, Environmental Health Sciences</b><p>Mailman School of Public Health, Columbia</p></div>
+      <div class="jstep"><div class="when">2007</div><b>PhD</b><p>Columbia University. Her early genetics work on DNA repair in yeast appeared in <i>Mol Cell Biol</i>, <i>EMBO J</i> and <i>Nucleic Acids Research</i></p></div>
+      <div class="jstep"><div class="when">2007–12</div><b>Postdoc & Cancer Epidemiology Fellow</b><p>Columbia, with NIH minority supplement support for breast cancer epigenetics</p></div>
+      <div class="jstep"><div class="when">2010–13</div><b>Adjunct Assistant Professor</b><p>CUNY, Albert Einstein College of Medicine and NYU</p></div>
+      <div class="jstep hl"><div class="when">2013</div><b>Joins John Jay College</b><p>Department of Sciences, where she builds her own lab and helps shape the Cell & Molecular Biology major</p></div>
+      <div class="jstep"><div class="when">2018–21</div><b>NIH SC2 Principal Investigator</b><p>DNA methylation biomarkers and ancestry in breast cancer in Hispanic women</p></div>
+      <div class="jstep hl"><div class="when">2021–22</div><b>Fulbright Scholar</b><p>National Cancer Institute (INCA), Rio de Janeiro</p></div>
+      <div class="jstep"><div class="when">2024</div><b>NSF HSI Principal Investigator</b><p>~$500K to improve STEM retention and degree completion</p></div>
+      <div class="jstep hl"><div class="when">2026</div><b>Distinguished Faculty Award</b><p>John Jay College Alumni Association, presented October 27, 2026</p></div>
     </div>
-  </section>
+    <div class="jnav"><button aria-label="Scroll back" data-dir="-1">←</button><button aria-label="Scroll forward" data-dir="1">→</button></div>
+  </div>
+</section>
 
-  <!-- TEACHING -->
-  <section id="teaching">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Teaching</h2>
-        <p>Rethinking how foundational science is taught, including an NSF HSI STEM–funded project on anti-racist approaches to introductory science courses.</p>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">AFR/SCI 252</span>
-          <h3>Race and Science</h3>
-          <p>An interdisciplinary course on the sociological and biological dimensions of race, co-taught with Africana Studies.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Course code</span>
-          <h3><span class="todo">TODO: course</span></h3>
-          <p>Short description.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Course code</span>
-          <h3><span class="todo">TODO: course</span></h3>
-          <p>Short description.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MENTORING -->
-  <section id="mentoring">
-    <div class="wrap two">
+<!-- ================= 01 RESEARCH ================= -->
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">01</div>
       <div>
-        <div class="sec-head"><h2>Mentoring & Programs</h2></div>
-        <p>She mentors undergraduate researchers in her lab and co-directs <b>FEMMS</b> (Female Empowerment through Mentoring Minorities in STEM), which pairs first-year science students with senior peer mentors.</p>
-        <p style="margin-top:14px"><span class="todo">TODO: VOICES and other programs, plus student achievements</span></p>
+        <h2>Research in cancer & chronic disease</h2>
+        <p>She began in basic yeast genetics and moved into population studies of disease. Her lab studies epigenetic biomarkers, especially DNA methylation and microRNAs, and how they relate to lifestyle, behavior and ancestry, with the goal of reducing health disparities.</p>
       </div>
-      <ul class="timeline">
-        <li><span class="yr">YEAR</span><span>Milestone, award, or student achievement</span></li>
-        <li><span class="yr">YEAR</span><span>Milestone, award, or student achievement</span></li>
-        <li><span class="yr">YEAR</span><span>Milestone, award, or student achievement</span></li>
-      </ul>
     </div>
-  </section>
 
-  <!-- CONTACT -->
-  <section id="contact" style="border-top:0">
-    <div class="wrap">
-      <div class="contact">
-        <div>
-          <h2>Get in touch</h2>
-          <p>For research collaborations, student inquiries, or speaking requests.</p>
+    <div class="tabs rv" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-panel="p1">Breast cancer & ancestry</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p2">Rheumatoid arthritis</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p3">Cancer cell biology</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p4">Liver, prostate & brain cancers</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p5">Lifestyle, environment & behavior</button>
+    </div>
+
+    <!-- Panel 1 -->
+    <div class="panel show" id="p1" role="tabpanel">
+      <div class="intro">
+        <span class="eyebrow">NIH · Fulbright · PSC-CUNY funded</span>
+        <h3>Why do Latina and Black women die more often from breast cancer?</h3>
+        <p>In the U.S., Latinas are diagnosed with breast cancer less often than other groups yet are more likely to die from it. Her current work tests whether DNA methylation biomarkers, read alongside genetic ancestry, help explain breast cancer mortality among Hispanic women in New York and Black and Brown women in Brazil. This builds on a decade of work with the New York site of the Breast Cancer Family Registry on methylation, DNA repair and family history of the disease.</p>
+        <div class="fund">
+          <div><b>NIH SC2 GM130476</b> · PI, 2018–21 · DNA methylation biomarkers and ancestry in breast cancer in Hispanic women</div>
+          <div><b>Fulbright</b> · 2021–22 · INCA, Rio de Janeiro</div>
+          <div><b>PSC-CUNY</b> Cycles 47–49 · PI, 2016–19 · breast cancer risk and epigenetic markers in New York Latinas</div>
+          <div><b>ASCB Visiting Professor Program</b> · 2016–18 · DNMT1 in breast cancer cells</div>
         </div>
-        <ul>
-          <li>✉ <a href="mailto:EMAIL" class="todo">email@jjay.cuny.edu</a></li>
-          <li>📍 Department of Sciences, John Jay College, 524 W 59th St, New York, NY</li>
-          <li>🔗 <a href="#">Faculty page</a> · <a href="#">Google Scholar</a> · <a href="#">ORCID</a></li>
+      </div>
+      <div class="lists">
+        <h4>Presentations</h4>
+        <ul class="pres">
+          <li><span class="k">AACR 2024</span>Hypermethylation of SOX17 is an important epigenetic mark in Afro-Brazilian breast cancers<small>With INCA collaborators, <i>Cancer Research</i> 84(6 Suppl):5207</small></li>
+          <li><span class="k">AACR 2017</span>DNMT1 expression in peripheral mononuclear cells is associated with increased breast cancer risk</li>
+          <li><span class="k">ASCB 2016</span>DNA methylation, DNMT1 and breast cancer cells</li>
+          <li><span class="k inv">Invited</span>DNA methylation, an epigenetic modification, and breast cancer risk<small>Queensborough Community College, 2015</small></li>
+          <li><span class="k">2015</span>Ethnic differences in global DNA methylation and extent of breast cancer family history in unaffected women<small>Health Equity Symposium, Hunter College</small></li>
+          <li><span class="k inv">Invited</span>Family history of breast cancer and global DNA methylation biomarker levels in blood<small>New Investigators Workshop, American Society of Preventive Oncology, 2012</small></li>
+          <li><span class="k">Keystone 2011</span>Genomic blood DNA methylation levels and breast cancer risk in discordant sisters<small>Environmental Epigenomics and Disease Susceptibility</small></li>
+        </ul>
+        <button class="seepubs" data-filter="bc">See breast cancer papers →</button>
+      </div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="panel" id="p2" role="tabpanel">
+      <div class="intro">
+        <span class="eyebrow">ERA Study · Principal Investigator</span>
+        <h3>Epigenetic signatures of rheumatoid arthritis</h3>
+        <p>Through the Epigenetics of Rheumatoid Arthritis (ERA) study, which she leads as PI, her team looks for epigenetic biomarkers of rheumatoid arthritis in minority populations. They measure methylation of the DUSP22 gene promoter in cell-free DNA from blood plasma, a minimally invasive approach, and link it to joint damage, neuropathic pain and treatment. Many co-authors are John Jay undergraduates.</p>
+        <div class="chips"><span class="chip">Cell-free DNA</span><span class="chip">DUSP22</span><span class="chip">Methotrexate</span><span class="chip">Hispanic patients</span><span class="chip">Student co-authors</span></div>
+      </div>
+      <div class="lists">
+        <h4>Presentations</h4>
+        <ul class="pres">
+          <li><span class="k inv">Invited</span>Epigenetics and autoimmune diseases<small>Rheumatology Grand Rounds, SUNY Downstate Medical School, 2019</small></li>
+          <li><span class="k st">Student-led</span>miRNA associations with serotype in rheumatoid arthritis in Hispanic individuals<small>New York State Rheumatology Society, 2019</small></li>
+          <li><span class="k">ACR 2018</span>DNA methylation of the DUSP22 gene promoter in plasma of patients with seropositive and seronegative rheumatoid arthritis<small>American College of Rheumatology Annual Meeting</small></li>
+          <li><span class="k st">Student-led</span>Effect of methotrexate on DUSP22 promoter methylation<small>SACNAS 2018 · Best Undergraduate Research Poster, John Jay 2019</small></li>
+          <li><span class="k st">Student-led</span>Methotrexate regulates the STAT3–IL6 signaling pathway in RA by epigenetic mechanisms<small>Westchester Undergraduate Research Conference, 2018</small></li>
+        </ul>
+        <button class="seepubs" data-filter="ra">See rheumatoid arthritis papers →</button>
+      </div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="panel" id="p3" role="tabpanel">
+      <div class="intro">
+        <span class="eyebrow">Interdisciplinary · John Jay × Hostos</span>
+        <h3>DNA methyltransferases, microRNAs and new drugs</h3>
+        <p>In breast cancer cell lines, her lab studies how the methylation enzymes DNMT1 and DNMT3B and the BRCA1 gene regulate microRNAs. With chemists at John Jay and Hostos Community College, it also tests how mitomycin chemotherapy drugs and green-tea catechins change microRNA levels.</p>
+        <div class="chips"><span class="chip">DNMT1 / DNMT3B</span><span class="chip">BRCA1</span><span class="chip">microRNAs</span><span class="chip">Mitomycins</span><span class="chip">EGCG</span></div>
+      </div>
+      <div class="lists">
+        <h4>Presentations</h4>
+        <ul class="pres">
+          <li><span class="k">ASCB 2018</span>DNMT1 and DNMT3B regulation of miRNA expression in breast cancer</li>
+          <li><span class="k">ASCB 2017</span>BRCA1 regulation of miRNA expression in breast cancer</li>
+          <li><span class="k st">Student-led</span>Epigallocatechin-3-gallate regulates BRCA1 expression in triple-negative breast cancer<small>ASCB 2017</small></li>
+          <li><span class="k st">Student-led</span>Investigating the epigenetic regulation of BRCA1<small>ASCB 2017 · Special Recognition, Undergraduate Research Presentation</small></li>
+          <li><span class="k st">Student-led</span>Effect of mitomycin C on MAPK1 gene expression in cancer cells<small>NYC Science & Engineering Fair 2019 · Third Place, Molecular Biology</small></li>
+        </ul>
+        <button class="seepubs" data-filter="cell">See cancer cell biology papers →</button>
+      </div>
+    </div>
+
+    <!-- Panel 4 -->
+    <div class="panel" id="p4" role="tabpanel">
+      <div class="intro">
+        <span class="eyebrow">Collaborative studies</span>
+        <h3>Methylation across other cancers</h3>
+        <p>Collaborative work on DNA methylation in hepatocellular (liver) carcinoma, including the TET enzymes and the 5-methyl- and 5-hydroxymethyl-cytosine marks, along with methylation changes that track with tumor stage in prostate cancer and genome-wide profiling of glioblastoma.</p>
+        <div class="chips"><span class="chip">Hepatocellular carcinoma</span><span class="chip">TET enzymes</span><span class="chip">Prostate cancer</span><span class="chip">Glioblastoma</span></div>
+      </div>
+      <div class="lists">
+        <h4>Presentations</h4>
+        <ul class="pres">
+          <li><span class="k">AACR 2016</span>DNA methylation of TET genes and 5mC / 5hmC levels in hepatocellular carcinoma</li>
+          <li><span class="k st">Student-led</span>Inhibition of TET proteins in liver cancer cells<small>AACR 2016</small></li>
+          <li><span class="k">AACR 2015</span>Levels of 5-methyl-cytosine and 5-hydroxymethyl-cytosine in hepatocellular carcinoma prognosis</li>
+          <li><span class="k">AACR 2011</span>DNA methylation in hepatocellular carcinoma</li>
+          <li><span class="k">2010</span>DNA methylation in prostate cancer<small>The Future of Molecular Epidemiology</small></li>
+        </ul>
+        <button class="seepubs" data-filter="onc">See these papers →</button>
+      </div>
+    </div>
+
+    <!-- Panel 5 -->
+    <div class="panel" id="p5" role="tabpanel">
+      <div class="intro">
+        <span class="eyebrow">Epidemiology · Twins · Diet</span>
+        <h3>How life leaves marks on the genome</h3>
+        <p>Studies of how diet, weight loss, prenatal famine exposure and other risk factors relate to DNA methylation in blood. Methods work on measuring methylation reliably. Twin studies with collaborators in Serbia on methylation, personality and impulsivity, and on telling identical twins apart, a question with forensic uses.</p>
+        <div class="chips"><span class="chip">Prenatal nutrition</span><span class="chip">Weight loss</span><span class="chip">Monozygotic twins</span><span class="chip">Forensic epigenetics</span></div>
+      </div>
+      <div class="lists">
+        <h4>Presentations</h4>
+        <ul class="pres">
+          <li><span class="k st">MS thesis 2025</span>A MethylQuant assay to discriminate monozygotic twins<small>Forensic Science MS thesis she advised; reported 100% discrimination of twin pairs</small></li>
+          <li><span class="k">AACR 2012</span>Effects of lifestyle modifications on global DNA methylation in minority breast cancer survivors</li>
+          <li><span class="k inv">Invited</span>Demographic and lifestyle factors affecting genomic DNA methylation biomarker levels<small>Epigenetics Workshop, International Society of Environmental Epidemiology, 2011</small></li>
+        </ul>
+        <button class="seepubs" data-filter="env">See these papers →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01A GLOBAL ================= -->
+<section id="global">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">1A</div>
+      <div>
+        <h2 style="color:#fff">International collaborations</h2>
+        <p>Her questions about ancestry and disparities reach beyond U.S. borders. Tap a location to see what happens there.</p>
+      </div>
+    </div>
+
+    <div class="globe-wrap">
+      <div class="mapbox rv">
+        <svg viewBox="0 0 900 600" role="img" aria-label="Map of collaborations connecting New York with Rio de Janeiro, Serbia and Havana">
+          <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#2a4556"/></pattern></defs>
+          <rect width="900" height="600" fill="url(#dots)"/>
+          <line x1="0" y1="360" x2="900" y2="360" stroke="#2a4556" stroke-dasharray="3 6"/>
+          <text x="10" y="352" fill="#4b6577" font-size="11" font-family="Inter">EQUATOR</text>
+          <path class="arc" d="M216 116 Q 260 330 401 497"/>
+          <path class="arc" d="M216 116 Q 500 -20 779 89"/>
+          <path class="arc" d="M166 221 Q 170 150 216 116" style="opacity:.5"/>
+          <g class="pin" data-place="ny" transform="translate(216 116)"><circle class="halo" r="10"/><circle r="7" fill="#fff"/><text x="14" y="-8">New York</text><text class="sub" x="14" y="8">Home base · John Jay, CUNY</text></g>
+          <g class="pin" data-place="br" transform="translate(401 497)"><circle class="halo" r="10"/><circle r="7" fill="#d7a441"/><text x="14" y="-4">Rio de Janeiro</text><text class="sub" x="14" y="12">INCA · Fulbright 2021–22</text></g>
+          <g class="pin" data-place="rs" transform="translate(779 89)"><circle class="halo" r="10"/><circle r="7" fill="#d7a441"/><text x="-90" y="-16">Serbia</text><text class="sub" x="-150" y="30">Twin epigenetics studies</text></g>
+          <g class="pin" data-place="cu" transform="translate(166 221)"><circle r="6" fill="#93a4b0"/><text x="-82" y="22" style="fill:#c9d3da">Havana</text><text class="sub" x="-118" y="38">Where it began</text></g>
+        </svg>
+      </div>
+
+      <div class="places">
+        <div class="place rv on" data-place="br">
+          <div class="where">Brazil · Lead partnership</div>
+          <h3>National Cancer Institute (INCA), Rio de Janeiro</h3>
+          <p>As a Fulbright Scholar she designed her own study at INCA of breast cancer outcomes in Black and Brown Brazilian women, working with INCA researchers and a doctoral student from the State University of Rio de Janeiro. The partnership continues: their 2024 AACR study found SOX17 hypermethylation to be an important mark in Afro-Brazilian breast tumors. After seeing rising rates among women in their 20s and 30s, she extended the project to younger women.</p>
+        </div>
+        <div class="place rv" data-place="rs">
+          <div class="where">Serbia</div>
+          <h3>Twin epigenetics</h3>
+          <p>A continuing collaboration with Serbian researchers on identical twins: MB-COMT methylation and impulsivity (<i>Frontiers in Genetics</i>, 2023), and methylation and personality traits (bioRxiv, 2024).</p>
+        </div>
+        <div class="place rv" data-place="ny">
+          <div class="where">New York</div>
+          <h3>Breast Cancer Family Registry & CUNY</h3>
+          <p>A long-running collaboration with the New York site of the Breast Cancer Family Registry at Columbia, plus partners at Hostos Community College and SUNY Farmingdale.</p>
+        </div>
+        <div class="place rv" data-place="cu">
+          <div class="where">Cuba</div>
+          <h3>University of Havana & National Center for Scientific Research</h3>
+          <p>She earned her B.Sc. in Biochemistry in Havana and worked as a researcher there from 1992 to 1996 before moving to Columbia University.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote rv">"We don't know enough about what's happening with Latin‑American women and breast cancer."<small>Dr. Delgado-Cruzata, on her Fulbright research</small></div>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section id="publications">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">≡</div>
+      <div>
+        <h2>Publications</h2>
+        <p>Peer-reviewed articles and recent preprints, from her CV and public records. Filter by topic or search by keyword.</p>
+      </div>
+    </div>
+    <div class="ptools rv">
+      <input id="psearch" type="search" placeholder="Search titles, journals, co-authors…" aria-label="Search publications">
+      <button class="pf on" data-f="all">All</button>
+      <button class="pf" data-f="bc">Breast cancer</button>
+      <button class="pf" data-f="ra">Rheumatoid arthritis</button>
+      <button class="pf" data-f="cell">Cell biology</button>
+      <button class="pf" data-f="onc">Other cancers</button>
+      <button class="pf" data-f="env">Lifestyle & behavior</button>
+      <button class="pf" data-f="edu">STEM education</button>
+      <button class="pf" data-f="gen">Genetics (early work)</button>
+    </div>
+    <div class="pcount" id="pcount"></div>
+    <ul class="plist" id="plist"></ul>
+    <button class="more" id="pmore">Show all</button>
+  </div>
+</section>
+
+<!-- ================= 02 STEM EQUITY ================= -->
+<section id="equity">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">02</div>
+      <div>
+        <h2>Research to bring more women and students of color into science</h2>
+        <p>At a Hispanic-Serving Institution, she treats student persistence in STEM as a research question. Her team designs interventions, tests them, and publishes what works. That work started long before her current NSF grants.</p>
+      </div>
+    </div>
+
+    <div class="etl rv">
+      <div><b>2014</b><span>CUNY Diversity Project grant: a support network for minority women in science</span></div>
+      <div><b>2015–20</b><span>Co-PD, NIEHS R25 program to diversify environmental health sciences</span></div>
+      <div><b>2016–18</b><span>ASCB Linkage Fellow: research experiences for minority students in the new Cell & Molecular Biology major</span></div>
+      <div><b>2020</b><span>Launches FEMMS peer mentoring for first-year women in science</span></div>
+      <div><b>2023</b><span>$200K NSF grant to make introductory science courses culturally affirming and anti-racist</span></div>
+      <div class="hl"><b>2024</b><span>PI, ~$500K NSF HSI grant for STEM retention and degree completion</span></div>
+    </div>
+
+    <div class="split">
+      <div class="card feature rv">
+        <div class="txt">
+          <span class="tag">NSF · Project Lead</span>
+          <h3>VOICES</h3>
+          <p>An NSF-funded initiative that trains STEM faculty to build classroom activities around students' own experiences, communities and identities, aimed at Black, Brown, first-generation and underserved students. The activities are published so faculty at other institutions can adapt them.</p>
+          <p style="margin-top:14px"><a href="https://stemvoices.commons.gc.cuny.edu/" target="_blank" rel="noopener"><b>Visit the VOICES site ↗</b></a></p>
+        </div>
+        <div class="vid">
+          <video id="v1" src="media/voices-talk.mp4" poster="media/voices-talk.jpg" playsinline preload="none"></video>
+          <button class="play" data-video="v1" aria-label="Play video"><span>▶</span></button>
+          <span class="cap">Leading a VOICES faculty meeting</span>
+        </div>
+      </div>
+
+      <div class="card rv">
+        <span class="tag clay">NSF HSI · PI since 2024</span>
+        <h3>Keeping students in STEM through graduation</h3>
+        <div class="big">$500K</div>
+        <p>A five-year NSF Improving Undergraduate STEM Education: HSI grant, with Drs. Gabriel Camacho and Daryl Wout. It combines social psychology interventions, peer mentoring and faculty development to raise STEM degree completion.</p>
+      </div>
+
+      <div class="card rv">
+        <span class="tag">Since 2020</span>
+        <h3>FEMMS: Female Empowerment through Mentoring Minorities in STEM</h3>
+        <div class="big">~30 / year</div>
+        <p>A summer bridge and peer-mentoring program, co-directed with Dr. Joyce Lau (SUNY Farmingdale), that pairs first-year women in science, mostly women of color, with senior student mentors as they move from high school to college.</p>
+      </div>
+
+      <div class="card rv">
+        <span class="tag clay">Research output</span>
+        <h3>Peer mentoring and persistence during COVID-19</h3>
+        <p>Delgado-Cruzata L, Lau Y-T, Gale T. (2026). An assessment of how virtual peer mentoring supported first-year Latina and Black women in science at an urban Hispanic-Serving Institution. <i>Preprints.org</i>. <a href="https://doi.org/10.20944/preprints202603.0465.v1" target="_blank" rel="noopener">Read ↗</a></p>
+      </div>
+
+      <div class="card rv">
+        <span class="tag">Talks</span>
+        <h3>Speaking on Latinas and women in STEM</h3>
+        <ul class="talks">
+          <li><b>Keynote:</b> "Successes and challenges of a Latinx scientist: a personal trajectory into epigenetic research," 3rd Annual Dr. Dale Blackstock Lecture, SUNY Downstate, 2019</li>
+          <li>"Personal Perspectives: Voices of STEM Latinas," NSF INCLUDES Symposium, UT Rio Grande Valley, 2019</li>
+          <li>Mentor, Creating a Community for Women Graduate Students in STEM, CUNY Graduate Center, 2018</li>
+          <li>"Minority Women in STEM: The Road Ahead," University of Connecticut, 2016</li>
+          <li>CUNY Faculty Diversity & Inclusion Conference, 2021 · Understanding Interventions Conference, 2023</li>
         </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- ================= 03 STUDENTS ================= -->
+<section id="students" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">03</div>
+      <div>
+        <h2>Work with students</h2>
+        <p>She brings undergraduates, most of them women and students from underrepresented groups, into real research. They present at national conferences, network with scientists and go on to graduate school. Her recent mentees are now in doctoral programs at:</p>
+      </div>
+    </div>
+    <div class="phd rv"><span>Princeton</span><span>Stanford</span><span>Cornell</span><span>Texas A&M</span><span>Rutgers</span><span>Duke</span></div>
+
+    <div class="alumni">
+      <div class="alum rv"><span class="dest">→ Princeton · PhD, Molecular Biology</span><h4>BRCA1 epigenetics</h4><p>Studied how BRCA1 is regulated epigenetically in breast cancer cells and presented at the American Society for Cell Biology.</p><div class="aw"><span>ASCB Special Recognition 2017</span><span>Outstanding Undergraduate Researcher 2018</span><span>CUNY Salk Scholarship 2018</span></div></div>
+      <div class="alum rv"><span class="dest">→ Cornell · College of Veterinary Medicine</span><h4>Methotrexate & RA signaling</h4><p>Showed epigenetic effects of methotrexate on the STAT3–IL6 pathway in rheumatoid arthritis.</p><div class="aw"><span>Best Undergraduate Research Proposal 2018</span></div></div>
+      <div class="alum rv"><span class="dest">→ Montclair State · Graduate program</span><h4>Anti-inflammatory drugs & breast cancer</h4><p>Presented work on methotrexate and breast carcinogenesis at the American Association for Cancer Research.</p><div class="aw"><span>Best Senior Capstone 2017</span></div></div>
+      <div class="alum rv"><span class="dest">Undergraduate researcher</span><h4>DUSP22 & treatment</h4><p>Studied how methotrexate affects DUSP22 promoter methylation and presented at SACNAS.</p><div class="aw"><span>Best Undergraduate Research Poster 2019</span></div></div>
+      <div class="alum rv"><span class="dest">College Now · High school</span><h4>Mitomycin C in cancer cells</h4><p>Measured how a chemotherapy drug changes MAPK1 expression in breast cancer and leukemia cells.</p><div class="aw"><span>NYC Science & Engineering Fair, 3rd Place 2019</span></div></div>
+      <div class="alum rv"><span class="dest">Award-winning research</span><h4>Veronika Zenkeviciute '22</h4><p>Research completed with Dr. Delgado-Cruzata as her mentor won an award, as John Jay reported in 2022. Christina Gonzalez '22, a first-generation PRISM student, named her as a faculty champion.</p></div>
+    </div>
+
+    <h3 class="rv" style="margin-top:48px;font-size:1.4rem">Programs she mentors through</h3>
+    <div class="progs rv"><span>PRISM</span><span>CUNY LSAMP</span><span>PrIMER (Columbia × John Jay)</span><span>College Now</span><span>NIEHS R25 Diversity Program</span><span>FEMMS</span></div>
+    <div class="lists2">
+      <div class="mini rv"><h4>Events she created for students</h4><ul><li>Cancer Biology Undergraduate Symposium (2017, 2018)</li><li>Health and Justice Forum (2015, 2018)</li><li>"Cancer: What You Should Know" exhibit (2018)</li><li>Minority Women in STEM series: networking talks, speed mentoring, a conversation with an NYPD criminalist (2014–16)</li><li>Public Health Undergraduate Research Showcase (2016)</li></ul></div>
+      <div class="mini rv"><h4>Courses she teaches & built</h4><ul><li><b>Race and Science</b> (HON 380 · AFR/SCI 252): developed, co-taught with Africana Studies</li><li><b>Capstone in Cancer Biology</b> (BIO 488): developed & coordinates</li><li><b>Topics in Cell & Molecular Biology</b> (BIO 380): coordinates</li><li><b>Modern Biology</b> (BIO 104): course leader for 19+ semesters</li><li><b>Advanced Genetics · Advanced Molecular Biology Lab</b> (graduate, Forensic Science)</li><li><b>Research Internship</b> (FOS 402)</li></ul></div>
+    </div>
+
+    <div class="photo-band">
+      <figure class="zoom rv" data-full="media/reunion/group-students-alumni.jpg"><img src="media/reunion/group-students-alumni.jpg" alt="Dr. Delgado-Cruzata with students and alumni at the 2026 Alumni Reunion" loading="lazy"><figcaption>With students and alumni at the 2026 Alumni Reunion</figcaption></figure>
+      <figure class="zoom rv" data-full="media/reunion/with-mentees.jpg"><img src="media/reunion/with-mentees.jpg" alt="Dr. Delgado-Cruzata with a group of women at the reunion" loading="lazy"><figcaption>With guests at the 2026 Alumni Reunion</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-num">✦</div>
+      <div>
+        <h2>In action</h2>
+        <p>Meetings, classrooms, labs and celebrations. Hover over a video to play it, or tap any tile to open it full size.</p>
+      </div>
+    </div>
+
+    <div class="vduo" style="margin-bottom:28px">
+      <div class="rv">
+        <div class="yt" data-id="jUfvbYqNwsk" role="button" tabindex="0" aria-label="Play DNA lab video">
+          <div class="inner"><div class="play" style="position:static;background:none"><span>▶</span></div><h3>Inside the DNA lab</h3><p>Plays from YouTube</p></div>
+        </div>
+        <div class="meta"><b>Inside the DNA lab</b><span>Dr. Delgado-Cruzata walks through her lab and the work done there.</span></div>
+      </div>
+      <div class="rv">
+        <div class="yt" data-id="f0bDlWOpuWg" role="button" tabindex="0" aria-label="Play keynote lecture video" style="background:linear-gradient(135deg,var(--clay),var(--night))">
+          <div class="inner"><div class="play" style="position:static;background:none"><span>▶</span></div><h3>Keynote: A Latinx scientist's path into epigenetics</h3><p>Plays from YouTube</p></div>
+        </div>
+        <div class="meta"><b>3rd Annual Dr. Dale Blackstock Lecture</b><span>Her keynote on the successes and challenges of her path as a Latinx scientist.</span></div>
+      </div>
+    </div>
+
+    <div class="masonry">
+      <div class="m rv" data-full="media/reunion/podium-speaking-2.jpg"><img src="media/reunion/podium-speaking-2.jpg" alt="Accepting the Distinguished Faculty Award at the podium" loading="lazy"><div class="lbl">Accepting the Distinguished Faculty Award · Oct 2026</div></div>
+      <div class="m rv" data-video="media/voices-talk-2.mp4"><video src="media/voices-talk-2.mp4" poster="media/voices-talk-2.jpg" muted loop playsinline preload="none"></video><div class="lbl">▶ Sharing goals for Spring 2025</div></div>
+      <div class="m rv" data-full="media/reunion/award-with-student.jpg"><img src="media/reunion/award-with-student.jpg" alt="With a student holding the award" loading="lazy"><div class="lbl">Sharing the moment with a student</div></div>
+      <div class="m rv" data-full="media/teaching-1-wide.jpg"><img src="media/teaching-1.jpg" alt="Speaking at a VOICES meeting" loading="lazy"><div class="lbl">VOICES faculty meeting · Fall 2024</div></div>
+      <div class="m rv" data-full="media/reunion/award-trophy.jpg"><img src="media/reunion/award-trophy.jpg" alt="The Distinguished Faculty Award trophy engraved with her name" loading="lazy"><div class="lbl">Distinguished Faculty Award</div></div>
+      <div class="m rv" data-full="media/reunion/talking-with-guests.jpg"><img src="media/reunion/talking-with-guests.jpg" alt="In conversation at the reunion" loading="lazy"><div class="lbl">In conversation at the reunion</div></div>
+      <div class="m rv" data-video="media/voices-talk.mp4"><video src="media/voices-talk.mp4" poster="media/voices-talk.jpg" muted loop playsinline preload="none"></video><div class="lbl">▶ Faculty development in action</div></div>
+      <div class="m rv" data-full="media/reunion/award-greeting-student.jpg"><img src="media/reunion/award-greeting-student.jpg" alt="Greeting a student on stage" loading="lazy"><div class="lbl">Greeting a student on stage</div></div>
+      <div class="m rv" data-full="media/reunion/reunion-portrait.jpg"><img src="media/reunion/reunion-portrait.jpg" alt="Smiling at the reunion dinner" loading="lazy"><div class="lbl">2026 Alumni Reunion</div></div>
+      <div class="m rv" data-full="media/teaching-2-wide.jpg"><img src="media/teaching-2.jpg" alt="Leading a discussion with faculty" loading="lazy"><div class="lbl">Training talk on student assets & inclusion</div></div>
+      <div class="m rv" data-full="media/reunion/listening.jpg"><img src="media/reunion/listening.jpg" alt="Listening during the ceremony" loading="lazy"><div class="lbl">At the 2026 Alumni Reunion</div></div>
+      <div class="m ph rv" style="min-height:220px"><div><b>Fieldwork · Brazil</b>INCA research center, Rio de Janeiro</div></div>
+      <div class="m ph rv"><div><b>Lab photo</b>Students at the bench in her lab</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 LEADERSHIP ================= -->
+<section id="leadership">
+  <div class="wrap">
+    <div class="award rv">
+      <div class="imgs">
+        <img src="media/reunion/award-honorees.jpg" alt="Honorees at the 2026 Alumni Reunion" data-full="media/reunion/award-honorees.jpg">
+        <img src="media/reunion/award-hug-student.jpg" alt="Embracing a student" data-full="media/reunion/award-hug-student.jpg">
+        <img src="media/reunion/award-trophy.jpg" alt="Award trophy" data-full="media/reunion/award-trophy.jpg">
+      </div>
+      <div class="txt">
+        <span class="eyebrow">October 27, 2026</span>
+        <h3>Distinguished Faculty Award</h3>
+        <p>The John Jay College Alumni Association honored Dr. Delgado-Cruzata at the 2026 Alumni Reunion for her impact on students. </p>
+      </div>
+    </div>
+
+    <div class="sec-head rv">
+      <div class="sec-num">04</div>
+      <div>
+        <h2>Leadership & service</h2>
+        <p>Her work inside and outside John Jay: leading programs, governing the college, shaping curriculum and serving her scientific field.</p>
+      </div>
+    </div>
+    <div class="lead-grid">
+      <div class="roles rv">
+        <div class="role"><div class="ic">◆</div><div><b>Project Lead, VOICES</b><span>NSF-funded faculty development for inclusive STEM teaching</span></div></div>
+        <div class="role"><div class="ic">◆</div><div><b>Principal Investigator, NSF IUSE: HSI</b><span>Research mentoring, faculty development and science education research</span></div></div>
+        <div class="role"><div class="ic">◆</div><div><b>Co-Director, FEMMS</b><span>Peer mentoring for first-year women in science (with SUNY Farmingdale)</span></div></div>
+        <div class="role"><div class="ic">◆</div><div><b>Principal Investigator, ERA Study</b><span>Epigenetics of Rheumatoid Arthritis</span></div></div>
+        <div class="role"><div class="ic">◆</div><div><b>College Senate & College Council</b><span>Representative for the Department of Sciences, from 2017</span></div></div>
+        <div class="role"><div class="ic">◆</div><div><b>Curriculum leadership</b><span>Department curriculum committee since 2014. Led CUNY grants for an open-educational-resource biology lab (2018–19), "omics" equipment for teaching (2018–19) and a global public health course (2017–18)</span></div></div>
+        <div class="role"><div class="ic">◆</div><div><b>College committees</b><span>College-wide assessment committee (2016–18) · Admission appeals committee (2014–16)</span></div></div>
+      </div>
+
+      <div class="rv">
+        <h3 style="font-size:1.3rem;margin-bottom:20px">Honors</h3>
+        <ul class="timeline">
+          <li class="hl"><span class="when">2026</span><b>Distinguished Faculty Award</b><p>John Jay College Alumni Association</p></li>
+          <li><span class="when">2025</span><b>Faculty Research & Scholarship Award</b><p>John Jay College</p></li>
+          <li class="hl"><span class="when">2021–22</span><b>Fulbright Scholar</b><p>Brazil's National Cancer Institute, Rio de Janeiro</p></li>
+          <li><span class="when">2019</span><b>Outstanding Scholarly Mentoring Award</b><p>John Jay College</p></li>
+          <li><span class="when">2017–18</span><b>Linkage Fellow</b><p>American Society for Cell Biology</p></li>
+          <li><span class="when">2016–17</span><b>Visiting Professor Award</b><p>American Society for Cell Biology</p></li>
+          <li><span class="when">2016</span><b>Stewart Travel Award</b><p>CUNY Academy for the Humanities and Sciences</p></li>
+          <li><span class="when">2015–16</span><b>Minority Institution Scholar in Cancer Research</b><p>AACR</p></li>
+          <li><span class="when">2012</span><b>Women in Cancer Research Award</b><p>AACR · plus the ASPO New Investigators Award</p></li>
+          <li><span class="when">2010–11</span><b>Minority Scholar in Cancer Research</b><p>AACR</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lists2">
+      <div class="mini rv"><h4>Service to her field</h4><ul><li>Member, American Association for Cancer Research (since 2010) and American Society for Cell Biology (since 2016)</li><li>Judge, AACR Undergraduate Student Caucus & Poster Competition (2016, 2017)</li><li>Mentor, AACR program for high school students (2015, 2017)</li><li>Judge, ASCB Minority Affairs Committee Poster Competition</li><li>Member, Latina Research Network</li><li>Thesis committees for PhD and MSc students at SUNY Downstate, Brooklyn College and John Jay</li></ul></div>
+      <div class="mini rv"><h4>Peer reviewer for</h4><ul><li><i>International Journal of Epidemiology</i></li><li><i>Cancer Epidemiology, Biomarkers & Prevention</i></li><li><i>Epigenetics</i> · <i>Epigenomics</i></li><li><i>PLOS One</i> · <i>Frontiers in Genetics</i></li><li><i>Journal of Cancer Epidemiology</i></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact rv">
+      <div>
+        <h2>Get in touch</h2>
+        <p>For research collaborations, student research opportunities, speaking invitations, or interest in VOICES and FEMMS.</p>
+        <div class="btns" style="margin-top:24px"><a class="btn" style="background:#fff;color:var(--teal)" href="mailto:ldelgado-cruzata@jjay.cuny.edu">Email her →</a></div>
+      </div>
+      <ul>
+        <li><small>Email</small><a href="mailto:ldelgado-cruzata@jjay.cuny.edu">ldelgado-cruzata@jjay.cuny.edu</a></li>
+        <li><small>Office</small>New Building 5.66.17, Department of Sciences<br>John Jay College, 524 W 59th St, New York, NY</li>
+        <li><small>Elsewhere</small><a href="https://www.jjay.cuny.edu/faculty/lissette-delgado-cruzata" target="_blank" rel="noopener">Faculty profile</a> · <a href="https://stemvoices.commons.gc.cuny.edu/" target="_blank" rel="noopener">VOICES</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Delgado-Cruzata+L" target="_blank" rel="noopener">PubMed</a> · <a href="https://www.researchgate.net/profile/Lissette-Delgado-Cruzata" target="_blank" rel="noopener">ResearchGate</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer>© <span id="y"></span> Lissette Delgado-Cruzata</footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+<footer>© <span id="y"></span> Lissette Delgado-Cruzata · John Jay College of Criminal Justice, CUNY<br><span style="font-size:.78rem">Reunion photographs: John Jay College 2026 Alumni Reunion</span></footer>
+
+<div class="lightbox" id="lb" aria-hidden="true"><button aria-label="Close" id="lbClose">×</button><div id="lbBody"></div></div>
+
+<script>
+const PUBS=[
+ {y:2026,s:'Preprint',t:'Peer Mentoring Supports Persistence of Urban First-Year STEM Female Students Attending a Public Hispanic Serving Institution During COVID-19',a:'<b>Delgado-Cruzata L</b>, Lau Y-T, Gale T',j:'Preprints.org',tg:['edu'],u:'https://doi.org/10.20944/preprints202603.0465.v1'},
+ {y:2025,s:'Preprint',t:'Hypomethylation of the Dual Specificity Phosphatase (DUSP22) Promoter in Cell-Free DNA (cf-DNA) Is Associated with Rheumatoid Arthritis and Joint Space Narrowing',a:'<b>Delgado-Cruzata L</b>, Rodriguez Alvarez M, Bliese A, et al.',j:'Preprints.org',tg:['ra'],u:'https://www.preprints.org/manuscript/202509.0722'},
+ {y:2024,s:'Preprint',t:'Personality and MB-COMT gene: molecular-genetic and epigenetic associations with NEO-PI-R personality domains and facets in monozygotic twins',a:'<b>Delgado-Cruzata L</b>, Sadiković S, Mitrović D, Smederevac S, et al.',j:'bioRxiv',tg:['env'],u:'https://scholar.google.com/scholar?q=Personality+and+MB-COMT+gene+monozygotic+twins+NEO-PI-R'},
+ {y:2023,t:'Differences in MB-COMT DNA methylation in monozygotic twins on phenotypic indicators of impulsivity',a:'Smederevac S, <b>Delgado-Cruzata L</b>, Mitrović D, et al.',j:'Frontiers in Genetics 13:1067276',tg:['env']},
+ {y:2022,t:'Cytotoxicity, crosslinking and biological activity of three mitomycins',a:'Cheng SY, <b>Delgado-Cruzata L</b>, Clement CC, et al.',j:'Bioorganic Chemistry 123:105744',tg:['cell']},
+ {y:2016,t:'Mismatch repair polymorphisms as markers of breast cancer prevalence in the Breast Cancer Family Registry',a:'Kappil M, Terry MB, <b>Delgado-Cruzata L</b>, Liao Y, Santella RM',j:'Anticancer Research 36(9):4437–41',tg:['bc']},
+ {y:2015,t:'Dietary modifications, weight loss, and changes in metabolic markers affect global DNA methylation in Hispanic, African American, and Afro-Caribbean breast cancer survivors',a:'<b>Delgado-Cruzata L</b>, Zhang W, McDonald JA, et al.',j:'Journal of Nutrition 145(4):783–90',tg:['bc','env']},
+ {y:2014,t:'Correlations in global DNA methylation measures in peripheral blood mononuclear cells and granulocytes',a:'<b>Delgado-Cruzata L</b>, Vin-Raviv N, Tehranifar P, et al.',j:'Epigenetics 9(11):1504–10',tg:['env']},
+ {y:2014,t:'DNA methylation at repetitive sequences and extent of family history of breast cancer in unaffected women of the New York site of the Breast Cancer Family Registry',a:'<b>Delgado-Cruzata L</b>, Wu HC, Liao Y, Santella RM, Terry MB',j:'Epigenetics 9(2):243–8',tg:['bc']},
+ {y:2014,t:'Genome-wide methylation analyses in glioblastoma multiforme',a:'Lai RK, Chen Y, Guan X, et al., <b>Delgado-Cruzata L</b>, et al.',j:'PLoS One 9(2):e89376',tg:['onc']},
+ {y:2013,t:'DNA double-strand break repair genotype and phenotype and breast cancer risk within sisters from the New York site of the Breast Cancer Family Registry',a:'Wu HC, <b>Delgado-Cruzata L</b>, Machella N, et al.',j:'Cancer Causes & Control 24(12):2157–68',tg:['bc']},
+ {y:2012,t:'Repetitive element DNA methylation levels in white blood cell DNA from sisters discordant for breast cancer from the New York site of the Breast Cancer Family Registry',a:'Wu HC, <b>Delgado-Cruzata L</b>, Flom JD, et al.',j:'Carcinogenesis 33(10):1946–52',tg:['bc']},
+ {y:2012,t:'Global DNA methylation levels in white blood cell DNA from sisters discordant for breast cancer from the New York site of the Breast Cancer Family Registry',a:'<b>Delgado-Cruzata L</b>, Wu HC, Perrin M, et al.',j:'Epigenetics 7(8):868–74',tg:['bc']},
+ {y:2012,t:'Genomic methylation changes over time in peripheral blood mononuclear cell DNA: differences by assay type and baseline values',a:'Wu HC, Wang Q, <b>Delgado-Cruzata L</b>, Santella RM, Terry MB',j:'Cancer Epidemiology, Biomarkers & Prevention 21(8):1314–8',tg:['env']},
+ {y:2012,t:'DNA methylation changes correlate with Gleason score and tumor stage in prostate cancer',a:'<b>Delgado-Cruzata L</b>, Gonzalez K, Hruby G, et al.',j:'DNA and Cell Biology 31(2):187–92',tg:['onc']},
+ {y:2012,t:'Smoking and hepatocellular carcinoma mortality',a:'Siegel AB, Conner K, Wang S, et al., <b>Delgado-Cruzata L</b>, et al.',j:'Experimental and Therapeutic Medicine 3(1):124–8',tg:['onc']},
+ {y:2011,t:'Adult global DNA methylation in relation to prenatal nutrition',a:'Lumey LH, Terry MB, <b>Delgado-Cruzata L</b>, et al.',j:'International Journal of Epidemiology 40(4)',tg:['env']},
+ {y:2011,t:'DNA methylation in white blood cells: association with risk factors in epidemiologic studies',a:'Terry MB, <b>Delgado-Cruzata L</b>, Vin-Raviv N, Wu HC, Santella RM',j:'Epigenetics 6(7):828–37',tg:['env']},
+ {y:2011,t:'Global methylation profiles in DNA from different blood cell types',a:'Wu HC, <b>Delgado-Cruzata L</b>, Flom JD, et al.',j:'Epigenetics 6(1):76–85',tg:['env']},
+ {y:2011,t:'Global DNA methylation levels in girls with and without a family history of breast cancer',a:'Wu HC, John EM, Ferris JS, et al., <b>Delgado-Cruzata L</b>, et al.',j:'Epigenetics 6(1):29–33',tg:['bc']},
+ {y:2007,t:'Mus81-Eme1-dependent and -independent crossovers form in mitotic cells during double-strand break repair in Schizosaccharomyces pombe',a:'Hope JC, <b>Delgado-Cruzata L</b>, Duvshani A, et al.',j:'Molecular and Cellular Biology 27(10):3828–38',tg:['gen']},
+ {y:2005,t:'RMI1/NCE4, a suppressor of genome instability, encodes a member of the RecQ helicase/Topo III complex',a:'Chang M, Bellaoui M, Zhang C, et al., <b>Delgado-Cruzata L</b>, et al.',j:'EMBO Journal 24(11):2024–33',tg:['gen']},
+ {y:2002,t:'The severe slow growth of Δsrs2 Δrqh1 in Schizosaccharomyces pombe is suppressed by loss of recombination and checkpoint genes',a:'Maftahi M, Hope JC, <b>Delgado-Cruzata L</b>, Han CS, Freyer GA',j:'Nucleic Acids Research 30(21):4781–92',tg:['gen']},
+ {y:2002,t:'Mutational analysis of the Escherichia coli PhoQ sensor kinase: differences with the Salmonella enterica serovar Typhimurium PhoQ protein and in the mechanism of Mg2+ and Ca2+ sensing',a:'Regelmann AG, Lesley JA, Mott C, <b>Stokes L (Delgado-Cruzata L)</b>, Waldburger CD',j:'Journal of Bacteriology 184(19):5468–78',tg:['gen']}
+];
+const TAGN={bc:'Breast cancer',ra:'Rheumatoid arthritis',cell:'Cell biology',onc:'Other cancers',env:'Lifestyle & behavior',edu:'STEM education',gen:'Genetics'};
+let pf='all',pq='',pall=false;
+const plist=document.getElementById('plist'),pcount=document.getElementById('pcount'),pmore=document.getElementById('pmore');
+function renderPubs(){
+  const q=pq.toLowerCase();
+  const rows=PUBS.filter(p=>(pf==='all'||p.tg.includes(pf))&&(!q||(p.t+p.a+p.j).toLowerCase().includes(q)));
+  const shown=(pall||pf!=='all'||q)?rows:rows.slice(0,8);
+  pcount.textContent=rows.length+' publication'+(rows.length===1?'':'s');
+  plist.innerHTML=shown.map(p=>{const link=p.u||('https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(p.t));
+    return '<li><div class="y">'+p.y+(p.s?'<small>'+p.s+'</small>':'')+'</div><div><div class="t">'+p.t+'</div><div class="a">'+p.a+(p.a.endsWith('.')?' ':'. ')+'<i>'+p.j+'</i>.<a class="go" href="'+link+'" target="_blank" rel="noopener">'+(p.u?'Read ↗':'PubMed ↗')+'</a></div>'+p.tg.map(t=>'<span class="tg">'+TAGN[t]+'</span>').join('')+'</div></li>'}).join('');
+  pmore.style.display=(shown.length<rows.length)?'block':'none';
+}
+document.querySelectorAll('.pf').forEach(b=>b.onclick=()=>{pf=b.dataset.f;document.querySelectorAll('.pf').forEach(x=>x.classList.toggle('on',x===b));renderPubs()});
+document.getElementById('psearch').oninput=e=>{pq=e.target.value;renderPubs()};
+pmore.onclick=()=>{pall=true;renderPubs()};
+document.querySelectorAll('.seepubs').forEach(b=>b.onclick=()=>{const t=document.querySelector('.pf[data-f="'+b.dataset.filter+'"]');t.click();document.getElementById('publications').scrollIntoView({behavior:'smooth'})});
+renderPubs();
+
+document.getElementById('y').textContent=new Date().getFullYear();
+const hdr=document.getElementById('hdr'),links=document.getElementById('links');
+document.getElementById('menuBtn').onclick=()=>links.classList.toggle('open');
+links.addEventListener('click',()=>links.classList.remove('open'));
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
+const navAs=[...links.querySelectorAll('a')];
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navAs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+navAs.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&secObs.observe(s)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(n=>{const end=+n.dataset.count,t0=performance.now();
+    const step=t=>{const p=Math.min((t-t0)/1400,1);n.textContent=Math.round(end*(1-Math.pow(1-p,3)));p<1&&requestAnimationFrame(step)};requestAnimationFrame(step)});
+  io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.id===t.dataset.panel));
+});
+
+const jt=document.getElementById('journeyTrack');
+document.querySelectorAll('.jnav button').forEach(b=>b.onclick=()=>jt.scrollBy({left:b.dataset.dir*540,behavior:'smooth'}));
+
+function selectPlace(k){document.querySelectorAll('.place').forEach(p=>p.classList.toggle('on',p.dataset.place===k));}
+document.querySelectorAll('.pin').forEach(p=>p.addEventListener('click',()=>{selectPlace(p.dataset.place);const c=document.querySelector('.place[data-place="'+p.dataset.place+'"]');if(innerWidth<980)c.scrollIntoView({behavior:'smooth',block:'center'})}));
+document.querySelectorAll('.place').forEach(p=>p.addEventListener('click',()=>selectPlace(p.dataset.place)));
+
+document.querySelectorAll('button.play[data-video]').forEach(b=>b.onclick=()=>{const v=document.getElementById(b.dataset.video);v.controls=true;v.play();b.classList.add('hidden')});
+
+const lb=document.getElementById('lb'),lbBody=document.getElementById('lbBody');
+function closeLb(){lb.classList.remove('open');lbBody.innerHTML='';}
+function openLb(html){lbBody.innerHTML=html;lb.classList.add('open');}
+document.getElementById('lbClose').onclick=closeLb;
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+document.querySelectorAll('.m:not(.ph)').forEach(m=>{
+  const v=m.querySelector('video');
+  if(v){m.addEventListener('mouseenter',()=>v.play().catch(()=>{}));m.addEventListener('mouseleave',()=>v.pause());}
+  m.addEventListener('click',()=>openLb(m.dataset.video?'<video src="'+m.dataset.video+'" controls autoplay playsinline></video>':'<img src="'+m.dataset.full+'" alt="">'));
+});
+document.querySelectorAll('.zoom,.award .imgs img').forEach(el=>el.addEventListener('click',()=>openLb('<img src="'+el.dataset.full+'" alt="">')));
+
+document.querySelectorAll('.yt').forEach(yt=>{
+  const load=()=>{if(yt.querySelector('iframe'))return;yt.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yt.dataset.id+'?autoplay=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'};
+  yt.onclick=load;yt.onkeydown=e=>{if(e.key==='Enter')load()};
+});
+</script>
 </body>
 </html>
