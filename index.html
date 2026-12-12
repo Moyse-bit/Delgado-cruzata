@@ -1,411 +1,734 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dr. Lissette Delgado-Cruzata</title>
-<meta name="description" content="Dr. Lissette Delgado-Cruzata, PhD, MPH: Associate Professor of Molecular Biology at John Jay College (CUNY). Cancer epigenetics, health equity and STEM mentorship.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lissette Delgado-Cruzata, PhD, MPH</title>
+<meta name="description" content="Dr. Lissette Delgado-Cruzata — molecular biologist at John Jay College, CUNY. Cancer epigenetics, international collaboration, and opening science to more students.">
+<meta property="og:title" content="Lissette Delgado-Cruzata, PhD, MPH">
+<meta property="og:image" content="media/video/hero-montage.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f5f0; --card:#fff; --ink:#15202b; --ink2:#3a4654; --muted:#6b7684; --line:#e7e2d8;
-  --teal:#0e5d62; --teal-soft:#e3efee; --clay:#c0623a; --clay-soft:#f7e6dc; --gold:#d4a23e; --night:#101c26;
-  --r:16px; --shadow:0 1px 2px rgba(21,32,43,.04),0 8px 24px rgba(21,32,43,.06);
+  --egg:#F4EFE4;--paper:#FBF8F1;--line:#E3DCCB;--ink:#1D2A23;--muted:#5D695F;
+  --forest:#1E3B2E;--moss:#3E6A4E;--fern:#6E9272;--sage:#A9BCA0;--mint:#E1E9D9;--gold:#B49A57;
+  --r:18px;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.2}
-a{color:var(--teal)}
+body{background:var(--egg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
-button{font:inherit;cursor:pointer}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.12}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--moss)}
+.muted{color:var(--muted)}
 
-/* ---------- layout ---------- */
-.shell{max-width:1240px;margin:0 auto;padding:32px 28px 64px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px}
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s,color .4s}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-size:1.08rem;white-space:nowrap}
+.mono{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;letter-spacing:.02em;border:1px solid currentColor;flex:none}
+.links{display:flex;gap:4px;margin-left:auto;list-style:none}
+.links a{display:block;padding:8px 14px;border-radius:99px;text-decoration:none;font-size:.9rem;font-weight:500;opacity:.85;transition:background .25s,opacity .25s}
+.links a:hover{opacity:1;background:rgba(127,150,120,.14)}
+.links a.on{opacity:1;background:var(--forest);color:var(--paper)}
+.menu{display:none;margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid currentColor}
+.menu i{display:block;width:16px;height:1.5px;background:currentColor;margin:4px auto;transition:transform .3s}
+.nav.clear{color:#fff}
+.nav.clear .links a.on{background:rgba(255,255,255,.92);color:var(--forest)}
+.nav.solid{background:rgba(244,239,228,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);color:var(--forest)}
 
-/* ---------- profile ---------- */
-.profile{position:sticky;top:28px;align-self:start}
-.avatar{width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:#ddd}
-.avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.profile h1{font-size:1.75rem;margin:22px 0 4px}
-.role{color:var(--ink2);font-size:.95rem}
-.role span{display:block;color:var(--muted);font-size:.88rem}
-.bio{margin:16px 0;font-size:.92rem;color:var(--ink2)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:.86rem;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;transition:all .2s}
-.btn:hover{background:var(--ink);color:#fff}
-.btn.fill{background:var(--teal);border-color:var(--teal);color:#fff}
-.btn.fill:hover{background:#0a4a4e}
-.facts{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
-.facts li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.86rem;color:var(--ink2)}
-.facts li i{font-style:normal;width:20px;text-align:center}
-.links{margin-top:14px;font-size:.84rem;color:var(--muted)}
-.links a{color:var(--muted)}
+/* ---------- views ---------- */
+.view{display:none}
+.view.on{display:block;animation:rise .6s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+section.block{padding:84px 0}
+.head{max-width:640px;margin-bottom:36px}
+.head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:10px 0 12px;color:var(--forest)}
+.head p{color:var(--muted);font-size:1.05rem}
 
-/* ---------- tabs ---------- */
-.tabs{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 82%,rgba(247,245,240,0));padding:10px 0 18px;margin-bottom:8px}
-.tabs ul{list-style:none;display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;box-shadow:var(--shadow)}
-.tabs ul::-webkit-scrollbar{display:none}
-.tabs a{display:block;white-space:nowrap;padding:8px 16px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:500;transition:all .2s}
-.tabs a:hover{color:var(--ink)}
-.tabs a.on{background:var(--ink);color:#fff}
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;color:#fff;background:#14261d}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(16,32,24,.55) 0%,rgba(16,32,24,.12) 30%,rgba(16,32,24,.25) 55%,rgba(14,30,22,.9) 100%)}
+.hero .inner{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:9vh}
+.hero h1{font-size:clamp(2.8rem,8.4vw,7rem);font-weight:300;line-height:.98;letter-spacing:-.025em}
+.hero h1 span{display:block}
+.hero .eyebrow{color:rgba(255,255,255,.88);margin-bottom:18px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,30,22,.55),rgba(14,30,22,0) 60%)}
+.hero p.sub{max-width:540px;margin-top:22px;font-size:1.08rem;color:rgba(255,255,255,.86)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:99px;font-weight:500;font-size:.93rem;text-decoration:none;border:1px solid var(--forest);color:var(--forest);transition:transform .25s var(--ease),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--forest);color:var(--paper)}
+.hero .btn{border-color:rgba(255,255,255,.6);color:#fff}
+.hero .btn.fill{background:var(--paper);color:var(--forest);border-color:var(--paper)}
+.hero .ctrl{position:absolute;right:28px;bottom:28px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.5);color:#fff;font-size:.8rem}
+.scrollcue{position:absolute;left:50%;bottom:22px;z-index:3;width:1px;height:46px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.8));animation:cue 2.2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-.panel{display:none;animation:fade .35s ease}
-.panel.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}}
-.lede{font-size:1.15rem;color:var(--ink2);max-width:40em;margin-bottom:28px}
-.block{margin-top:44px}
-.label{font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+/* ---------- intro ---------- */
+.intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:64px;align-items:center}
+.portrait{position:relative}
+.portrait img{border-radius:200px 200px var(--r) var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+.portrait .tag{position:absolute;left:-18px;bottom:28px;background:var(--paper);border-radius:14px;padding:12px 16px;box-shadow:0 12px 30px rgba(30,59,46,.12);font-size:.85rem}
+.portrait .tag b{display:block;font-family:var(--serif);font-weight:500;font-size:1.05rem;color:var(--forest)}
+.intro h2{font-size:clamp(1.7rem,3.2vw,2.4rem);color:var(--forest);margin:12px 0 18px}
+.intro p{color:var(--muted);font-size:1.06rem;max-width:560px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.stat{border-top:1px solid var(--line);padding-top:14px}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:2.3rem;color:var(--moss);line-height:1}
+.stat span{font-size:.85rem;color:var(--muted)}
 
-/* ---------- shared components ---------- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stat b{display:block;font-family:Fraunces,serif;font-size:1.9rem;line-height:1.1}
-.stat span{font-size:.82rem;color:var(--muted)}
-.chip{display:inline-block;font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--teal-soft);color:var(--teal);margin:0 4px 4px 0}
-.chip.clay{background:var(--clay-soft);color:var(--clay)}
-.card h3{font-size:1.1rem;margin-bottom:6px}
-.card p{font-size:.9rem;color:var(--ink2)}
-.more{display:inline-block;margin-top:12px;font-size:.84rem;font-weight:600;text-decoration:none}
-a.card{text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
-a.card:hover{transform:translateY(-3px);border-color:var(--teal)}
-.ico{width:38px;height:38px;border-radius:10px;background:var(--teal-soft);display:grid;place-items:center;font-size:1.1rem;margin-bottom:12px}
+/* ---------- doors ---------- */
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.door{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;text-decoration:none;color:#fff;isolation:isolate}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease);z-index:-1}
+.door:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,40,30,0) 35%,rgba(20,40,30,.88))}
+.door:hover img{transform:scale(1.06)}
+.door .t{position:absolute;left:20px;right:20px;bottom:20px}
+.door h3{font-size:1.45rem;margin-bottom:6px}
+.door p{font-size:.86rem;opacity:.85;line-height:1.45}
+.door .go{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(251,248,241,.9);color:var(--forest);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.door:hover .go{transform:rotate(-45deg)}
 
-/* video */
-.vp{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:var(--shadow)}
-.vp video,.vp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vp.on video{object-fit:contain}
-.vp .pb{position:absolute;inset:0;border:0;background:transparent;display:grid;place-items:center}
-.vp .pb span{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--teal);display:grid;place-items:center;font-size:1.3rem;padding-left:4px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
-.vp .pb:hover span{transform:scale(1.08)}
-.vp.on .pb,.vp.on img{display:none}
-.vt{margin-top:10px}
-.vt b{display:block;font-size:.98rem}
-.vt span{font-size:.84rem;color:var(--muted)}
-.feature{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
-.feature h3{font-size:1.35rem;margin-bottom:8px}
-.feature p{color:var(--ink2);font-size:.95rem}
+/* ---------- journey ---------- */
+.journey{background:var(--forest);color:var(--paper);border-radius:28px;padding:56px 48px;position:relative;overflow:hidden}
+.journey .head h2{color:var(--paper)}.journey .head p{color:rgba(251,248,241,.7)}.journey .eyebrow{color:var(--sage)}
+.years{display:flex;gap:6px;overflow-x:auto;padding:4px 0 16px;scrollbar-width:thin;scrollbar-color:var(--moss) transparent;position:relative}
+.years button{flex:none;padding:9px 15px;border-radius:99px;border:1px solid rgba(251,248,241,.22);font-size:.88rem;font-weight:500;color:rgba(251,248,241,.75);transition:all .3s}
+.years button:hover{border-color:var(--sage);color:#fff}
+.years button.on{background:var(--paper);color:var(--forest);border-color:var(--paper)}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:26px;min-height:270px}
+.stage .yr{font-family:var(--serif);font-size:clamp(3rem,7vw,5.5rem);font-weight:300;color:var(--sage);line-height:1}
+.stage h3{font-size:1.7rem;margin:10px 0 10px}
+.stage p{color:rgba(251,248,241,.78);max-width:470px}
+.stage .pic{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:rgba(255,255,255,.05);display:grid;place-items:center}
+.stage .pic img{width:100%;height:100%;object-fit:cover}
+.stage .pic .ph0{font-family:var(--serif);font-size:4rem;color:var(--moss)}
+.stage .fade{animation:fadein .55s var(--ease)}
+@keyframes fadein{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.jnav{display:flex;gap:8px;margin-top:22px}
+.jnav button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(251,248,241,.3)}
 
-/* photos */
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:12px;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px;scroll-snap-type:x mandatory}
-.ph{position:relative;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#ddd;scroll-snap-align:start}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.ph:hover img{transform:scale(1.04)}
-.strip .ph{aspect-ratio:4/5}
-.duo .ph{aspect-ratio:4/3}
-.ph figcaption{position:absolute;inset:auto 0 0 0;padding:22px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:.76rem;opacity:0;transition:opacity .25s}
-.ph:hover figcaption{opacity:1}
+/* ---------- page header ---------- */
+.phead{padding:130px 0 0}
+.phead .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end}
+.phead h1{font-size:clamp(2.4rem,5.4vw,4.3rem);font-weight:300;color:var(--forest);margin:12px 0 18px}
+.phead p.dek{font-size:1.12rem;color:var(--muted);max-width:520px}
+.phead .media{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.phead .media img,.phead .media video{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;padding:6px 13px;border-radius:99px;background:var(--mint);color:var(--forest);font-size:.8rem;font-weight:500}
+.chip.ol{background:transparent;border:1px solid var(--line);color:var(--muted)}
 
-/* research topics */
-.topic{display:flex;flex-direction:column}
-.topic p{flex:1}
-.topic .n{font-size:.8rem;font-weight:600;color:var(--teal);margin-top:12px;background:none;border:0;text-align:left;padding:0}
-.topic .n:hover{text-decoration:underline}
+/* ---------- accordion ---------- */
+.acc{border-top:1px solid var(--line)}
+.acc>div{border-bottom:1px solid var(--line)}
+.acc .q{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;text-align:left;padding:26px 4px}
+.acc .q .n{font-family:var(--serif);font-size:.95rem;color:var(--fern);width:28px}
+.acc .q h3{font-size:clamp(1.3rem,2.3vw,1.7rem);color:var(--forest)}
+.acc .q small{display:block;font-family:var(--sans);font-size:.9rem;color:var(--muted);margin-top:4px;letter-spacing:0}
+.acc .q .pm{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);position:relative;transition:background .3s,border-color .3s}
+.acc .q .pm:before,.acc .q .pm:after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.5px;background:var(--forest);transform:translate(-50%,-50%);transition:transform .35s var(--ease)}
+.acc .q .pm:after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc .open .pm{background:var(--forest);border-color:var(--forest)}
+.acc .open .pm:before,.acc .open .pm:after{background:var(--paper)}
+.acc .open .pm:after{transform:translate(-50%,-50%) rotate(0)}
+.acc .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.acc .open .a{grid-template-rows:1fr}
+.acc .a>div{overflow:hidden}
+.acc .body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;padding:4px 4px 34px 52px}
+.acc .body.one{grid-template-columns:minmax(0,1fr)}
+.facts3{display:grid;gap:18px}
+.facts3 div b{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin-bottom:4px}
+.facts3 div p{color:var(--ink)}
+.acc .body figure{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.acc .body figure img{width:100%;height:100%;object-fit:cover}
+.papers{margin-top:18px;display:grid;gap:8px}
+.papers a{display:block;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);text-decoration:none;font-size:.88rem;line-height:1.4;transition:border-color .25s}
+.papers a:hover{border-color:var(--fern)}
+.papers a i{display:block;font-style:normal;color:var(--muted);font-size:.78rem;margin-top:3px}
+.link{justify-self:start;display:inline-flex;gap:6px;align-items:center;margin-top:16px;font-weight:600;font-size:.88rem;color:var(--moss);text-decoration:none;border-bottom:1px solid var(--sage);padding-bottom:2px}
 
-/* global */
-.map{border-radius:var(--r);overflow:hidden;background:radial-gradient(ellipse at 40% 40%,#18303f,#0b161e 70%)}
-.map svg{width:100%;display:block}
-.arc{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:6 7;animation:dash 30s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-600}}
-.halo{fill:var(--gold);opacity:.3;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
-@keyframes ping{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.4);opacity:0}}
-.map text{fill:#e9eef1;font:600 15px Inter,sans-serif}
-.place .where{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--clay)}
+/* ---------- explainer ---------- */
+.explain{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.explain h3{font-size:1.7rem;color:var(--forest);margin:8px 0 12px}
+.explain p{color:var(--muted)}
+.dna{width:100%;height:auto}
+.dna .me{transform-origin:center;transform:scale(0);transition:transform .45s var(--ease)}
+.dna.meth .me{transform:scale(1)}
+.dna .me:nth-of-type(2){transition-delay:.06s}.dna .me:nth-of-type(3){transition-delay:.12s}.dna .me:nth-of-type(4){transition-delay:.18s}.dna .me:nth-of-type(5){transition-delay:.24s}
+.dna .rna{transition:opacity .4s}
+.dna.meth .rna{opacity:0}
+.toggle{display:inline-flex;background:var(--mint);border-radius:99px;padding:4px;margin-top:20px}
+.toggle button{padding:9px 16px;border-radius:99px;font-size:.86rem;font-weight:500;color:var(--forest);transition:background .3s,color .3s}
+.toggle button.on{background:var(--forest);color:var(--paper)}
+.state{margin-top:12px;font-size:.9rem;font-weight:600;color:var(--moss);min-height:1.5em}
 
-/* mentoring */
-.dest{display:flex;flex-wrap:wrap;gap:8px}
-.dest span{font-family:Fraunces,serif;font-size:1.05rem;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-.big{font-family:Fraunces,serif;font-size:1.6rem;color:var(--teal);line-height:1.1;margin:4px 0 6px}
+/* ---------- video feature ---------- */
+.feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;align-items:center}
+.vp{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:#10221a}
+.vp>img,.vp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vp video{opacity:0}
+.vp.on video{opacity:1}.vp.on>img,.vp.on .pb{display:none}
+.pb{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,rgba(14,30,22,.35),rgba(14,30,22,0))}
+.pb span{width:74px;height:74px;border-radius:50%;background:rgba(251,248,241,.94);color:var(--forest);display:grid;place-items:center;font-size:1.2rem;padding-left:4px;transition:transform .35s var(--ease)}
+.pb:hover span{transform:scale(1.08)}
+.feature h3{font-size:clamp(1.5rem,2.6vw,2rem);color:var(--forest);margin:10px 0 12px}
+.feature p{color:var(--muted)}
+.quote{font-family:var(--serif);font-size:1.35rem;line-height:1.4;color:var(--forest);border-left:2px solid var(--sage);padding-left:20px;margin-top:22px}
+.quote cite{display:block;font:500 .8rem/1.4 var(--sans);color:var(--muted);margin-top:8px;font-style:normal}
 
-/* publications */
-.ptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
-.ptools input{flex:1 1 220px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;font:inherit;font-size:.9rem;background:var(--card)}
-.ptools input:focus{outline:2px solid var(--teal-soft);border-color:var(--teal)}
-.f{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px;font-size:.82rem;color:var(--ink2)}
-.f.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.plist{list-style:none}
-.plist li{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.plist .y{font-weight:600;color:var(--clay);font-size:.9rem}
-.plist .t{font-weight:600;font-size:.93rem;line-height:1.4}
-.plist .a{font-size:.82rem;color:var(--muted);margin-top:3px}
-.plist .a a{font-weight:600;text-decoration:none;margin-left:4px}
-.pc{font-size:.82rem;color:var(--muted);margin-bottom:4px}
-#pmore{margin-top:18px}
+/* ---------- map ---------- */
+.atlas{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.mapbox{background:var(--forest);border-radius:24px;padding:18px;position:relative}
+.mapbox svg{width:100%;height:auto;display:block}
+.land{stroke:#3A6650;stroke-width:3.4;stroke-linecap:round;fill:none}
+.arc{fill:none;stroke:var(--sage);stroke-width:1.4;stroke-dasharray:4 6;opacity:.55}
+.arc.on{stroke:#F1E6C6;opacity:1;stroke-dasharray:none;stroke-width:1.8}
+.pin{cursor:pointer}
+.pin .ring{fill:none;stroke:#F1E6C6;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+.pin.on .ring{opacity:1;animation:ping 2.2s infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.pin .dot{fill:var(--sage);stroke:var(--forest);stroke-width:2;transition:fill .3s}
+.pin.on .dot,.pin:hover .dot{fill:#F1E6C6}
+.pin text{fill:rgba(251,248,241,.8);font:500 15px var(--sans);paint-order:stroke;stroke:var(--forest);stroke-width:4px}
+.pin.on text{fill:#fff}
+.maplegend{position:absolute;left:24px;bottom:20px;color:rgba(251,248,241,.6);font-size:.78rem}
+.place{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.place figure{aspect-ratio:16/10;overflow:hidden;background:var(--mint)}
+.place figure img{width:100%;height:100%;object-fit:cover}
+.place .in{padding:26px 28px 30px}
+.place h3{font-size:1.6rem;color:var(--forest);margin:8px 0 4px}
+.place .when{font-size:.86rem;color:var(--muted);margin-bottom:14px}
+.place p{font-size:.97rem}
+.place .who{margin-top:14px;font-size:.86rem;color:var(--muted)}
+.place .swap{animation:fadein .5s var(--ease)}
+.placetabs{display:none;gap:8px;overflow-x:auto;margin-bottom:14px}
 
-/* media gallery */
-.masonry{columns:3 220px;column-gap:12px}
-.masonry .ph{margin-bottom:12px;break-inside:avoid;display:block}
-.masonry .ph img,.masonry .ph video{width:100%;height:auto;display:block}
-.masonry .hide{display:none}
+/* ---------- stepper ---------- */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.story figure{position:relative;min-height:420px}
+.story figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story .in{padding:48px}
+.storyq{background:var(--forest);color:var(--paper);padding:48px;display:flex;flex-direction:column;justify-content:center;gap:18px;min-height:380px}
+.storyq p{font-family:var(--serif);font-weight:300;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.3}
+.storyq cite{font-style:normal;font-size:.85rem;color:rgba(251,248,241,.6)}
+.steps{display:flex;gap:8px;margin:22px 0 26px}
+.steps button{flex:1;text-align:left;padding:12px 0 0;border-top:2px solid var(--line);font-size:.82rem;font-weight:600;color:var(--muted);transition:color .3s,border-color .3s}
+.steps button.on{color:var(--forest);border-color:var(--moss)}
+.story h3{font-size:1.9rem;color:var(--forest);margin-top:10px}
+.story .txt{min-height:170px}
+.story .txt p{font-size:1.04rem}
+.story .txt p+p{margin-top:12px;color:var(--muted)}
 
-/* honors */
+/* ---------- programs ---------- */
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px;margin-bottom:30px}
+.seg button{padding:10px 18px;border-radius:99px;font-size:.9rem;font-weight:500;color:var(--muted);transition:background .3s,color .3s}
+.seg button.on{background:var(--forest);color:var(--paper)}
+.prog{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center}
+.prog.on{display:grid;animation:fadein .5s var(--ease)}
+.prog figure{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;position:relative}
+.prog figure img,.prog figure video{width:100%;height:100%;object-fit:cover}
+.prog h3{font-size:2rem;color:var(--forest);margin:10px 0 12px}
+.prog p{color:var(--muted)}
+.prog .big{font-family:var(--serif);font-size:2.6rem;color:var(--moss);line-height:1;margin-top:18px}
+.prog .big span{display:block;font:.85rem var(--sans);color:var(--muted);margin-top:6px}
+.dest{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dest span{font-family:var(--serif);font-size:1.15rem;padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--forest)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.pipe div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
+.pipe div b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--forest);margin:8px 0 6px}
+.pipe div p{font-size:.92rem;color:var(--muted)}
+.pipe div:not(:last-child):after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--egg);display:grid;place-items:center;color:var(--fern);font-size:.85rem;z-index:1}
+.pipe .k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fern);font-weight:600}
+
+/* ---------- carousel ---------- */
+.award{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
+.car{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/2;background:var(--forest)}
+.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease),transform 6s linear;transform:scale(1.04)}
+.car img.on{opacity:1;transform:scale(1)}
+.dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;z-index:2}
+.dots button{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5);transition:width .3s,background .3s}
+.dots button.on{width:26px;border-radius:9px;background:#fff}
+.award h2{font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--forest);margin:10px 0 14px}
+
+/* honors list */
+.hon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
 .tl{list-style:none}
-.tl li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.tl b{font-size:.92rem}
-.tl span{display:block;font-size:.82rem;color:var(--muted)}
-.tl .yr{font-weight:600;color:var(--clay);font-size:.85rem}
-.svc{list-style:none}
-.svc li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem;color:var(--ink2)}
-.svc li b{color:var(--ink)}
+.tl li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl .y{font-family:var(--serif);color:var(--fern);font-size:1.05rem}
+.tl b{font-weight:600;display:block}
+.tl span{font-size:.88rem;color:var(--muted)}
+.svc .acc .q{padding:20px 4px}
+.svc .acc .q h3{font-size:1.3rem}
+.svc .acc .body{padding:0 4px 24px 52px}
+.svc ul{list-style:none}
+.svc li{padding:7px 0;font-size:.95rem;color:var(--ink)}
+.svc li span{color:var(--muted)}
 
-/* lightbox */
-.lb{position:fixed;inset:0;background:rgba(10,16,22,.92);display:none;place-items:center;z-index:100;padding:24px}
-.lb.open{display:grid}
-.lb img,.lb video{max-height:88vh;max-width:92vw;border-radius:10px}
-.lb button{position:absolute;top:14px;right:20px;background:none;border:0;color:#fff;font-size:2rem}
+/* ---------- publications ---------- */
+.ptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.ptools input{flex:1 1 260px;padding:13px 18px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font:inherit;color:var(--ink);outline:none}
+.ptools input:focus{border-color:var(--fern)}
+.f{padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:.85rem;font-weight:500;color:var(--muted);transition:all .25s}
+.f.on{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.pc{font-size:.85rem;color:var(--muted);margin:16px 0 4px}
+.plist{list-style:none}
+.plist li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line);animation:fadein .4s var(--ease)}
+.plist .y{font-family:var(--serif);font-size:1.15rem;color:var(--fern)}
+.plist .t{font-weight:500;line-height:1.45}
+.plist .a{font-size:.86rem;color:var(--muted);margin-top:5px}
+.plist .a a{margin-left:8px;color:var(--moss);font-weight:600;text-decoration:none}
+#pmore{margin-top:26px}
 
-footer{grid-column:1/-1;text-align:center;color:var(--muted);font-size:.78rem;padding-top:24px;border-top:1px solid var(--line)}
+/* ---------- footer ---------- */
+footer{background:var(--forest);color:rgba(251,248,241,.75);margin-top:40px}
+footer .wrap{padding:64px 28px 40px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+footer h3{color:var(--paper);font-size:1.7rem;margin-bottom:10px}
+footer h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:12px}
+footer a{display:block;text-decoration:none;padding:3px 0;font-size:.93rem}
+footer a:hover{color:#fff}
+footer .fine{grid-column:1/-1;border-top:1px solid rgba(251,248,241,.14);padding-top:22px;font-size:.78rem;color:rgba(251,248,241,.5)}
+
+/* ---------- lightbox ---------- */
+.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(14,26,20,.94);display:none;place-items:center;padding:24px}
+.lb.open{display:grid;animation:fadein .3s}
+.lb img,.lb video{max-width:min(1200px,94vw);max-height:86vh;border-radius:12px}
+.lb .x{position:absolute;top:18px;right:20px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);color:#fff;font-size:1.4rem}
 
 /* ---------- responsive ---------- */
-@media (max-width:1080px){.grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}}
-@media (max-width:900px){
-  .shell{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 16px 48px}
-  .shell>*,.profile>*{min-width:0}
-  .profile{position:static;display:grid;grid-template-columns:96px 1fr;gap:4px 16px;align-items:center}
-  .avatar{width:96px;height:96px;aspect-ratio:auto;border-radius:50%;grid-row:1/3}
-  .profile h1{font-size:1.35rem;margin:0}
-  .role{font-size:.88rem}
-  .bio,.actions,.facts,.links{grid-column:1/-1}
-  .bio{margin:8px 0 6px}
-  .facts{display:none}
-  .tabs{margin:0 -16px;padding:8px 16px 14px}
-  .tabs ul{width:auto}
-  .feature,.grid2{grid-template-columns:minmax(0,1fr)}
-  .grid4{gap:10px}
+@media (max-width:980px){
+  .links{display:none}.menu{display:block}
+  .nav.open .links{display:flex;position:fixed;top:70px;left:12px;right:12px;flex-direction:column;background:var(--paper);color:var(--forest);border-radius:20px;padding:10px;box-shadow:0 20px 40px rgba(20,40,30,.2)}
+  .nav.open .links a{padding:14px 16px;font-size:1rem}
+  .nav.open .links a.on{background:var(--forest);color:var(--paper)}
+  .nav.open .menu i:first-child{transform:translateY(2.75px) rotate(45deg)}.nav.open .menu i:last-child{transform:translateY(-2.75px) rotate(-45deg)}
+  .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .intro,.phead .grid,.feature,.atlas,.story,.prog,.prog.on,.award,.hon,.explain,.stage{grid-template-columns:minmax(0,1fr)}
+  .intro{gap:40px}.portrait{max-width:420px}
+  .acc .body{grid-template-columns:minmax(0,1fr);padding-left:4px}
+  .story figure{min-height:280px}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:560px){.grid3{grid-template-columns:1fr}.lede{font-size:1.02rem}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  section.block{padding:60px 0}
+  .hero .inner{padding-bottom:12vh}
+  .hero .ctrl{right:16px;bottom:16px}
+  .doors{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .door{aspect-ratio:4/5}.door h3{font-size:1.15rem}.door p{display:none}.door .t{left:14px;right:14px;bottom:14px}
+  .journey{padding:36px 22px;border-radius:22px}
+  .stats{gap:10px}.stat b{font-size:1.8rem}
+  .phead{padding-top:104px}
+  .explain,.story .in{padding:26px}
+  .pipe{grid-template-columns:minmax(0,1fr)}
+  .pipe div:not(:last-child):after{right:auto;left:50%;top:auto;bottom:-13px;transform:translateX(-50%) rotate(90deg)}
+  .acc .q{gap:12px}.acc .q .n{display:none}
+  .seg{border-radius:18px}
+  .tl li{grid-template-columns:70px minmax(0,1fr)}
+  .plist li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .mapbox{padding:8px;border-radius:18px}.maplegend{display:none}
+  .pin .s{transform:scale(2.3)}
+  .placetabs{display:flex}
+  .acc .q{grid-template-columns:minmax(0,1fr) auto}
+  .storyq{min-height:0;padding:34px 26px}.storyq p{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="shell">
 
-<!-- ================= PROFILE ================= -->
-<aside class="profile">
-  <div class="avatar"><img src="media/photos/portrait-lab.jpg" alt="Dr. Lissette Delgado-Cruzata"></div>
-  <h1>Lissette Delgado-Cruzata, PhD, MPH</h1>
-  <p class="role">Associate Professor of Molecular Biology<span>John Jay College of Criminal Justice, CUNY</span></p>
-  <p class="bio">Cancer epigenetics, health equity, and opening science to more students.</p>
-  <div class="actions">
-    <a class="btn fill" href="mailto:ldelgado-cruzata@jjay.cuny.edu">Email</a>
-    <a class="btn" href="https://www.jjay.cuny.edu/faculty/lissette-delgado-cruzata" target="_blank" rel="noopener">Faculty page ↗</a>
+<header class="nav clear" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#home"><span class="mono">LDC</span><span>Delgado-Cruzata</span></a>
+    <ul class="links" id="links">
+      <li><a href="#home" data-v="home">Home</a></li>
+      <li><a href="#research" data-v="research">Research</a></li>
+      <li><a href="#global" data-v="global">Global</a></li>
+      <li><a href="#students" data-v="students">Students &amp; Equity</a></li>
+      <li><a href="#leadership" data-v="leadership">Leadership</a></li>
+      <li><a href="#publications" data-v="publications">Publications</a></li>
+    </ul>
+    <button class="menu" id="menu" aria-label="Menu"><i></i><i></i></button>
   </div>
-  <ul class="facts">
-    <li><i>🏅</i>2026 Distinguished Faculty Award</li>
-    <li><i>🌎</i>Fulbright Scholar, Brazil 2021–22</li>
-    <li><i>🔬</i>NSF HSI Principal Investigator</li>
-    <li><i>📍</i>Department of Sciences, New York</li>
-  </ul>
-  <p class="links"><a href="https://stemvoices.commons.gc.cuny.edu/" target="_blank" rel="noopener">VOICES</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Delgado-Cruzata+L" target="_blank" rel="noopener">PubMed</a> · <a href="https://www.researchgate.net/profile/Lissette-Delgado-Cruzata" target="_blank" rel="noopener">ResearchGate</a></p>
-</aside>
+</header>
 
 <main>
-<nav class="tabs" aria-label="Sections"><ul id="tabs">
-  <li><a href="#overview" data-t="overview">Overview</a></li>
-  <li><a href="#research" data-t="research">Research</a></li>
-  <li><a href="#global" data-t="global">Global</a></li>
-  <li><a href="#mentoring" data-t="mentoring">Mentoring & Equity</a></li>
-  <li><a href="#publications" data-t="publications">Publications</a></li>
-  <li><a href="#media" data-t="media">Media</a></li>
-  <li><a href="#honors" data-t="honors">Honors & Service</a></li>
-</ul></nav>
+<!-- ======================= HOME ======================= -->
+<div class="view" id="home">
+  <section class="hero">
+    <img class="poster" src="media/video/hero-montage.jpg" alt="">
+    <video id="herov" src="media/video/hero-montage.mp4" poster="media/video/hero-montage.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <div class="inner"><div class="wrap">
+      <p class="eyebrow">Molecular Biologist · John Jay College, CUNY</p>
+      <h1><span>Lissette</span><span>Delgado-Cruzata</span></h1>
+      <p class="sub">Reading the chemical marks on our DNA to understand cancer and chronic disease, and opening science to the students who will carry it forward.</p>
+      <div class="cta"><a class="btn fill" href="#explore" data-scroll>Explore her work</a><button class="btn" data-play="media/video/dna-lab.mp4">▶&nbsp; Inside her lab</button></div>
+    </div></div>
+    <button class="ctrl" id="heroctrl" aria-label="Pause background video">❚❚</button>
+    <span class="scrollcue"></span>
+  </section>
 
-<!-- ================= OVERVIEW ================= -->
-<section class="panel" id="overview">
-  <p class="lede">Dr. Delgado-Cruzata studies how epigenetic marks link ancestry and lifestyle to cancer and chronic disease, and she builds programs that help more women and students of color succeed in science.</p>
-
-  <div class="grid4">
-    <div class="card stat"><b>20+</b><span>peer-reviewed papers</span></div>
-    <div class="card stat"><b>$500K</b><span>NSF grant as PI (2024)</span></div>
-    <div class="card stat"><b>~30/yr</b><span>first-year women mentored</span></div>
-    <div class="card stat"><b>6</b><span>PhD programs her mentees joined</span></div>
-  </div>
-
-  <div class="block feature">
-    <div class="vp"><img src="media/video/dna-lab.jpg" alt=""><video src="media/video/dna-lab.mp4" poster="media/video/dna-lab.jpg" preload="none" playsinline></video><button class="pb" aria-label="Play Inside the DNA lab"><span>▶</span></button></div>
-    <div><p class="label">Watch · 1 min</p><h3>Inside the DNA lab</h3><p>She introduces John Jay's DNA lab and the hands-on work students do there.</p></div>
-  </div>
-
-  <div class="block">
-    <p class="label">Focus areas</p>
-    <div class="grid2">
-      <a class="card" href="#research"><div class="ico">🧬</div><h3>Cancer & chronic disease</h3><p>DNA methylation biomarkers in breast cancer and rheumatoid arthritis.</p></a>
-      <a class="card" href="#global"><div class="ico">🌎</div><h3>International collaboration</h3><p>Breast cancer research with Brazil's National Cancer Institute.</p></a>
-      <a class="card" href="#mentoring"><div class="ico">🔬</div><h3>Women & minorities in STEM</h3><p>VOICES, FEMMS and NSF-funded research on who stays in science.</p></a>
-      <a class="card" href="#honors"><div class="ico">🏛️</div><h3>Leadership & service</h3><p>Program leadership, college governance and service to her field.</p></a>
+  <section class="block"><div class="wrap intro">
+    <div class="portrait reveal"><img src="media/photos/portrait-lab.jpg" alt="Dr. Lissette Delgado-Cruzata in her lab coat"><div class="tag"><b>PhD, MPH</b>Columbia University</div></div>
+    <div class="reveal">
+      <p class="eyebrow">About</p>
+      <h2>From Havana to New York, a career spent asking who gets sick, and why.</h2>
+      <p>Trained in biochemistry in Cuba and in environmental health at Columbia, Dr. Delgado-Cruzata now leads an epigenetics lab at John Jay College. Her research follows breast cancer across ancestry and borders, and her programs help more women and students of color stay in science.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="20" data-suf="+">0</b><span>peer-reviewed papers</span></div>
+        <div class="stat"><b data-count="5">0</b><span>countries in her work</span></div>
+        <div class="stat"><b data-count="500" data-pre="$" data-suf="K">0</b><span>NSF HSI grant as PI</span></div>
+      </div>
     </div>
-  </div>
+  </div></section>
 
-  <div class="block">
-    <p class="label">Moments</p>
-    <div class="strip">
-      <figure class="ph" data-full="media/reunion/podium-speaking-2.jpg"><img src="media/reunion/podium-speaking-2.jpg" alt="Accepting the Distinguished Faculty Award" loading="lazy"><figcaption>Distinguished Faculty Award, 2026</figcaption></figure>
-      <figure class="ph" data-full="media/photos/lab-mentoring.jpg"><img src="media/photos/lab-mentoring.jpg" alt="With her research team in the lab" loading="lazy"><figcaption>With her research team</figcaption></figure>
-      <figure class="ph" data-full="media/photos/brazil-icb.jpg"><img src="media/photos/brazil-icb.jpg" alt="In Brazil" loading="lazy"><figcaption>Fieldwork in Brazil</figcaption></figure>
-      <figure class="ph" data-full="media/photos/poster-ra.jpg"><img src="media/photos/poster-ra.jpg" alt="With a student at a research poster" loading="lazy"><figcaption>Undergraduate research day</figcaption></figure>
-      <figure class="ph" data-full="media/teaching-1-wide.jpg"><img src="media/teaching-1.jpg" alt="Leading a VOICES faculty meeting" loading="lazy"><figcaption>VOICES faculty meeting</figcaption></figure>
+  <section class="block" id="explore" style="padding-top:0"><div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Explore</p><h2>Four sides of her work</h2></div>
+    <div class="doors">
+      <a class="door reveal" href="#research"><img src="media/photos/epigenetic-lab-duo.jpg" alt="" loading="lazy"><span class="go">→</span><div class="t"><h3>Research</h3><p>Cancer and chronic disease through the lens of epigenetics.</p></div></a>
+      <a class="door reveal" href="#global"><img src="media/photos/brazil-icb.jpg" alt="" loading="lazy"><span class="go">→</span><div class="t"><h3>Global</h3><p>Fulbright work in Brazil and partners across three continents.</p></div></a>
+      <a class="door reveal" href="#students"><img src="media/photos/prism-group-1.jpg" alt="" loading="lazy" style="object-position:70% center"><span class="go">→</span><div class="t"><h3>Students &amp; Equity</h3><p>Keeping women and students of color in science.</p></div></a>
+      <a class="door reveal" href="#leadership"><img src="media/reunion/podium-speaking-2.jpg" alt="" loading="lazy"><span class="go">→</span><div class="t"><h3>Leadership</h3><p>Honors, service and her voice on the national stage.</p></div></a>
     </div>
-  </div>
-</section>
+  </div></section>
 
-<!-- ================= RESEARCH ================= -->
-<section class="panel" id="research">
-  <p class="lede">Her lab studies DNA methylation and microRNAs, and how they connect ancestry, lifestyle and disease, with the goal of reducing health disparities.</p>
-
-  <div class="grid2">
-    <div class="card topic"><span><span class="chip">NIH · Fulbright</span></span><h3>Breast cancer & ancestry</h3><p>Why Latina and Black women die more often from breast cancer, studied through methylation biomarkers and genetic ancestry in New York and Brazil.</p><button class="n" data-f="bc">Papers →</button></div>
-    <div class="card topic"><span><span class="chip">ERA Study · PI</span></span><h3>Rheumatoid arthritis</h3><p>Blood-based methylation markers of RA in Hispanic patients, linked to joint damage and treatment.</p><button class="n" data-f="ra">Papers →</button></div>
-    <div class="card topic"><span><span class="chip">John Jay × Hostos</span></span><h3>Cancer cell biology</h3><p>How DNMT enzymes, BRCA1, chemotherapy drugs and green-tea compounds shape microRNAs in breast cancer cells.</p><button class="n" data-f="cell">Papers →</button></div>
-    <div class="card topic"><span><span class="chip">Collaborative</span></span><h3>Lifestyle, twins & other cancers</h3><p>Diet and methylation, identical-twin studies, and methylation in liver, prostate and brain tumors.</p><button class="n" data-f="env">Papers →</button></div>
-  </div>
-
-  <div class="block grid3 duo">
-    <figure class="ph" data-full="media/photos/lab-team-1.jpg"><img src="media/photos/lab-team-1.jpg" alt="Students working in her lab" loading="lazy"><figcaption>Her research students at work</figcaption></figure>
-    <figure class="ph" data-full="media/photos/epigenetic-lab-duo.jpg"><img src="media/photos/epigenetic-lab-duo.jpg" alt="In the Epigenetic Lab" loading="lazy"><figcaption>In the Epigenetic Lab</figcaption></figure>
-    <figure class="ph" data-full="media/photos/lab-tablet.jpg"><img src="media/photos/lab-tablet.jpg" alt="Reviewing results with a student" loading="lazy"><figcaption>Reviewing results with a student</figcaption></figure>
-  </div>
-
-  <div class="block">
-    <p class="label">Funding</p>
-    <span class="chip">NIH SC2 · PI, 2018–21</span><span class="chip">Fulbright, 2021–22</span><span class="chip">PSC-CUNY, 2016–19</span><span class="chip">ASCB Visiting Professor, 2016–18</span>
-  </div>
-</section>
-
-<!-- ================= GLOBAL ================= -->
-<section class="panel" id="global">
-  <p class="lede">Her work on ancestry and breast cancer extends to Brazil and beyond.</p>
-  <div class="grid2">
-    <div class="map">
-      <svg viewBox="0 0 900 600" role="img" aria-label="Map linking New York with Rio de Janeiro, Serbia and Havana">
-        <defs><pattern id="d" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#2a4556"/></pattern></defs>
-        <rect width="900" height="600" fill="url(#d)"/>
-        <path class="arc" d="M216 116 Q 260 330 401 497"/><path class="arc" d="M216 116 Q 500 -20 779 89"/><path class="arc" d="M166 221 Q 170 150 216 116" style="opacity:.5"/>
-        <g transform="translate(216 116)"><circle class="halo" r="10"/><circle r="7" fill="#fff"/><text x="14" y="5">New York</text></g>
-        <g transform="translate(401 497)"><circle class="halo" r="10"/><circle r="7" fill="#d4a23e"/><text x="14" y="5">Rio de Janeiro</text></g>
-        <g transform="translate(779 89)"><circle class="halo" r="10"/><circle r="7" fill="#d4a23e"/><text x="-60" y="-16">Serbia</text></g>
-        <g transform="translate(166 221)"><circle r="6" fill="#93a4b0"/><text x="-74" y="26" style="fill:#c9d3da">Havana</text></g>
-      </svg>
+  <section class="block" style="padding-top:0"><div class="wrap">
+    <div class="journey reveal">
+      <div class="head"><p class="eyebrow">Her path</p><h2>Three decades, one through-line</h2><p>Tap a year to follow her career.</p></div>
+      <div class="years" id="years"></div>
+      <div class="stage" id="stage"></div>
+      <div class="jnav"><button id="jprev" aria-label="Previous">←</button><button id="jnext" aria-label="Next">→</button></div>
     </div>
-    <figure class="ph" data-full="media/photos/brazil-icb.jpg" style="aspect-ratio:auto"><img src="media/photos/brazil-icb.jpg" alt="Dr. Delgado-Cruzata in Brazil" loading="lazy"><figcaption>Instituto de Ciências Biológicas, Brazil</figcaption></figure>
-  </div>
-  <div class="block grid3">
-    <div class="card place"><p class="where">Brazil</p><h3>National Cancer Institute</h3><p>Fulbright study of breast cancer in Black and Brown Brazilian women, which continues with INCA researchers.</p></div>
-    <div class="card place"><p class="where">Serbia</p><h3>Twin epigenetics</h3><p>Methylation, personality and impulsivity in identical twins.</p></div>
-    <div class="card place"><p class="where">Cuba</p><h3>University of Havana</h3><p>Where she studied biochemistry and began her research career.</p></div>
-  </div>
-</section>
-
-<!-- ================= MENTORING ================= -->
-<section class="panel" id="mentoring">
-  <p class="lede">She treats keeping students in science as a research question, and she brings undergraduates into real research.</p>
-
-  <div class="feature">
-    <div class="vp"><img src="media/video/equity-talk.jpg" alt=""><video src="media/video/equity-talk.mp4" poster="media/video/equity-talk.jpg" preload="none" playsinline></video><button class="pb" aria-label="Play Equity in Education"><span>▶</span></button></div>
-    <div><p class="label">Watch · 5 min · 2024</p><h3>Equity in Education</h3><p>Her HSI STEM Hub talk on why capable students leave science majors, and what her team is doing about it.</p></div>
-  </div>
-
-  <div class="block grid2">
-    <div class="card"><span class="chip">NSF #2150423</span><h3>VOICES</h3><p>Trains STEM faculty to build lessons around students' own experiences and identities.</p><a class="more" href="https://stemvoices.commons.gc.cuny.edu/" target="_blank" rel="noopener">Visit VOICES ↗</a></div>
-    <div class="card"><span class="chip clay">Since 2020</span><h3>FEMMS</h3><div class="big">~30 / year</div><p>Peer mentoring for first-year women in science, co-directed with SUNY Farmingdale.</p></div>
-    <div class="card"><span class="chip clay">NSF HSI · PI</span><h3>STEM retention</h3><div class="big">$500K</div><p>Interventions, peer mentoring and faculty training to raise STEM graduation.</p></div>
-    <div class="card"><span class="chip">NSF #2345273</span><h3>Pre-College Program</h3><p>Support and early connection to science majors for Latino and African American students.</p></div>
-  </div>
-
-  <div class="block">
-    <p class="label">Her mentees went on to</p>
-    <div class="dest"><span>Princeton</span><span>Stanford</span><span>Cornell</span><span>Duke</span><span>Texas A&M</span><span>Rutgers</span></div>
-  </div>
-
-  <div class="block grid3 duo">
-    <figure class="ph" data-full="media/photos/prism-group-1.jpg"><img src="media/photos/prism-group-1.jpg" alt="Her research students" loading="lazy"><figcaption>Her PRISM research students</figcaption></figure>
-    <figure class="ph" data-full="media/photos/lab-team-2.jpg"><img src="media/photos/lab-team-2.jpg" alt="Students at the bench" loading="lazy"><figcaption>Hands-on bench work</figcaption></figure>
-    <figure class="ph" data-full="media/reunion/group-students-alumni.jpg"><img src="media/reunion/group-students-alumni.jpg" alt="With students and alumni" loading="lazy"><figcaption>With students and alumni, 2026</figcaption></figure>
-  </div>
-
-  <div class="block">
-    <p class="label">Courses she built</p>
-    <span class="chip">Race and Science</span><span class="chip">Capstone in Cancer Biology</span><span class="chip">Topics in Cell & Molecular Biology</span><span class="chip">Advanced Genetics</span><span class="chip">Modern Biology</span>
-  </div>
-</section>
-
-<!-- ================= PUBLICATIONS ================= -->
-<section class="panel" id="publications">
-  <div class="ptools">
-    <input id="ps" type="search" placeholder="Search publications" aria-label="Search publications">
-    <button class="f on" data-f="all">All</button><button class="f" data-f="bc">Breast cancer</button><button class="f" data-f="ra">Arthritis</button><button class="f" data-f="cell">Cell biology</button><button class="f" data-f="env">Lifestyle & other</button><button class="f" data-f="edu">STEM education</button>
-  </div>
-  <div class="pc" id="pc"></div>
-  <ul class="plist" id="pl"></ul>
-  <button class="btn" id="pmore">Show all</button>
-</section>
-
-<!-- ================= MEDIA ================= -->
-<section class="panel" id="media">
-  <div class="grid3">
-    <div><div class="vp"><img src="media/video/dna-lab.jpg" alt=""><video src="media/video/dna-lab.mp4" poster="media/video/dna-lab.jpg" preload="none" playsinline></video><button class="pb" aria-label="Play"><span>▶</span></button></div><div class="vt"><b>Inside the DNA lab</b><span>John Jay College · 1 min</span></div></div>
-    <div><div class="vp"><img src="media/video/equity-talk.jpg" alt=""><video src="media/video/equity-talk.mp4" poster="media/video/equity-talk.jpg" preload="none" playsinline></video><button class="pb" aria-label="Play"><span>▶</span></button></div><div class="vt"><b>Equity in Education</b><span>HSI STEM Hub talk · 5 min</span></div></div>
-    <div><div class="vp"><img src="media/video/interview.jpg" alt=""><video src="media/video/interview.mp4" poster="media/video/interview.jpg" preload="none" playsinline></video><button class="pb" aria-label="Play"><span>▶</span></button></div><div class="vt"><b>With Dr. Nelson Núñez Rodríguez</b><span>HSI STEM Hub interview · 9 min</span></div></div>
-  </div>
-  <p class="vt" style="margin-top:14px"><span>Also: her 2019 keynote, <a href="https://www.youtube.com/watch?v=f0bDlWOpuWg" target="_blank" rel="noopener">"Successes and challenges of a Latinx scientist" ↗</a></span></p>
-
-  <div class="block">
-    <div class="ptools" id="gf">
-      <button class="f on" data-g="all">All</button><button class="f" data-g="lab">Lab & students</button><button class="f" data-g="talks">Talks</button><button class="f" data-g="honors">Honors</button>
-    </div>
-    <div class="masonry" id="gal"></div>
-  </div>
-</section>
-
-<!-- ================= HONORS ================= -->
-<section class="panel" id="honors">
-  <div class="feature">
-    <figure class="ph" data-full="media/reunion/award-honorees.jpg" style="aspect-ratio:4/3"><img src="media/reunion/award-honorees.jpg" alt="Honorees at the 2026 Alumni Reunion" loading="lazy" style="object-position:center 30%"><figcaption>2026 Alumni Reunion</figcaption></figure>
-    <div><p class="label">October 27, 2026</p><h3>Distinguished Faculty Award</h3><p>Honored by the John Jay College Alumni Association for her impact on students.</p></div>
-  </div>
-
-  <div class="block grid2">
-    <div>
-      <p class="label">Honors</p>
-      <ul class="tl">
-        <li><span class="yr">2026</span><div><b>Distinguished Faculty Award</b><span>John Jay Alumni Association</span></div></li>
-        <li><span class="yr">2025</span><div><b>Faculty Research & Scholarship Award</b><span>John Jay College</span></div></li>
-        <li><span class="yr">2021–22</span><div><b>Fulbright Scholar</b><span>National Cancer Institute, Brazil</span></div></li>
-        <li><span class="yr">2019</span><div><b>Outstanding Scholarly Mentoring Award</b><span>John Jay College</span></div></li>
-        <li><span class="yr">2017–18</span><div><b>Linkage Fellow</b><span>American Society for Cell Biology</span></div></li>
-        <li><span class="yr">2012</span><div><b>Women in Cancer Research Award</b><span>AACR</span></div></li>
-        <li><span class="yr">Honoree</span><div><b>Latinas in Higher Education Conference</b><span>Bronx Community College, CUNY</span></div></li>
-      </ul>
-    </div>
-    <div>
-      <p class="label">Leadership & service</p>
-      <ul class="svc">
-        <li><b>Project Lead</b>, VOICES</li>
-        <li><b>Principal Investigator</b>, NSF HSI grant</li>
-        <li><b>Co-Director</b>, FEMMS</li>
-        <li><b>Principal Investigator</b>, Epigenetics of RA Study</li>
-        <li><b>College Senate & Council</b>, Sciences representative</li>
-        <li><b>Curriculum committee</b>, Department of Sciences</li>
-        <li><b>Peer reviewer</b>, <i>Epigenetics</i>, <i>Int J Epidemiology</i>, <i>CEBP</i> and more</li>
-      </ul>
-      <figure class="ph" data-full="media/photos/latinas-honorees.jpg" style="margin-top:16px;aspect-ratio:4/3"><img src="media/photos/latinas-honorees.jpg" alt="Honorees at the Latinas in Higher Education Conference" loading="lazy"><figcaption>Latinas in Higher Education Conference</figcaption></figure>
-    </div>
-  </div>
-
-  <div class="block feature">
-    <div class="vp"><img src="media/video/interview.jpg" alt=""><video src="media/video/interview.mp4" poster="media/video/interview.jpg" preload="none" playsinline></video><button class="pb" aria-label="Play interview"><span>▶</span></button></div>
-    <div><p class="label">Watch · 9 min</p><h3>In conversation with Dr. Nelson Núñez Rodríguez</h3><p>Recorded by the HSI STEM Hub.</p></div>
-  </div>
-</section>
-</main>
-
-<footer>© <span id="yr"></span> Lissette Delgado-Cruzata · John Jay College of Criminal Justice, CUNY · Photos courtesy of Dr. Delgado-Cruzata and the John Jay 2026 Alumni Reunion</footer>
+  </div></section>
 </div>
 
-<div class="lb" id="lb"><button aria-label="Close" id="lbx">×</button><div id="lbb"></div></div>
+<!-- ======================= RESEARCH ======================= -->
+<div class="view" id="research">
+  <section class="phead"><div class="wrap grid">
+    <div>
+      <p class="eyebrow">Research</p>
+      <h1>The marks that switch genes on and off</h1>
+      <p class="dek">Her lab studies DNA methylation, a chemical layer on top of our genes, to understand why some people face higher risk of cancer and chronic disease than others.</p>
+      <div class="chips"><span class="chip">Epigenetics</span><span class="chip">Breast cancer</span><span class="chip">Health disparities</span><span class="chip">Rheumatoid arthritis</span></div>
+    </div>
+    <figure class="media zoom" data-full="media/photos/lab-team-1.jpg"><img src="media/photos/lab-team-1.jpg" alt="Her research students working in the lab"></figure>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="explain reveal">
+      <div>
+        <p class="eyebrow">In 30 seconds</p>
+        <h3>What is DNA methylation?</h3>
+        <p>Tiny chemical tags sit on DNA and act like dimmer switches: the genetic code stays the same, but a tagged gene can go quiet. Diet, environment and ancestry can shift these tags, which makes them useful clues to disease risk.</p>
+        <div class="toggle" role="group" aria-label="Methylation"><button class="on" data-m="0">Unmethylated</button><button data-m="1">Add methyl tags</button></div>
+        <p class="state" id="mstate">Gene is open and being read.</p>
+      </div>
+      <svg class="dna" id="dna" viewBox="0 0 520 260" aria-hidden="true">
+        <rect x="0" y="0" width="520" height="260" rx="18" fill="#E1E9D9"/>
+        <path d="M30 120 C 95 70, 160 170, 225 120 S 355 70, 420 120 S 485 150, 495 130" stroke="#3E6A4E" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M30 140 C 95 190, 160 90, 225 140 S 355 190, 420 140 S 485 110, 495 128" stroke="#6E9272" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g stroke="#A9BCA0" stroke-width="3" stroke-linecap="round"><path d="M62 104v52"/><path d="M95 112v36"/><path d="M128 128v4"/><path d="M190 110v40"/><path d="M262 106v48"/><path d="M300 126v8"/><path d="M340 102v56"/><path d="M380 110v40"/><path d="M450 118v24"/></g>
+        <rect x="150" y="196" width="220" height="34" rx="17" fill="#1E3B2E"/><text x="260" y="218" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#FBF8F1" font-weight="600">GENE</text>
+        <g class="rna"><path d="M380 213 h70" stroke="#B49A57" stroke-width="3" stroke-dasharray="6 5"/><text x="456" y="218" font-family="Inter,sans-serif" font-size="12" fill="#5D695F">reading</text></g>
+        <g fill="#B49A57"><circle class="me" cx="62" cy="96" r="9"/><circle class="me" cx="190" cy="102" r="9"/><circle class="me" cx="262" cy="98" r="9"/><circle class="me" cx="340" cy="94" r="9"/><circle class="me" cx="380" cy="102" r="9"/></g>
+      </svg>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Research areas</p><h2>Open a project</h2></div>
+    <div class="acc reveal" id="racc">
+      <div class="open">
+        <button class="q"><span class="n">01</span><h3>Breast cancer &amp; ancestry<small>Why Latina and Black women die of breast cancer more often</small></h3><span class="pm"></span></button>
+        <div class="a"><div><div class="body">
+          <div class="facts3">
+            <div><b>The question</b><p>In the U.S., Latinas are diagnosed with breast cancer less often than other women, yet are more likely to die from it.</p></div>
+            <div><b>Her approach</b><p>She measures methylation marks and pairs them with each woman's genetic ancestry, working with the New York site of the Breast Cancer Family Registry and Brazil's National Cancer Institute.</p></div>
+            <div><b>Along the way</b><p>Studies of sisters with and without breast cancer, and a diet and weight-loss study in survivors that showed these marks can shift with lifestyle.</p></div>
+            <div class="chips" style="margin-top:0"><span class="chip">NIH SC2 · PI 2018–21</span><span class="chip">Fulbright 2021–22</span><span class="chip">PSC-CUNY 2016–19</span></div>
+            <button class="link" data-pubs="bc">See all breast cancer papers →</button>
+          </div>
+          <div>
+            <figure class="zoom" data-full="media/photos/epigenetic-lab-duo.jpg"><img src="media/photos/epigenetic-lab-duo.jpg" alt="Dr. Delgado-Cruzata with a colleague in the epigenetics lab" loading="lazy"></figure>
+            <div class="papers">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Global+DNA+methylation+levels+in+white+blood+cell+DNA+from+sisters+discordant+for+breast+cancer" target="_blank" rel="noopener">Global DNA methylation in sisters discordant for breast cancer<i>Epigenetics, 2012 · first author</i></a>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Dietary+modifications+weight+loss+global+DNA+methylation+breast+cancer+survivors" target="_blank" rel="noopener">Diet, weight loss and DNA methylation in breast cancer survivors<i>Journal of Nutrition, 2015 · first author</i></a>
+            </div>
+          </div>
+        </div></div></div>
+      </div>
+      <div>
+        <button class="q"><span class="n">02</span><h3>Rheumatoid arthritis<small>A blood test for a disease that damages joints</small></h3><span class="pm"></span></button>
+        <div class="a"><div><div class="body">
+          <div class="facts3">
+            <div><b>The question</b><p>Can DNA circulating in the blood reveal rheumatoid arthritis, and how much damage it is doing?</p></div>
+            <div><b>Her approach</b><p>As principal investigator of the Epigenetics of RA (ERA) Study, she measures methylation in cell-free DNA from Hispanic patients.</p></div>
+            <div><b>What she found</b><p>Lower methylation of the <i>DUSP22</i> gene was linked to RA and to joint-space narrowing, a sign of joint damage (2025 preprint).</p></div>
+            <button class="link" data-pubs="ra">See arthritis papers →</button>
+          </div>
+          <div>
+            <figure class="zoom" data-full="media/photos/poster-ra.jpg"><img src="media/photos/poster-ra.jpg" alt="With a student at a research poster" loading="lazy" style="object-position:center 30%"></figure>
+            <div class="papers"><a href="https://www.preprints.org/manuscript/202509.0722" target="_blank" rel="noopener">DUSP22 hypomethylation in cell-free DNA and rheumatoid arthritis<i>Preprints.org, 2025 · first author</i></a></div>
+          </div>
+        </div></div></div>
+      </div>
+      <div>
+        <button class="q"><span class="n">03</span><h3>Cancer cell biology<small>How enzymes and drugs reshape breast cancer cells</small></h3><span class="pm"></span></button>
+        <div class="a"><div><div class="body">
+          <div class="facts3">
+            <div><b>The question</b><p>What happens inside breast cancer cells when the enzymes that write methylation marks, or the drugs that target them, change?</p></div>
+            <div><b>Her approach</b><p>She studies DNMT enzymes, BRCA1 and microRNAs in cell lines, including cells from Breast Cancer Family Registry participants, and tests chemotherapy drugs and green-tea compounds with chemists at Hostos Community College.</p></div>
+            <div><b>In the classroom</b><p>A CUNY grant brought microRNA and RNA arrays into her advanced courses, so students work with the same tools.</p></div>
+            <div class="chips" style="margin-top:0"><span class="chip">ASCB Visiting Professor 2016–18</span><span class="chip">John Jay × Hostos</span></div>
+            <button class="link" data-pubs="cell">See cell biology papers →</button>
+          </div>
+          <div>
+            <figure class="zoom" data-full="media/photos/lab-tablet.jpg"><img src="media/photos/lab-tablet.jpg" alt="Reviewing results with a student" loading="lazy"></figure>
+            <div class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Cytotoxicity+crosslinking+and+biological+activity+of+three+mitomycins" target="_blank" rel="noopener">Cytotoxicity, crosslinking and biological activity of three mitomycins<i>Bioorganic Chemistry, 2022</i></a></div>
+          </div>
+        </div></div></div>
+      </div>
+      <div>
+        <button class="q"><span class="n">04</span><h3>Twins, lifestyle &amp; other cancers<small>Collaborations that test how environment writes on DNA</small></h3><span class="pm"></span></button>
+        <div class="a"><div><div class="body">
+          <div class="facts3">
+            <div><b>Identical twins</b><p>With partners in Serbia, she compared 92 identical twins and found methylation differences in a dopamine gene that tracked with impulsivity.</p></div>
+            <div><b>Early life</b><p>Part of a Columbia team that linked methylation in adults to the nutrition they had before birth.</p></div>
+            <div><b>Other cancers</b><p>Methylation in prostate tumors, glioblastoma and liver cancer, from her years in Columbia's cancer epidemiology program.</p></div>
+            <button class="link" data-pubs="env">See these papers →</button>
+          </div>
+          <div class="papers" style="margin-top:0;align-content:start">
+            <a href="https://www.frontiersin.org/articles/10.3389/fgene.2022.1067276" target="_blank" rel="noopener">MB-COMT methylation in identical twins and impulsivity<i>Frontiers in Genetics, 2023</i></a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Adult+global+DNA+methylation+in+relation+to+prenatal+nutrition" target="_blank" rel="noopener">Adult DNA methylation and prenatal nutrition<i>International Journal of Epidemiology, 2011</i></a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=DNA+methylation+changes+correlate+with+Gleason+score+and+tumor+stage+in+prostate+cancer" target="_blank" rel="noopener">Methylation, Gleason score and stage in prostate cancer<i>DNA and Cell Biology, 2012 · first author</i></a>
+          </div>
+        </div></div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap feature reveal">
+    <div class="vp"><img src="media/video/dna-lab.jpg" alt=""><video src="media/video/dna-lab.mp4" preload="none" playsinline></video><button class="pb" aria-label="Play Inside John Jay's DNA lab"><span>▶</span></button></div>
+    <div><p class="eyebrow">Watch · 1 min</p><h3>Inside John Jay's DNA lab</h3><p>She walks through the lab where her students learn the techniques behind this research, from extracting DNA to running sequencers.</p></div>
+  </div></section>
+</div>
+
+<!-- ======================= GLOBAL ======================= -->
+<div class="view" id="global">
+  <section class="phead"><div class="wrap grid">
+    <div>
+      <p class="eyebrow">Global</p>
+      <h1>Science that crosses borders</h1>
+      <p class="dek">Breast cancer doesn't affect every population the same way. To understand why, she works with scientists in Brazil, Serbia and beyond, and brings what she learns back to her students in New York.</p>
+      <div class="chips"><span class="chip">Fulbright Scholar</span><span class="chip">Brazil · INCA</span><span class="chip">Serbia</span><span class="chip">Netherlands</span><span class="chip">Cuba</span></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Interactive map</p><h2>Where her work reaches</h2><p>Select a place to see the project.</p></div>
+    <div class="placetabs" id="ptabs"></div>
+    <div class="atlas reveal">
+      <div class="mapbox">
+        <svg viewBox="0 0 900 585" id="map" role="img" aria-label="Map of her collaborations">
+          <path class="land" d="M0.0 0.0h0M12.4 0.0h0M24.8 0.0h0M37.1 0.0h0M49.5 0.0h0M61.9 0.0h0M74.3 0.0h0M86.6 0.0h0M99.0 0.0h0M111.4 0.0h0M123.8 0.0h0M136.1 0.0h0M148.5 0.0h0M160.9 0.0h0M173.3 0.0h0M185.6 0.0h0M272.3 0.0h0M284.6 0.0h0M297.0 0.0h0M309.4 0.0h0M346.5 0.0h0M445.5 0.0h0M457.9 0.0h0M470.3 0.0h0M754.9 0.0h0M767.3 0.0h0M779.6 0.0h0M792.0 0.0h0M804.4 0.0h0M816.8 0.0h0M841.5 0.0h0M853.9 0.0h0M866.3 0.0h0M878.6 0.0h0M891.0 0.0h0M0.0 12.4h0M12.4 12.4h0M24.8 12.4h0M37.1 12.4h0M49.5 12.4h0M61.9 12.4h0M74.3 12.4h0M86.6 12.4h0M99.0 12.4h0M111.4 12.4h0M123.8 12.4h0M136.1 12.4h0M148.5 12.4h0M160.9 12.4h0M173.3 12.4h0M185.6 12.4h0M297.0 12.4h0M309.4 12.4h0M321.8 12.4h0M358.9 12.4h0M754.9 12.4h0M767.3 12.4h0M779.6 12.4h0M792.0 12.4h0M804.4 12.4h0M816.8 12.4h0M891.0 12.4h0M0.0 24.8h0M12.4 24.8h0M24.8 24.8h0M37.1 24.8h0M49.5 24.8h0M61.9 24.8h0M74.3 24.8h0M86.6 24.8h0M99.0 24.8h0M111.4 24.8h0M123.8 24.8h0M136.1 24.8h0M148.5 24.8h0M160.9 24.8h0M173.3 24.8h0M185.6 24.8h0M198.0 24.8h0M297.0 24.8h0M309.4 24.8h0M321.8 24.8h0M334.1 24.8h0M346.5 24.8h0M358.9 24.8h0M371.3 24.8h0M693.0 24.8h0M705.4 24.8h0M792.0 24.8h0M804.4 24.8h0M866.3 24.8h0M878.6 24.8h0M891.0 24.8h0M0.0 37.1h0M12.4 37.1h0M24.8 37.1h0M37.1 37.1h0M49.5 37.1h0M61.9 37.1h0M74.3 37.1h0M86.6 37.1h0M99.0 37.1h0M111.4 37.1h0M123.8 37.1h0M136.1 37.1h0M148.5 37.1h0M160.9 37.1h0M173.3 37.1h0M185.6 37.1h0M198.0 37.1h0M210.4 37.1h0M222.8 37.1h0M235.1 37.1h0M284.6 37.1h0M297.0 37.1h0M309.4 37.1h0M321.8 37.1h0M334.1 37.1h0M346.5 37.1h0M358.9 37.1h0M371.3 37.1h0M693.0 37.1h0M705.4 37.1h0M767.3 37.1h0M841.5 37.1h0M853.9 37.1h0M866.3 37.1h0M878.6 37.1h0M891.0 37.1h0M0.0 49.5h0M12.4 49.5h0M24.8 49.5h0M37.1 49.5h0M49.5 49.5h0M61.9 49.5h0M74.3 49.5h0M86.6 49.5h0M99.0 49.5h0M111.4 49.5h0M123.8 49.5h0M136.1 49.5h0M148.5 49.5h0M160.9 49.5h0M173.3 49.5h0M185.6 49.5h0M198.0 49.5h0M210.4 49.5h0M222.8 49.5h0M235.1 49.5h0M247.5 49.5h0M284.6 49.5h0M297.0 49.5h0M309.4 49.5h0M321.8 49.5h0M334.1 49.5h0M346.5 49.5h0M358.9 49.5h0M371.3 49.5h0M383.6 49.5h0M396.0 49.5h0M668.3 49.5h0M680.6 49.5h0M705.4 49.5h0M717.8 49.5h0M754.9 49.5h0M767.3 49.5h0M779.6 49.5h0M792.0 49.5h0M804.4 49.5h0M816.8 49.5h0M829.1 49.5h0M841.5 49.5h0M853.9 49.5h0M866.3 49.5h0M878.6 49.5h0M891.0 49.5h0M12.4 61.9h0M24.8 61.9h0M37.1 61.9h0M49.5 61.9h0M61.9 61.9h0M74.3 61.9h0M86.6 61.9h0M99.0 61.9h0M111.4 61.9h0M123.8 61.9h0M136.1 61.9h0M148.5 61.9h0M160.9 61.9h0M173.3 61.9h0M185.6 61.9h0M198.0 61.9h0M210.4 61.9h0M222.8 61.9h0M235.1 61.9h0M247.5 61.9h0M259.9 61.9h0M272.3 61.9h0M284.6 61.9h0M297.0 61.9h0M309.4 61.9h0M321.8 61.9h0M334.1 61.9h0M346.5 61.9h0M358.9 61.9h0M371.3 61.9h0M383.6 61.9h0M705.4 61.9h0M717.8 61.9h0M742.5 61.9h0M754.9 61.9h0M767.3 61.9h0M779.6 61.9h0M792.0 61.9h0M804.4 61.9h0M816.8 61.9h0M829.1 61.9h0M841.5 61.9h0M853.9 61.9h0M866.3 61.9h0M878.6 61.9h0M891.0 61.9h0M37.1 74.3h0M49.5 74.3h0M61.9 74.3h0M74.3 74.3h0M86.6 74.3h0M99.0 74.3h0M111.4 74.3h0M123.8 74.3h0M136.1 74.3h0M148.5 74.3h0M160.9 74.3h0M173.3 74.3h0M185.6 74.3h0M198.0 74.3h0M210.4 74.3h0M222.8 74.3h0M235.1 74.3h0M247.5 74.3h0M259.9 74.3h0M272.3 74.3h0M284.6 74.3h0M297.0 74.3h0M309.4 74.3h0M321.8 74.3h0M346.5 74.3h0M396.0 74.3h0M408.4 74.3h0M717.8 74.3h0M730.1 74.3h0M742.5 74.3h0M754.9 74.3h0M767.3 74.3h0M779.6 74.3h0M792.0 74.3h0M804.4 74.3h0M816.8 74.3h0M829.1 74.3h0M841.5 74.3h0M853.9 74.3h0M866.3 74.3h0M878.6 74.3h0M891.0 74.3h0M24.8 86.6h0M37.1 86.6h0M49.5 86.6h0M61.9 86.6h0M74.3 86.6h0M86.6 86.6h0M99.0 86.6h0M111.4 86.6h0M123.8 86.6h0M136.1 86.6h0M148.5 86.6h0M160.9 86.6h0M173.3 86.6h0M185.6 86.6h0M198.0 86.6h0M210.4 86.6h0M222.8 86.6h0M235.1 86.6h0M247.5 86.6h0M259.9 86.6h0M272.3 86.6h0M284.6 86.6h0M297.0 86.6h0M309.4 86.6h0M321.8 86.6h0M334.1 86.6h0M346.5 86.6h0M358.9 86.6h0M717.8 86.6h0M730.1 86.6h0M742.5 86.6h0M754.9 86.6h0M767.3 86.6h0M779.6 86.6h0M792.0 86.6h0M804.4 86.6h0M816.8 86.6h0M829.1 86.6h0M841.5 86.6h0M853.9 86.6h0M866.3 86.6h0M878.6 86.6h0M891.0 86.6h0M24.8 99.0h0M37.1 99.0h0M49.5 99.0h0M61.9 99.0h0M74.3 99.0h0M86.6 99.0h0M99.0 99.0h0M111.4 99.0h0M123.8 99.0h0M136.1 99.0h0M148.5 99.0h0M160.9 99.0h0M173.3 99.0h0M185.6 99.0h0M198.0 99.0h0M210.4 99.0h0M222.8 99.0h0M235.1 99.0h0M247.5 99.0h0M259.9 99.0h0M272.3 99.0h0M284.6 99.0h0M297.0 99.0h0M309.4 99.0h0M321.8 99.0h0M334.1 99.0h0M358.9 99.0h0M717.8 99.0h0M730.1 99.0h0M742.5 99.0h0M754.9 99.0h0M767.3 99.0h0M779.6 99.0h0M816.8 99.0h0M829.1 99.0h0M841.5 99.0h0M853.9 99.0h0M866.3 99.0h0M878.6 99.0h0M24.8 111.4h0M37.1 111.4h0M49.5 111.4h0M61.9 111.4h0M74.3 111.4h0M86.6 111.4h0M99.0 111.4h0M111.4 111.4h0M123.8 111.4h0M136.1 111.4h0M148.5 111.4h0M160.9 111.4h0M173.3 111.4h0M185.6 111.4h0M198.0 111.4h0M210.4 111.4h0M222.8 111.4h0M235.1 111.4h0M247.5 111.4h0M259.9 111.4h0M272.3 111.4h0M284.6 111.4h0M297.0 111.4h0M309.4 111.4h0M321.8 111.4h0M680.6 111.4h0M693.0 111.4h0M705.4 111.4h0M717.8 111.4h0M730.1 111.4h0M792.0 111.4h0M829.1 111.4h0M841.5 111.4h0M853.9 111.4h0M866.3 111.4h0M24.8 123.8h0M37.1 123.8h0M49.5 123.8h0M61.9 123.8h0M74.3 123.8h0M86.6 123.8h0M99.0 123.8h0M111.4 123.8h0M123.8 123.8h0M136.1 123.8h0M148.5 123.8h0M160.9 123.8h0M173.3 123.8h0M185.6 123.8h0M198.0 123.8h0M210.4 123.8h0M222.8 123.8h0M235.1 123.8h0M247.5 123.8h0M259.9 123.8h0M272.3 123.8h0M284.6 123.8h0M297.0 123.8h0M680.6 123.8h0M693.0 123.8h0M705.4 123.8h0M717.8 123.8h0M841.5 123.8h0M853.9 123.8h0M878.6 123.8h0M891.0 123.8h0M37.1 136.1h0M49.5 136.1h0M61.9 136.1h0M74.3 136.1h0M86.6 136.1h0M99.0 136.1h0M111.4 136.1h0M123.8 136.1h0M136.1 136.1h0M148.5 136.1h0M160.9 136.1h0M173.3 136.1h0M185.6 136.1h0M198.0 136.1h0M210.4 136.1h0M222.8 136.1h0M235.1 136.1h0M247.5 136.1h0M259.9 136.1h0M272.3 136.1h0M284.6 136.1h0M680.6 136.1h0M693.0 136.1h0M705.4 136.1h0M792.0 136.1h0M804.4 136.1h0M841.5 136.1h0M853.9 136.1h0M878.6 136.1h0M891.0 136.1h0M49.5 148.5h0M61.9 148.5h0M74.3 148.5h0M86.6 148.5h0M99.0 148.5h0M111.4 148.5h0M123.8 148.5h0M136.1 148.5h0M148.5 148.5h0M160.9 148.5h0M173.3 148.5h0M185.6 148.5h0M198.0 148.5h0M210.4 148.5h0M222.8 148.5h0M235.1 148.5h0M247.5 148.5h0M259.9 148.5h0M272.3 148.5h0M284.6 148.5h0M717.8 148.5h0M730.1 148.5h0M742.5 148.5h0M754.9 148.5h0M767.3 148.5h0M779.6 148.5h0M853.9 148.5h0M61.9 160.9h0M74.3 160.9h0M86.6 160.9h0M99.0 160.9h0M111.4 160.9h0M123.8 160.9h0M136.1 160.9h0M148.5 160.9h0M160.9 160.9h0M173.3 160.9h0M185.6 160.9h0M198.0 160.9h0M210.4 160.9h0M222.8 160.9h0M235.1 160.9h0M247.5 160.9h0M259.9 160.9h0M272.3 160.9h0M680.6 160.9h0M693.0 160.9h0M705.4 160.9h0M717.8 160.9h0M730.1 160.9h0M742.5 160.9h0M754.9 160.9h0M767.3 160.9h0M779.6 160.9h0M86.6 173.3h0M99.0 173.3h0M111.4 173.3h0M123.8 173.3h0M136.1 173.3h0M148.5 173.3h0M160.9 173.3h0M173.3 173.3h0M185.6 173.3h0M198.0 173.3h0M210.4 173.3h0M222.8 173.3h0M235.1 173.3h0M247.5 173.3h0M259.9 173.3h0M668.3 173.3h0M680.6 173.3h0M693.0 173.3h0M705.4 173.3h0M717.8 173.3h0M730.1 173.3h0M742.5 173.3h0M754.9 173.3h0M767.3 173.3h0M779.6 173.3h0M792.0 173.3h0M804.4 173.3h0M841.5 173.3h0M853.9 173.3h0M866.3 173.3h0M891.0 173.3h0M99.0 185.6h0M111.4 185.6h0M123.8 185.6h0M136.1 185.6h0M148.5 185.6h0M160.9 185.6h0M173.3 185.6h0M259.9 185.6h0M668.3 185.6h0M680.6 185.6h0M693.0 185.6h0M705.4 185.6h0M717.8 185.6h0M730.1 185.6h0M742.5 185.6h0M754.9 185.6h0M767.3 185.6h0M779.6 185.6h0M792.0 185.6h0M804.4 185.6h0M816.8 185.6h0M829.1 185.6h0M841.5 185.6h0M853.9 185.6h0M866.3 185.6h0M878.6 185.6h0M891.0 185.6h0M86.6 198.0h0M111.4 198.0h0M123.8 198.0h0M136.1 198.0h0M148.5 198.0h0M160.9 198.0h0M259.9 198.0h0M284.6 198.0h0M643.5 198.0h0M655.9 198.0h0M668.3 198.0h0M680.6 198.0h0M693.0 198.0h0M705.4 198.0h0M717.8 198.0h0M730.1 198.0h0M742.5 198.0h0M754.9 198.0h0M767.3 198.0h0M779.6 198.0h0M792.0 198.0h0M804.4 198.0h0M816.8 198.0h0M829.1 198.0h0M841.5 198.0h0M853.9 198.0h0M866.3 198.0h0M878.6 198.0h0M891.0 198.0h0M123.8 210.4h0M136.1 210.4h0M148.5 210.4h0M160.9 210.4h0M643.5 210.4h0M655.9 210.4h0M668.3 210.4h0M680.6 210.4h0M693.0 210.4h0M705.4 210.4h0M717.8 210.4h0M730.1 210.4h0M742.5 210.4h0M754.9 210.4h0M767.3 210.4h0M779.6 210.4h0M792.0 210.4h0M804.4 210.4h0M816.8 210.4h0M829.1 210.4h0M841.5 210.4h0M853.9 210.4h0M866.3 210.4h0M878.6 210.4h0M891.0 210.4h0M136.1 222.8h0M148.5 222.8h0M160.9 222.8h0M247.5 222.8h0M259.9 222.8h0M272.3 222.8h0M631.1 222.8h0M643.5 222.8h0M655.9 222.8h0M668.3 222.8h0M680.6 222.8h0M693.0 222.8h0M705.4 222.8h0M717.8 222.8h0M730.1 222.8h0M742.5 222.8h0M754.9 222.8h0M767.3 222.8h0M779.6 222.8h0M792.0 222.8h0M804.4 222.8h0M816.8 222.8h0M829.1 222.8h0M841.5 222.8h0M853.9 222.8h0M866.3 222.8h0M878.6 222.8h0M891.0 222.8h0M136.1 235.1h0M148.5 235.1h0M160.9 235.1h0M173.3 235.1h0M222.8 235.1h0M297.0 235.1h0M631.1 235.1h0M643.5 235.1h0M655.9 235.1h0M668.3 235.1h0M680.6 235.1h0M693.0 235.1h0M705.4 235.1h0M717.8 235.1h0M730.1 235.1h0M742.5 235.1h0M754.9 235.1h0M767.3 235.1h0M779.6 235.1h0M792.0 235.1h0M804.4 235.1h0M816.8 235.1h0M829.1 235.1h0M841.5 235.1h0M853.9 235.1h0M866.3 235.1h0M878.6 235.1h0M891.0 235.1h0M148.5 247.5h0M160.9 247.5h0M173.3 247.5h0M185.6 247.5h0M198.0 247.5h0M210.4 247.5h0M222.8 247.5h0M284.6 247.5h0M346.5 247.5h0M631.1 247.5h0M643.5 247.5h0M655.9 247.5h0M668.3 247.5h0M680.6 247.5h0M693.0 247.5h0M705.4 247.5h0M717.8 247.5h0M730.1 247.5h0M742.5 247.5h0M754.9 247.5h0M767.3 247.5h0M779.6 247.5h0M792.0 247.5h0M804.4 247.5h0M816.8 247.5h0M829.1 247.5h0M841.5 247.5h0M853.9 247.5h0M866.3 247.5h0M878.6 247.5h0M891.0 247.5h0M198.0 259.9h0M210.4 259.9h0M222.8 259.9h0M235.1 259.9h0M631.1 259.9h0M643.5 259.9h0M655.9 259.9h0M668.3 259.9h0M680.6 259.9h0M693.0 259.9h0M705.4 259.9h0M717.8 259.9h0M730.1 259.9h0M742.5 259.9h0M754.9 259.9h0M767.3 259.9h0M779.6 259.9h0M792.0 259.9h0M804.4 259.9h0M816.8 259.9h0M829.1 259.9h0M841.5 259.9h0M853.9 259.9h0M866.3 259.9h0M878.6 259.9h0M891.0 259.9h0M222.8 272.3h0M235.1 272.3h0M247.5 272.3h0M631.1 272.3h0M643.5 272.3h0M655.9 272.3h0M668.3 272.3h0M680.6 272.3h0M693.0 272.3h0M705.4 272.3h0M717.8 272.3h0M730.1 272.3h0M742.5 272.3h0M754.9 272.3h0M767.3 272.3h0M779.6 272.3h0M792.0 272.3h0M804.4 272.3h0M816.8 272.3h0M829.1 272.3h0M841.5 272.3h0M853.9 272.3h0M866.3 272.3h0M878.6 272.3h0M891.0 272.3h0M247.5 284.6h0M309.4 284.6h0M643.5 284.6h0M655.9 284.6h0M668.3 284.6h0M680.6 284.6h0M693.0 284.6h0M705.4 284.6h0M717.8 284.6h0M730.1 284.6h0M742.5 284.6h0M754.9 284.6h0M767.3 284.6h0M779.6 284.6h0M792.0 284.6h0M804.4 284.6h0M816.8 284.6h0M829.1 284.6h0M841.5 284.6h0M853.9 284.6h0M866.3 284.6h0M878.6 284.6h0M891.0 284.6h0M272.3 297.0h0M297.0 297.0h0M309.4 297.0h0M321.8 297.0h0M334.1 297.0h0M346.5 297.0h0M358.9 297.0h0M371.3 297.0h0M655.9 297.0h0M668.3 297.0h0M680.6 297.0h0M693.0 297.0h0M705.4 297.0h0M717.8 297.0h0M730.1 297.0h0M742.5 297.0h0M754.9 297.0h0M767.3 297.0h0M779.6 297.0h0M792.0 297.0h0M804.4 297.0h0M816.8 297.0h0M829.1 297.0h0M841.5 297.0h0M853.9 297.0h0M866.3 297.0h0M878.6 297.0h0M891.0 297.0h0M284.6 309.4h0M297.0 309.4h0M309.4 309.4h0M321.8 309.4h0M334.1 309.4h0M346.5 309.4h0M358.9 309.4h0M371.3 309.4h0M383.6 309.4h0M655.9 309.4h0M668.3 309.4h0M680.6 309.4h0M693.0 309.4h0M705.4 309.4h0M717.8 309.4h0M730.1 309.4h0M742.5 309.4h0M754.9 309.4h0M767.3 309.4h0M779.6 309.4h0M792.0 309.4h0M804.4 309.4h0M816.8 309.4h0M829.1 309.4h0M841.5 309.4h0M853.9 309.4h0M866.3 309.4h0M878.6 309.4h0M891.0 309.4h0M297.0 321.8h0M309.4 321.8h0M321.8 321.8h0M334.1 321.8h0M346.5 321.8h0M358.9 321.8h0M371.3 321.8h0M383.6 321.8h0M396.0 321.8h0M408.4 321.8h0M420.8 321.8h0M680.6 321.8h0M754.9 321.8h0M767.3 321.8h0M779.6 321.8h0M792.0 321.8h0M804.4 321.8h0M816.8 321.8h0M829.1 321.8h0M841.5 321.8h0M853.9 321.8h0M866.3 321.8h0M878.6 321.8h0M891.0 321.8h0M284.6 334.1h0M297.0 334.1h0M309.4 334.1h0M321.8 334.1h0M334.1 334.1h0M346.5 334.1h0M358.9 334.1h0M371.3 334.1h0M383.6 334.1h0M396.0 334.1h0M408.4 334.1h0M420.8 334.1h0M433.1 334.1h0M779.6 334.1h0M792.0 334.1h0M804.4 334.1h0M816.8 334.1h0M829.1 334.1h0M841.5 334.1h0M853.9 334.1h0M866.3 334.1h0M878.6 334.1h0M891.0 334.1h0M272.3 346.5h0M284.6 346.5h0M297.0 346.5h0M309.4 346.5h0M321.8 346.5h0M334.1 346.5h0M346.5 346.5h0M358.9 346.5h0M371.3 346.5h0M383.6 346.5h0M396.0 346.5h0M408.4 346.5h0M420.8 346.5h0M433.1 346.5h0M779.6 346.5h0M792.0 346.5h0M804.4 346.5h0M816.8 346.5h0M829.1 346.5h0M841.5 346.5h0M853.9 346.5h0M866.3 346.5h0M878.6 346.5h0M891.0 346.5h0M272.3 358.9h0M284.6 358.9h0M297.0 358.9h0M309.4 358.9h0M321.8 358.9h0M334.1 358.9h0M346.5 358.9h0M358.9 358.9h0M371.3 358.9h0M383.6 358.9h0M396.0 358.9h0M408.4 358.9h0M420.8 358.9h0M433.1 358.9h0M445.5 358.9h0M457.9 358.9h0M779.6 358.9h0M792.0 358.9h0M804.4 358.9h0M816.8 358.9h0M829.1 358.9h0M841.5 358.9h0M853.9 358.9h0M866.3 358.9h0M878.6 358.9h0M891.0 358.9h0M272.3 371.3h0M284.6 371.3h0M297.0 371.3h0M309.4 371.3h0M321.8 371.3h0M334.1 371.3h0M346.5 371.3h0M358.9 371.3h0M371.3 371.3h0M383.6 371.3h0M396.0 371.3h0M408.4 371.3h0M420.8 371.3h0M433.1 371.3h0M445.5 371.3h0M457.9 371.3h0M470.3 371.3h0M482.6 371.3h0M495.0 371.3h0M792.0 371.3h0M804.4 371.3h0M816.8 371.3h0M829.1 371.3h0M841.5 371.3h0M853.9 371.3h0M866.3 371.3h0M878.6 371.3h0M891.0 371.3h0M272.3 383.6h0M284.6 383.6h0M297.0 383.6h0M309.4 383.6h0M321.8 383.6h0M334.1 383.6h0M346.5 383.6h0M358.9 383.6h0M371.3 383.6h0M383.6 383.6h0M396.0 383.6h0M408.4 383.6h0M420.8 383.6h0M433.1 383.6h0M445.5 383.6h0M457.9 383.6h0M470.3 383.6h0M482.6 383.6h0M495.0 383.6h0M507.4 383.6h0M519.8 383.6h0M792.0 383.6h0M804.4 383.6h0M816.8 383.6h0M829.1 383.6h0M841.5 383.6h0M853.9 383.6h0M866.3 383.6h0M878.6 383.6h0M891.0 383.6h0M284.6 396.0h0M297.0 396.0h0M309.4 396.0h0M321.8 396.0h0M334.1 396.0h0M346.5 396.0h0M358.9 396.0h0M371.3 396.0h0M383.6 396.0h0M396.0 396.0h0M408.4 396.0h0M420.8 396.0h0M433.1 396.0h0M445.5 396.0h0M457.9 396.0h0M470.3 396.0h0M482.6 396.0h0M495.0 396.0h0M507.4 396.0h0M519.8 396.0h0M804.4 396.0h0M816.8 396.0h0M829.1 396.0h0M841.5 396.0h0M853.9 396.0h0M866.3 396.0h0M878.6 396.0h0M891.0 396.0h0M284.6 408.4h0M297.0 408.4h0M309.4 408.4h0M321.8 408.4h0M334.1 408.4h0M346.5 408.4h0M358.9 408.4h0M371.3 408.4h0M383.6 408.4h0M396.0 408.4h0M408.4 408.4h0M420.8 408.4h0M433.1 408.4h0M445.5 408.4h0M457.9 408.4h0M470.3 408.4h0M482.6 408.4h0M495.0 408.4h0M507.4 408.4h0M804.4 408.4h0M816.8 408.4h0M829.1 408.4h0M841.5 408.4h0M853.9 408.4h0M866.3 408.4h0M878.6 408.4h0M891.0 408.4h0M297.0 420.8h0M309.4 420.8h0M321.8 420.8h0M334.1 420.8h0M346.5 420.8h0M358.9 420.8h0M371.3 420.8h0M383.6 420.8h0M396.0 420.8h0M408.4 420.8h0M420.8 420.8h0M433.1 420.8h0M445.5 420.8h0M457.9 420.8h0M470.3 420.8h0M482.6 420.8h0M495.0 420.8h0M804.4 420.8h0M816.8 420.8h0M829.1 420.8h0M841.5 420.8h0M853.9 420.8h0M866.3 420.8h0M878.6 420.8h0M891.0 420.8h0M297.0 433.1h0M309.4 433.1h0M321.8 433.1h0M334.1 433.1h0M346.5 433.1h0M358.9 433.1h0M371.3 433.1h0M383.6 433.1h0M396.0 433.1h0M408.4 433.1h0M420.8 433.1h0M433.1 433.1h0M445.5 433.1h0M457.9 433.1h0M470.3 433.1h0M482.6 433.1h0M495.0 433.1h0M792.0 433.1h0M804.4 433.1h0M816.8 433.1h0M829.1 433.1h0M841.5 433.1h0M853.9 433.1h0M866.3 433.1h0M878.6 433.1h0M891.0 433.1h0M321.8 445.5h0M334.1 445.5h0M346.5 445.5h0M358.9 445.5h0M371.3 445.5h0M383.6 445.5h0M396.0 445.5h0M408.4 445.5h0M420.8 445.5h0M433.1 445.5h0M445.5 445.5h0M457.9 445.5h0M470.3 445.5h0M482.6 445.5h0M495.0 445.5h0M792.0 445.5h0M804.4 445.5h0M816.8 445.5h0M829.1 445.5h0M841.5 445.5h0M853.9 445.5h0M866.3 445.5h0M878.6 445.5h0M891.0 445.5h0M334.1 457.9h0M346.5 457.9h0M358.9 457.9h0M371.3 457.9h0M383.6 457.9h0M396.0 457.9h0M408.4 457.9h0M420.8 457.9h0M433.1 457.9h0M445.5 457.9h0M457.9 457.9h0M470.3 457.9h0M482.6 457.9h0M495.0 457.9h0M792.0 457.9h0M804.4 457.9h0M816.8 457.9h0M829.1 457.9h0M841.5 457.9h0M853.9 457.9h0M866.3 457.9h0M878.6 457.9h0M891.0 457.9h0M334.1 470.3h0M346.5 470.3h0M358.9 470.3h0M371.3 470.3h0M383.6 470.3h0M396.0 470.3h0M408.4 470.3h0M420.8 470.3h0M433.1 470.3h0M445.5 470.3h0M457.9 470.3h0M470.3 470.3h0M482.6 470.3h0M804.4 470.3h0M816.8 470.3h0M829.1 470.3h0M841.5 470.3h0M853.9 470.3h0M866.3 470.3h0M878.6 470.3h0M891.0 470.3h0M334.1 482.6h0M346.5 482.6h0M358.9 482.6h0M371.3 482.6h0M383.6 482.6h0M396.0 482.6h0M408.4 482.6h0M420.8 482.6h0M433.1 482.6h0M445.5 482.6h0M457.9 482.6h0M804.4 482.6h0M816.8 482.6h0M829.1 482.6h0M841.5 482.6h0M853.9 482.6h0M866.3 482.6h0M878.6 482.6h0M891.0 482.6h0M334.1 495.0h0M346.5 495.0h0M358.9 495.0h0M371.3 495.0h0M383.6 495.0h0M396.0 495.0h0M408.4 495.0h0M420.8 495.0h0M433.1 495.0h0M445.5 495.0h0M804.4 495.0h0M816.8 495.0h0M829.1 495.0h0M841.5 495.0h0M853.9 495.0h0M866.3 495.0h0M878.6 495.0h0M891.0 495.0h0M321.8 507.4h0M334.1 507.4h0M346.5 507.4h0M358.9 507.4h0M371.3 507.4h0M383.6 507.4h0M396.0 507.4h0M408.4 507.4h0M420.8 507.4h0M433.1 507.4h0M445.5 507.4h0M816.8 507.4h0M829.1 507.4h0M841.5 507.4h0M853.9 507.4h0M866.3 507.4h0M878.6 507.4h0M891.0 507.4h0M321.8 519.8h0M334.1 519.8h0M346.5 519.8h0M358.9 519.8h0M371.3 519.8h0M383.6 519.8h0M396.0 519.8h0M408.4 519.8h0M420.8 519.8h0M433.1 519.8h0M829.1 519.8h0M841.5 519.8h0M853.9 519.8h0M866.3 519.8h0M878.6 519.8h0M891.0 519.8h0M321.8 532.1h0M334.1 532.1h0M346.5 532.1h0M358.9 532.1h0M371.3 532.1h0M383.6 532.1h0M396.0 532.1h0M408.4 532.1h0M420.8 532.1h0M829.1 532.1h0M841.5 532.1h0M853.9 532.1h0M866.3 532.1h0M878.6 532.1h0M321.8 544.5h0M334.1 544.5h0M346.5 544.5h0M358.9 544.5h0M371.3 544.5h0M383.6 544.5h0M408.4 544.5h0M309.4 556.9h0M321.8 556.9h0M334.1 556.9h0M346.5 556.9h0M358.9 556.9h0M371.3 556.9h0M383.6 556.9h0M396.0 556.9h0M309.4 569.3h0M321.8 569.3h0M334.1 569.3h0M346.5 569.3h0M358.9 569.3h0M309.4 581.6h0M321.8 581.6h0M334.1 581.6h0M346.5 581.6h0"/>
+          <g id="arcs"></g><g id="pins"></g>
+        </svg>
+        <span class="maplegend">Lines connect partner sites to her lab in New York</span>
+      </div>
+      <div class="place" id="place"></div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Spotlight · Fulbright 2021–22</p><h2>Breast cancer in Brazil</h2></div>
+    <div class="story reveal">
+      <div class="storyq"><span class="eyebrow" style="color:var(--sage)">In her words</span><p>"We don't know enough about what's happening with Latin-American women and breast cancer."</p><cite>Dr. Delgado-Cruzata, John Jay College, 2022</cite></div>
+      <div class="in">
+        <div class="steps" id="steps"><button class="on">1 · Why Brazil</button><button>2 · In Rio</button><button>3 · What's next</button></div>
+        <div class="txt" id="stxt"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap">
+    <div class="acc reveal">
+      <div>
+        <button class="q"><span class="n">+</span><h3>Bringing the world into the classroom<small>A global health course built for John Jay students</small></h3><span class="pm"></span></button>
+        <div class="a"><div><div class="body one"><p>With a Globalizing the Curriculum award (2017–18), she designed a course on the biology of infectious diseases and their impact on public health at home and worldwide, planned to run as a study abroad program as well. Her Fulbright research continues the same idea: John Jay undergraduates analyze the Brazilian ancestry data and present it at national conferences.</p></div></div></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ======================= STUDENTS ======================= -->
+<div class="view" id="students">
+  <section class="phead"><div class="wrap grid">
+    <div>
+      <p class="eyebrow">Students &amp; Equity</p>
+      <h1>Keeping talent in science</h1>
+      <p class="dek">She treats the loss of capable students from science majors as a research problem, then builds programs to solve it.</p>
+      <div class="chips"><span class="chip">NSF HSI · PI</span><span class="chip">VOICES</span><span class="chip">FEMMS</span><span class="chip">Undergraduate research</span></div>
+    </div>
+    <figure class="media zoom" data-full="media/photos/lab-mentoring.jpg"><img src="media/photos/lab-mentoring.jpg" alt="Dr. Delgado-Cruzata with her research students"></figure>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="head reveal"><p class="eyebrow">The problem she studies</p><h2>A leaky pipeline</h2><p>From her 2024 talk to the national HSI STEM Hub.</p></div>
+    <div class="pipe reveal">
+      <div><span class="k">Step 1</span><b>Students arrive ready</b><p>Many Latina and Latino students at John Jay start out as science majors.</p></div>
+      <div><span class="k">Step 2</span><b>Many switch out</b><p>By sophomore year, a large share have moved to non-science majors.</p></div>
+      <div><span class="k">Step 3</span><b>They still graduate</b><p>Most finish college, just not in science. The talent was there; the support wasn't.</p></div>
+    </div>
+    <div class="feature reveal" style="margin-top:44px">
+      <div class="vp"><img src="media/video/equity-talk.jpg" alt=""><video src="media/video/equity-talk.mp4" preload="none" playsinline></video><button class="pb" aria-label="Play Equity in Education talk"><span>▶</span></button></div>
+      <div><p class="eyebrow">Watch · 5 min</p><h3>Equity in Education</h3><p>Her lightning talk on the data behind the pipeline and the multilevel approach her team is testing: training faculty and supporting students before their first semester.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Her programs</p><h2>What she built</h2></div>
+    <div class="seg reveal" id="seg"><button class="on" data-p="voices">VOICES</button><button data-p="femms">FEMMS</button><button data-p="pre">Pre-College</button><button data-p="lab">Research mentoring</button></div>
+    <div class="prog on" id="p-voices">
+      <figure><video src="media/voices-talk-2.mp4" poster="media/voices-talk-2.jpg" muted loop playsinline preload="none" class="auto"></video></figure>
+      <div><span class="chip">NSF #2150423</span><h3>VOICES</h3><p>A faculty development program that helps STEM professors build belonging and engagement into their courses, so students see themselves in science. She leads the project and its faculty sessions.</p><a class="link" href="https://stemvoices.commons.gc.cuny.edu/" target="_blank" rel="noopener">Visit VOICES ↗</a></div>
+    </div>
+    <div class="prog" id="p-femms">
+      <figure class="zoom" data-full="media/photos/prism-group-2.jpg"><img src="media/photos/prism-group-2.jpg" alt="First-year science students" loading="lazy"></figure>
+      <div><span class="chip">Since 2020</span><h3>FEMMS</h3><p>Peer mentoring for first-year women in science and math, co-directed with SUNY Farmingdale. Her 2026 study found that peer mentoring helped these students persist in STEM through the COVID-19 pandemic.</p><div class="big">~30<span>first-year women each year</span></div></div>
+    </div>
+    <div class="prog" id="p-pre">
+      <figure class="zoom" data-full="media/photos/prism-group-1.jpg"><img src="media/photos/prism-group-1.jpg" alt="Students in lab coats" loading="lazy"></figure>
+      <div><span class="chip">NSF #2345273</span><h3>Pre-College Program</h3><p>Reaches incoming Latino and African American students before their first semester, adding support and early connections to science majors. It is part of the NSF Hispanic-Serving Institutions program she leads.</p><div class="big">$500K<span>NSF HSI award, 2024 · Principal Investigator</span></div></div>
+    </div>
+    <div class="prog" id="p-lab">
+      <figure class="zoom" data-full="media/photos/lab-team-2.jpg"><img src="media/photos/lab-team-2.jpg" alt="Students working at the bench" loading="lazy"></figure>
+      <div><span class="chip">2019 Outstanding Scholarly Mentoring Award</span><h3>Research mentoring</h3><p>Undergraduates join her lab, run real experiments and present at national conferences. She also co-directed an NIEHS program to diversify environmental health science (2015–20) and founded a resource group for minority women in STEM.</p>
+        <p style="margin-top:16px;font-weight:600;color:var(--forest)">Her mentees went on to PhD programs at</p>
+        <div class="dest"><span>Princeton</span><span>Stanford</span><span>Cornell</span><span>Duke</span><span>Texas A&amp;M</span><span>Rutgers</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap">
+    <div class="acc reveal">
+      <div>
+        <button class="q"><span class="n">+</span><h3>Courses she teaches and built<small>From Modern Biology to a capstone in cancer biology</small></h3><span class="pm"></span></button>
+        <div class="a"><div><div class="body one"><div class="chips" style="margin-top:0"><span class="chip ol">Race and Science</span><span class="chip ol">Cancer Biology Capstone</span><span class="chip ol">Topics in Cell &amp; Molecular Biology</span><span class="chip ol">Advanced Genetics (graduate)</span><span class="chip ol">Advanced Molecular Biology Lab (graduate)</span><span class="chip ol">Modern Biology</span></div><p class="muted" style="margin-top:14px">She also helped design John Jay's Cell and Molecular Biology major and redesigned its introductory biology lab as a free, open educational resource.</p></div></div></div>
+      </div>
+    </div>
+    <figure class="zoom reveal" data-full="media/reunion/group-students-alumni.jpg" style="margin-top:40px;border-radius:24px;overflow:hidden;aspect-ratio:21/9"><img src="media/reunion/group-students-alumni.jpg" alt="With students and alumni at the 2026 Alumni Reunion" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 35%"></figure>
+    <p class="muted reveal" style="font-size:.86rem;margin-top:10px">With current students and alumni at John Jay's 2026 Alumni Reunion.</p>
+  </div></section>
+</div>
+
+<!-- ======================= LEADERSHIP ======================= -->
+<div class="view" id="leadership">
+  <section class="phead"><div class="wrap award">
+    <div class="car" id="car">
+      <img class="on" src="media/reunion/award-with-student.jpg" alt="With a student at the award ceremony">
+      <img src="media/reunion/podium-speaking-2.jpg" alt="Accepting the award at the podium" style="object-position:center 20%">
+      <img src="media/reunion/award-trophy.jpg" alt="The Distinguished Faculty Award">
+      <img src="media/reunion/award-honorees.jpg" alt="With fellow honorees">
+      <div class="dots" id="cdots"></div>
+    </div>
+    <div>
+      <p class="eyebrow">Leadership · October 27, 2026</p>
+      <h2>Distinguished Faculty Award</h2>
+      <p class="muted">The John Jay College Alumni Association honored her at the 2026 Alumni Reunion for her impact on students, many of whom came back to celebrate with her.</p>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap hon">
+    <div class="reveal">
+      <p class="eyebrow">Honors</p>
+      <ul class="tl" style="margin-top:14px">
+        <li><span class="y">2026</span><div><b>Distinguished Faculty Award</b><span>John Jay Alumni Association</span></div></li>
+        <li><span class="y">2025</span><div><b>Scholarly Excellence Award</b><span>John Jay Faculty Research &amp; Scholarship Awards</span></div></li>
+        <li><span class="y">2021–22</span><div><b>Fulbright U.S. Scholar</b><span>Brazil's National Cancer Institute (INCA)</span></div></li>
+        <li><span class="y">2019</span><div><b>Outstanding Scholarly Mentoring Award</b><span>John Jay College</span></div></li>
+        <li><span class="y">2016–18</span><div><b>Visiting Professor &amp; Linkage Fellow</b><span>American Society for Cell Biology</span></div></li>
+        <li><span class="y">2012</span><div><b>Women in Cancer Research Award</b><span>American Association for Cancer Research</span></div></li>
+        <li><span class="y">Honoree</span><div><b>Latinas in Higher Education</b><span>Bronx Community College, CUNY</span></div></li>
+      </ul>
+    </div>
+    <div class="svc reveal">
+      <p class="eyebrow">Service</p>
+      <div class="acc" style="margin-top:14px">
+        <div class="open"><button class="q"><span class="n">01</span><h3>At John Jay</h3><span class="pm"></span></button>
+          <div class="a"><div><div class="body one"><ul>
+            <li>College Senate &amp; College Council <span>· since 2017</span></li>
+            <li>Undergraduate &amp; graduate curriculum committee <span>· since 2014</span></li>
+            <li>College-wide assessment committee <span>· 2016–18</span></li>
+            <li>Thesis committees for master's and PhD students <span>· John Jay, Brooklyn College, SUNY Downstate</span></li>
+          </ul></div></div></div></div>
+        <div><button class="q"><span class="n">02</span><h3>In her field</h3><span class="pm"></span></button>
+          <div class="a"><div><div class="body one"><ul>
+            <li>AACR member, poster judge and mentor in its high school cancer research program</li>
+            <li>ASCB Minority Affairs Committee poster judge</li>
+            <li>Reviewer for <i>Epigenetics</i>, <i>Int. J. Epidemiology</i>, <i>CEBP</i>, <i>Frontiers in Genetics</i> and more</li>
+            <li>Member, Latina Research Network</li>
+          </ul></div></div></div></div>
+        <div><button class="q"><span class="n">03</span><h3>On stage</h3><span class="pm"></span></button>
+          <div class="a"><div><div class="body one"><ul>
+            <li><a class="link" style="margin:0" href="https://www.youtube.com/watch?v=f0bDlWOpuWg" target="_blank" rel="noopener">Keynote: "Successes and challenges of a Latinx scientist" ↗</a> <span>· SUNY Downstate, 2019</span></li>
+            <li>Voices of STEM Latinas <span>· NSF INCLUDES symposium, UT Rio Grande Valley, 2019</span></li>
+            <li>Minority Women in STEM: The Road Ahead <span>· University of Connecticut, 2016</span></li>
+            <li>Equity in Education <span>· HSI STEM Hub, 2024</span></li>
+          </ul></div></div></div></div>
+      </div>
+      <figure class="zoom" data-full="media/photos/latinas-honorees.jpg" style="margin-top:28px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10"><img src="media/photos/latinas-honorees.jpg" alt="Honorees at the Latinas in Higher Education conference" loading="lazy" style="width:100%;height:100%;object-fit:cover"></figure>
+      <p class="muted" style="font-size:.86rem;margin-top:8px">Honored at the Latinas in Higher Education conference.</p>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:0"><div class="wrap feature reveal">
+    <div class="vp"><img src="media/video/interview.jpg" alt=""><video src="media/video/interview.mp4" preload="none" playsinline></video><button class="pb" aria-label="Play interview"><span>▶</span></button></div>
+    <div><p class="eyebrow">Watch · 9 min</p><h3>In conversation with Dr. Nelson Núñez Rodríguez</h3><p>A longer conversation, recorded by the HSI STEM Hub, about her path into science and her work with students at a Hispanic-Serving Institution.</p></div>
+  </div></section>
+</div>
+
+<!-- ======================= PUBLICATIONS ======================= -->
+<div class="view" id="publications">
+  <section class="phead" style="padding-bottom:10px"><div class="wrap">
+    <p class="eyebrow">Publications</p>
+    <h1>Selected papers</h1>
+    <p class="dek">Search or filter by topic. Links open the paper or its PubMed record.</p>
+  </div></section>
+  <section class="block" style="padding-top:30px"><div class="wrap">
+    <div class="ptools">
+      <input id="ps" type="search" placeholder="Search titles, authors, journals" aria-label="Search publications">
+    </div>
+    <div class="ptools" id="pf">
+      <button class="f on" data-f="all">All</button><button class="f" data-f="bc">Breast cancer</button><button class="f" data-f="ra">Arthritis</button><button class="f" data-f="cell">Cell biology</button><button class="f" data-f="env">Twins, lifestyle &amp; other</button><button class="f" data-f="edu">STEM education</button>
+    </div>
+    <p class="pc" id="pc"></p>
+    <ul class="plist" id="pl"></ul>
+    <button class="btn" id="pmore">Show all</button>
+  </div></section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h3>Lissette Delgado-Cruzata, PhD, MPH</h3><p>Associate Professor of Molecular Biology<br>Department of Sciences, John Jay College of Criminal Justice, CUNY<br>524 West 59th Street, New York, NY</p></div>
+    <div><h4>Contact</h4><a href="mailto:ldelgado-cruzata@jjay.cuny.edu">ldelgado-cruzata@jjay.cuny.edu</a><a href="https://www.jjay.cuny.edu/faculty/lissette-delgado-cruzata" target="_blank" rel="noopener">Faculty page ↗</a></div>
+    <div><h4>Elsewhere</h4><a href="https://stemvoices.commons.gc.cuny.edu/" target="_blank" rel="noopener">VOICES ↗</a><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Delgado-Cruzata+L" target="_blank" rel="noopener">PubMed ↗</a><a href="https://www.researchgate.net/profile/Lissette-Delgado-Cruzata" target="_blank" rel="noopener">ResearchGate ↗</a></div>
+    <p class="fine">© <span id="yr"></span> Lissette Delgado-Cruzata · Photos courtesy of Dr. Delgado-Cruzata and the John Jay 2026 Alumni Reunion · Video: John Jay College and the HSI STEM Hub</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><button class="x" id="lbx" aria-label="Close">×</button><div id="lbb"></div></div>
 
 <script>
 const PUBS=[
@@ -435,64 +758,129 @@ const PUBS=[
  {y:2002,t:'Mutational analysis of the Escherichia coli PhoQ sensor kinase: differences with the Salmonella enterica serovar Typhimurium PhoQ protein and in the mechanism of Mg2+ and Ca2+ sensing',a:'Regelmann AG, Lesley JA, Mott C, <b>Stokes L (Delgado-Cruzata L)</b>, Waldburger CD',j:'Journal of Bacteriology 184(19):5468–78',tg:['gen']}
 ];
 const TAG={bc:'Breast cancer',ra:'Arthritis',cell:'Cell biology',onc:'Other cancers',env:'Lifestyle',edu:'STEM education',gen:'Genetics'};
-const GAL=[
- ['media/photos/lab-mentoring.jpg','lab'],['media/reunion/podium-speaking-2.jpg','honors'],['media/video/lab-loop.mp4','lab','media/video/lab-loop.jpg'],
- ['media/photos/latinas-honorees.jpg','honors'],['media/photos/speaking-mic.jpg','talks'],['media/photos/prism-group-2.jpg','lab'],
- ['media/reunion/award-with-student.jpg','honors'],['media/voices-talk-2.mp4','talks','media/voices-talk-2.jpg'],['media/photos/coats-outside.jpg','lab'],
- ['media/teaching-2.jpg','talks'],['media/reunion/award-trophy.jpg','honors'],['media/photos/lab-team-1.jpg','lab'],
- ['media/photos/latinas-stage.jpg','honors'],['media/photos/poster-ra.jpg','lab'],['media/hero-loop.mp4','talks','media/hero-loop.jpg'],
- ['media/reunion/talking-with-guests.jpg','honors'],['media/photos/prism-group-1.jpg','lab'],['media/reunion/award-greeting-student.jpg','honors'],
- ['media/photos/brazil-icb.jpg','lab'],['media/reunion/reunion-portrait.jpg','honors'],['media/photos/lab-team-2.jpg','lab']
-];
-// gallery
-const gal=document.getElementById('gal');
-gal.innerHTML=GAL.map(([s,g,p])=>p
-  ?`<figure class="ph" data-g="${g}" data-video="${s}"><video src="${s}" poster="${p}" muted loop playsinline preload="none"></video></figure>`
-  :`<figure class="ph" data-g="${g}" data-full="${s}"><img src="${s}" alt="" loading="lazy"></figure>`).join('');
-gal.querySelectorAll('[data-video]').forEach(f=>{const v=f.querySelector('video');f.onmouseenter=()=>v.play().catch(()=>{});f.onmouseleave=()=>v.pause()});
-document.querySelectorAll('#gf .f').forEach(b=>b.onclick=()=>{document.querySelectorAll('#gf .f').forEach(x=>x.classList.toggle('on',x===b));gal.querySelectorAll('.ph').forEach(f=>f.classList.toggle('hide',b.dataset.g!=='all'&&f.dataset.g!==b.dataset.g))});
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$('#yr').textContent=new Date().getFullYear();
 
-// publications
-let pf='all',pq='',pall=false;
-const pl=document.getElementById('pl'),pc=document.getElementById('pc'),pm=document.getElementById('pmore');
+/* ---------- router ---------- */
+const nav=$('#nav'),views=$$('.view'),herov=$('#herov');
+function setNav(){const home=$('#home').classList.contains('on');const past=scrollY>innerHeight*.75;nav.classList.toggle('clear',home&&!past);nav.classList.toggle('solid',!home||past)}
+function go(){
+  const id=(location.hash||'#home').slice(1);
+  let v=document.getElementById(id);
+  if(!v||!v.classList.contains('view')){if(id==='explore'){return}v=$('#home')}
+  views.forEach(x=>x.classList.toggle('on',x===v));
+  $$('#links a').forEach(a=>a.classList.toggle('on',a.dataset.v===v.id));
+  $$('video').forEach(x=>{if(!v.contains(x))x.pause()});
+  if(v.id==='home'&&!paused)herov.play().catch(()=>{});
+  nav.classList.remove('open');
+  window.scrollTo({top:0,behavior:'instant'});
+  document.title=(v.id==='home'?'':(v.querySelector('h1')?.textContent+' · '))+'Lissette Delgado-Cruzata, PhD, MPH';
+  setNav();observe(v);
+}
+addEventListener('hashchange',go);addEventListener('scroll',setNav,{passive:true});
+$('#menu').onclick=()=>nav.classList.toggle('open');
+$$('[data-scroll]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#explore').scrollIntoView({behavior:'smooth'})});
+let paused=false;$('#heroctrl').onclick=e=>{paused=!paused;paused?herov.pause():herov.play();e.currentTarget.textContent=paused?'▶':'❚❚';e.currentTarget.setAttribute('aria-label',paused?'Play background video':'Pause background video')};
+
+/* ---------- reveal + counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  $$('[data-count]',e.target).forEach(c=>{const n=+c.dataset.count,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));c.textContent=(c.dataset.pre||'')+v+(c.dataset.suf||'');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})
+}),{threshold:.15});
+function observe(v){$$('.reveal:not(.in)',v).forEach(el=>io.observe(el))}
+
+/* ---------- accordions ---------- */
+$$('.acc .q').forEach(q=>q.onclick=()=>{const it=q.parentElement;const was=it.classList.contains('open');it.classList.toggle('open',!was);q.setAttribute('aria-expanded',!was)});
+
+/* ---------- journey ---------- */
+const J=[
+ {y:'1992',t:'Biochemistry in Havana',d:'She earns her BSc in biochemistry at the University of Havana, then works as a researcher at Cuba\'s National Center for Scientific Research.',i:''},
+ {y:'2003',t:'Public health at Columbia',d:'After years as a lab technician in Columbia\'s genetics department, she completes an MPH in environmental health sciences.',i:''},
+ {y:'2007',t:'PhD, Columbia University',d:'Her doctorate in environmental health sciences leads to postdoctoral work and a fellowship in Columbia\'s cancer epidemiology program.',i:''},
+ {y:'2013',t:'Joins John Jay College',d:'She starts her own lab in the Department of Sciences and begins building courses for the new Cell and Molecular Biology major.',i:'media/photos/lab-team-2.jpg'},
+ {y:'2016',t:'ASCB Visiting Professor',d:'The American Society for Cell Biology funds her work on DNMT1 in breast cancer cells and a classroom research program for seniors.',i:'media/photos/lab-tablet.jpg'},
+ {y:'2018',t:'NIH grant as lead investigator',d:'An NIH SC2 award funds her study of methylation, ancestry and breast cancer mortality in Hispanic women.',i:'media/photos/epigenetic-lab-duo.jpg'},
+ {y:'2020',t:'FEMMS launches',d:'She co-founds peer mentoring for first-year women in science, about 30 students a year.',i:'media/photos/prism-group-2.jpg'},
+ {y:'2021',t:'Fulbright Scholar in Brazil',d:'At Brazil\'s National Cancer Institute in Rio, she studies breast cancer in Brown and Black Brazilian women.',i:'media/photos/brazil-icb.jpg'},
+ {y:'2022',t:'VOICES',d:'An NSF award launches VOICES, her faculty program for belonging in STEM classrooms.',i:'media/teaching-1-wide.jpg'},
+ {y:'2024',t:'$500K from the NSF',d:'As principal investigator of an NSF Hispanic-Serving Institutions grant, she expands support for students entering science.',i:'media/photos/speaking-mic.jpg'},
+ {y:'2026',t:'Distinguished Faculty Award',d:'The John Jay Alumni Association honors her impact, with former students in the room.',i:'media/reunion/award-with-student.jpg'}
+];
+let ji=J.length-1;const yrs=$('#years'),stage=$('#stage');
+yrs.innerHTML=J.map((j,i)=>`<button data-i="${i}">${j.y}</button>`).join('');
+function showJ(i){ji=(i+J.length)%J.length;const j=J[ji];
+  $$('button',yrs).forEach((b,k)=>b.classList.toggle('on',k===ji));
+  stage.innerHTML=`<div class="fade"><div class="yr">${j.y}</div><h3>${j.t}</h3><p>${j.d}</p></div><div class="pic fade">${j.i?`<img src="${j.i}" alt="">`:`<span class="ph0">${j.y}</span>`}</div>`;
+  const b=$$('button',yrs)[ji];yrs.scrollTo({left:b.offsetLeft-yrs.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}
+$$('button',yrs).forEach(b=>b.onclick=()=>showJ(+b.dataset.i));$('#jprev').onclick=()=>showJ(ji-1);$('#jnext').onclick=()=>showJ(ji+1);showJ(ji);
+
+/* ---------- methylation toggle ---------- */
+$$('.toggle button').forEach(b=>b.onclick=()=>{const m=b.dataset.m==='1';$$('.toggle button').forEach(x=>x.classList.toggle('on',x===b));$('#dna').classList.toggle('meth',m);$('#mstate').textContent=m?'Tagged gene goes quiet. The code itself never changed.':'Gene is open and being read.'});
+
+/* ---------- map ---------- */
+const NY=[303.8,119.8];
+const PL=[
+ {k:'rio',x:477,y:477.6,lx:14,ly:5,name:'Rio de Janeiro',c:'Brazil',t:'Brazil\'s National Cancer Institute',w:'Fulbright U.S. Scholar · 2021–22, ongoing',p:'She studied breast cancer in Brown and Black Brazilian women and was the first there to bring genetic ancestry into the analysis. The work continues with INCA researchers.',who:'With Dr. Sheila Coelho (INCA) and Jennifer Vieira, State University of Rio de Janeiro',i:'media/photos/brazil-icb.jpg'},
+ {k:'srb',x:831.4,y:94.2,lx:-34,ly:30,name:'Novi Sad',c:'Serbia',t:'Identical-twin epigenetics',w:'Collaboration · 2022 to present',p:'Working with psychologists at the University of Novi Sad and geneticists in Belgrade, she compared 92 identical twins. Small differences in methylation of a dopamine gene tracked with impulsivity.',who:'Published in Frontiers in Genetics (2023), with a 2024 follow-up on personality',l:'https://www.frontiersin.org/articles/10.3389/fgene.2022.1067276'},
+ {k:'nl',x:747.6,y:54,lx:-112,ly:-12,name:'Netherlands',c:'Netherlands',t:'The Dutch Hunger Winter',w:'Columbia University study · 2011',p:'As part of a Columbia team, she helped test whether people exposed to famine before birth in 1944–45 carry different DNA methylation as adults.',who:'Published in the International Journal of Epidemiology (2011)'},
+ {k:'hav',x:256.5,y:218.8,lx:-62,ly:28,name:'Havana',c:'Cuba',t:'Where it started',w:'University of Havana · BSc 1992',p:'She studied biochemistry at the University of Havana and worked at Cuba\'s National Center for Scientific Research before moving to New York.',who:'Researcher, National Center for Scientific Research, 1992–96'},
+ {k:'ny',x:NY[0],y:NY[1],lx:12,ly:-12,name:'New York',c:'United States',t:'Home base',w:'John Jay College, CUNY · since 2013',p:'Her lab and students are at John Jay. She trained at Columbia and works with the New York site of the Breast Cancer Family Registry.',who:'Partners include Columbia University and Hostos Community College',i:'media/photos/lab-mentoring.jpg'}
+];
+const pins=$('#pins'),arcs=$('#arcs'),place=$('#place'),ptabs=$('#ptabs');
+const NS='http://www.w3.org/2000/svg';
+PL.forEach(p=>{
+  if(p.k!=='ny'){const mx=(NY[0]+p.x)/2,my=(NY[1]+p.y)/2-Math.abs(p.x-NY[0])*.18-30;const a=document.createElementNS(NS,'path');a.setAttribute('d',`M${NY[0]} ${NY[1]} Q ${mx} ${my} ${p.x} ${p.y}`);a.setAttribute('class','arc');a.dataset.k=p.k;arcs.appendChild(a)}
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','pin');g.dataset.k=p.k;g.setAttribute('transform',`translate(${p.x} ${p.y})`);g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',p.name);
+  g.innerHTML=`<g class="s"><circle class="ring" r="10"/><circle r="22" fill="transparent"/><circle class="dot" r="8"/><text x="${p.lx}" y="${p.ly}">${p.name}</text></g>`;
+  g.onclick=()=>pick(p.k);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')pick(p.k)};pins.appendChild(g);
+});
+ptabs.innerHTML=PL.map(p=>`<button class="f" data-k="${p.k}">${p.c}</button>`).join('');$$('button',ptabs).forEach(b=>b.onclick=()=>pick(b.dataset.k));
+function pick(k){const p=PL.find(x=>x.k===k);
+  $$('.pin',pins).forEach(g=>g.classList.toggle('on',g.dataset.k===k));$$('.arc',arcs).forEach(a=>a.classList.toggle('on',a.dataset.k===k));$$('button',ptabs).forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  place.innerHTML=`<div class="swap">${p.i?`<figure><img src="${p.i}" alt=""></figure>`:''}<div class="in"><p class="eyebrow">${p.name}, ${p.c}</p><h3>${p.t}</h3><p class="when">${p.w}</p><p>${p.p}</p><p class="who">${p.who}</p>${p.l?`<a class="link" href="${p.l}" target="_blank" rel="noopener">Read the paper ↗</a>`:''}</div></div>`}
+pick('rio');
+
+/* ---------- Brazil stepper ---------- */
+const ST=[
+ '<p>Brazilian women, like many U.S. Latinas, have mixed genetic ancestry. That makes Brazil a place to ask how ancestry shapes breast cancer risk.</p><p>Triple-negative breast cancer, an aggressive form that is harder to treat, is more common in women of African ancestry.</p>',
+ '<p>At INCA\'s research center in Rio de Janeiro, she built a study of Brown and Black Brazilian women with breast cancer, the first there to include genetic ancestry in the analysis.</p><p>She worked alongside INCA researcher Dr. Sheila Coelho and doctoral student Jennifer Vieira of the State University of Rio de Janeiro.</p>',
+ '<p>She saw an alarming rise in breast cancer among younger women and is extending the study to focus on them.</p><p>Back in New York, John Jay students analyzed the ancestry data and presented it at a national conference for minoritized scientists in 2022.</p>'
+];
+const steps=$$('#steps button'),stxt=$('#stxt');
+function stp(i){steps.forEach((b,k)=>b.classList.toggle('on',k===i));stxt.innerHTML=`<div class="swap" style="animation:fadein .5s var(--ease)">${ST[i]}</div>`}
+steps.forEach((b,i)=>b.onclick=()=>stp(i));stp(0);
+
+/* ---------- programs ---------- */
+$$('#seg button').forEach(b=>b.onclick=()=>{$$('#seg button').forEach(x=>x.classList.toggle('on',x===b));$$('.prog').forEach(p=>{const on=p.id==='p-'+b.dataset.p;p.classList.toggle('on',on);const v=p.querySelector('video.auto');if(v)on?v.play().catch(()=>{}):v.pause()})});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;e.isIntersecting&&v.closest('.prog.on')?v.play().catch(()=>{}):v.pause()}),{threshold:.3});$$('video.auto').forEach(v=>vio.observe(v));
+
+/* ---------- carousel ---------- */
+const cimgs=$$('#car img'),cd=$('#cdots');let ci=0,ct;
+cd.innerHTML=cimgs.map((_,i)=>`<button aria-label="Photo ${i+1}"></button>`).join('');
+function cshow(i){ci=(i+cimgs.length)%cimgs.length;cimgs.forEach((m,k)=>m.classList.toggle('on',k===ci));$$('button',cd).forEach((b,k)=>b.classList.toggle('on',k===ci));clearTimeout(ct);ct=setTimeout(()=>cshow(ci+1),4500)}
+$$('button',cd).forEach((b,i)=>b.onclick=()=>cshow(i));cshow(0);
+
+/* ---------- publications ---------- */
+let pf='all',pq='',pall=false;const pl=$('#pl'),pc=$('#pc'),pm=$('#pmore');
 const inF=(p,f)=>f==='all'||p.tg.includes(f)||(f==='env'&&(p.tg.includes('onc')||p.tg.includes('gen')));
-function renderP(){
-  const q=pq.toLowerCase(),rows=PUBS.filter(p=>inF(p,pf)&&(!q||(p.t+p.a+p.j).toLowerCase().includes(q)));
+function renderP(){const q=pq.toLowerCase(),rows=PUBS.filter(p=>inF(p,pf)&&(!q||(p.t+p.a+p.j).toLowerCase().includes(q)));
   const shown=(pall||pf!=='all'||q)?rows:rows.slice(0,8);
   pc.textContent=rows.length+' publication'+(rows.length===1?'':'s');
   pl.innerHTML=shown.map(p=>`<li><span class="y">${p.y}</span><div><div class="t">${p.t}</div><div class="a">${p.a.replace(/\.$/,'')}. <i>${p.j}</i>${p.s?' · '+p.s:''}<a href="${p.u||'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(p.t)}" target="_blank" rel="noopener">${p.u?'Read':'PubMed'} ↗</a></div></div></li>`).join('');
-  pm.style.display=shown.length<rows.length?'inline-flex':'none';
-}
-function setF(f){pf=f;document.querySelectorAll('#publications .f').forEach(x=>x.classList.toggle('on',x.dataset.f===f));renderP()}
-document.querySelectorAll('#publications .f').forEach(b=>b.onclick=()=>setF(b.dataset.f));
-document.getElementById('ps').oninput=e=>{pq=e.target.value;renderP()};
-pm.onclick=()=>{pall=true;renderP()};
-document.querySelectorAll('.topic .n').forEach(b=>b.onclick=()=>{setF(b.dataset.f);location.hash='#publications'});
-renderP();
+  pm.style.display=shown.length<rows.length?'inline-flex':'none'}
+function setF(f){pf=f;$$('#pf .f').forEach(x=>x.classList.toggle('on',x.dataset.f===f));renderP()}
+$$('#pf .f').forEach(b=>b.onclick=()=>setF(b.dataset.f));$('#ps').oninput=e=>{pq=e.target.value;renderP()};pm.onclick=()=>{pall=true;renderP()};
+$$('[data-pubs]').forEach(b=>b.onclick=()=>{setF(b.dataset.pubs);location.hash='#publications'});renderP();
 
-// videos
-document.querySelectorAll('.vp').forEach(p=>{const v=p.querySelector('video');p.querySelector('.pb').onclick=()=>{
-  document.querySelectorAll('.vp video').forEach(o=>{if(o!==v)o.pause()});p.classList.add('on');v.controls=true;v.play()}});
+/* ---------- video players ---------- */
+$$('.vp').forEach(p=>{const v=p.querySelector('video');p.querySelector('.pb').onclick=()=>{$$('video').forEach(o=>{if(o!==v&&o!==herov)o.pause()});p.classList.add('on');v.controls=true;v.play()}});
 
-// lightbox
-const lb=document.getElementById('lb'),lbb=document.getElementById('lbb');
-const close=()=>{lb.classList.remove('open');lbb.innerHTML=''};
-document.getElementById('lbx').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-document.addEventListener('click',e=>{const f=e.target.closest('.ph');if(!f)return;
-  lbb.innerHTML=f.dataset.video?`<video src="${f.dataset.video}" controls autoplay playsinline></video>`:`<img src="${f.dataset.full||f.querySelector('img').src}" alt="">`;lb.classList.add('open')});
+/* ---------- lightbox ---------- */
+const lb=$('#lb'),lbb=$('#lbb');const close=()=>{lb.classList.remove('open');lbb.innerHTML=''};
+document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z&&z.dataset.full){lbb.innerHTML=`<img src="${z.dataset.full}" alt="">`;lb.classList.add('open')}
+  const pv=e.target.closest('[data-play]');if(pv){lbb.innerHTML=`<video src="${pv.dataset.play}" controls autoplay playsinline></video>`;lb.classList.add('open')}});
+$('#lbx').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
-// tabs
-const T=[...document.querySelectorAll('.panel')].map(p=>p.id);
-function go(){
-  const h=location.hash.slice(1),id=T.includes(h)?h:'overview';
-  document.querySelectorAll('.panel').forEach(p=>{if(p.id!==id)p.querySelectorAll('video').forEach(v=>v.pause());p.classList.toggle('on',p.id===id)});
-  document.querySelectorAll('#tabs a').forEach(a=>{const on=a.dataset.t===id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});
-  document.title=(id==='overview'?'':document.querySelector(`#tabs a[data-t="${id}"]`).textContent+' · ')+'Dr. Lissette Delgado-Cruzata';
-  if(location.hash) document.querySelector('main').scrollIntoView({block:'start'});
-  if(innerWidth>900||!location.hash) scrollTo({top:0});
-}
-addEventListener('hashchange',go);go();
-document.getElementById('yr').textContent=new Date().getFullYear();
+go();
 </script>
 </body>
 </html>
