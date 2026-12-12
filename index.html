@@ -369,27 +369,167 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
   .award .imgs{min-height:300px}
   .plist li{grid-template-columns:60px 1fr;gap:12px}
 }
+
+/* ================= v3: tabbed pages ================= */
+html,body{overflow-x:hidden}
+header{background:rgba(250,247,241,.94)}
+.nav{height:64px}
+.menu-btn{display:none!important}
+.tabsbar{border-top:1px solid var(--line)}
+.tabsbar ul{list-style:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:0 auto;max-width:var(--max);padding-left:24px;padding-right:24px}
+.tabsbar ul::-webkit-scrollbar{display:none}
+.tabsbar a{display:block;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:500;padding:8px 16px;border-radius:999px;transition:background .2s,color .2s}
+.tabsbar a:hover{color:var(--ink);background:#efe9dd}
+.tabsbar a.active{background:var(--ink);color:#fff}
+.nav .right{display:flex;align-items:center;gap:10px}
+.nav .right a{font-size:.85rem;font-weight:600;text-decoration:none;color:var(--teal);border:1.5px solid var(--teal);padding:7px 16px;border-radius:999px}
+.nav .right a:hover{background:var(--teal);color:#fff}
+
+.page{display:none;animation:pageIn .45s ease}
+.page.on{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* page header */
+.phead{padding:56px 0 8px}
+.phead .crumb{font-size:.8rem;color:var(--muted);margin-bottom:14px}
+.phead .crumb a{color:var(--muted);text-decoration:none}
+.phead .crumb a:hover{color:var(--teal)}
+.page section:first-of-type{padding-top:40px}
+
+/* pager */
+.pager{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;padding:28px 0 8px;border-top:1px solid var(--line);margin-top:24px}
+.pager a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--paper);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--teal);transform:translateY(-2px)}
+.pager a small{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.pager a b{font-family:Fraunces,serif;font-size:1.1rem}
+.pager .next{text-align:right;align-items:flex-end}
+.pager .home{border-radius:999px;padding:12px 20px;flex-direction:row;align-items:center;font-weight:600;font-size:.9rem}
+.pager .ghost{visibility:hidden}
+
+/* video player (no overlays) */
+.vplayer{position:relative;border-radius:20px;overflow:hidden;background:#0b1218;aspect-ratio:16/9;box-shadow:0 18px 40px rgba(22,32,43,.16)}
+.vplayer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vplayer.playing video{object-fit:contain}
+.vplayer .pbtn{position:absolute;inset:0;display:grid;place-items:center;border:0;background:radial-gradient(circle at center,rgba(0,0,0,.05),rgba(0,0,0,.28));cursor:pointer}
+.vplayer .pbtn span{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--teal);display:grid;place-items:center;font-size:1.6rem;padding-left:5px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .2s}
+.vplayer .pbtn:hover span{transform:scale(1.08)}
+.vplayer.playing .pbtn{display:none}
+.vmeta{margin-top:14px}
+.vmeta .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--clay);font-weight:700}
+.vmeta b{display:block;font-family:Fraunces,serif;font-size:1.3rem;margin:4px 0}
+.vmeta p{color:var(--muted);font-size:.94rem}
+.vfeature{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;align-items:center;margin-bottom:56px}
+.vfeature.rev{grid-template-columns:1fr 1.45fr}
+.vfeature .side h3{font-size:1.8rem;margin:8px 0 12px}
+.vfeature .side p{color:var(--muted)}
+.dur{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:600;color:var(--ink-2);background:#efe9dd;padding:4px 10px;border-radius:999px}
+
+/* hero v3 */
+.collage .tile.t1 img{object-position:center 18%}
+.collage .badge{left:auto!important;right:4%!important;bottom:-2%!important}
+@media (max-width:480px){.collage .badge{right:0!important;bottom:-6%!important}}
+
+/* explore grid */
+.explore{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.xcard{position:relative;border-radius:20px;overflow:hidden;min-height:240px;text-decoration:none;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate;transition:transform .3s}
+.xcard:hover{transform:translateY(-4px)}
+.xcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.xcard:hover img{transform:scale(1.05)}
+.xcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,28,38,.05) 30%,rgba(15,28,38,.85))}
+.xcard .n{font-family:Fraunces,serif;font-size:.95rem;color:var(--gold)}
+.xcard h3{font-size:1.35rem;margin:2px 0 6px;color:#fff}
+.xcard p{font-size:.88rem;color:#dfe6ea}
+.xcard .go{margin-top:10px;font-size:.84rem;font-weight:600}
+
+/* watch row on home */
+.watch{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.wcard{text-decoration:none;color:inherit}
+.wcard .th{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.wcard .th img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.wcard:hover .th img{transform:scale(1.05)}
+.wcard .th span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--teal);display:grid;place-items:center;padding-left:4px}
+.wcard b{display:block;font-family:Fraunces,serif;font-size:1.1rem;margin-top:12px}
+.wcard small{color:var(--muted);font-size:.85rem}
+
+/* photo mosaics */
+.mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:12px;margin:8px 0 48px}
+.mosaic figure{position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;margin:0}
+.mosaic figure:first-child{grid-row:1/3}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;font-size:.8rem}
+.fig{position:relative;border-radius:18px;overflow:hidden;margin:0;cursor:zoom-in}
+.fig img{width:100%;display:block}
+.fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;font-size:.82rem}
+
+/* equity data */
+.datarow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.datum{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.datum b{font-family:Fraunces,serif;font-size:1.9rem;color:var(--clay);display:block;line-height:1}
+.datum span{font-size:.82rem;color:var(--muted);display:block;margin-top:6px;line-height:1.4}
+.award-nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.award-nums span{font-size:.78rem;font-weight:600;background:var(--teal-soft);color:var(--teal);padding:5px 11px;border-radius:999px}
+
+/* global photo */
+.globe-left{display:flex;flex-direction:column;gap:16px}
+
+/* gallery video tiles: no labels */
+.m video{display:block}
+.m.vid::after{content:"";position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230e5d62'/%3E%3C/svg%3E") center/16px no-repeat;transition:opacity .2s}
+.m.vid:hover::after{opacity:0}
+.gfilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.m.hide{display:none}
+
+.contact-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:stretch}
+.contact-wrap .fig{height:100%}
+.contact-wrap .fig img{height:100%;object-fit:cover}
+
+@media (max-width:980px){
+  .explore,.watch{grid-template-columns:1fr 1fr}
+  .vfeature,.vfeature.rev,.contact-wrap{grid-template-columns:1fr}
+  .vfeature.rev .side{order:2}
+}
+@media (max-width:820px){
+  .tabsbar ul{padding-left:16px;padding-right:16px}
+  .nav .right a{display:none}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}
+  .mosaic figure:first-child{grid-row:auto;grid-column:1/3}
+  .datarow{grid-template-columns:1fr}
+  .phead{padding-top:36px}
+}
+@media (max-width:600px){
+  .explore,.watch{grid-template-columns:1fr}
+  .pager{grid-template-columns:1fr 1fr}
+  .pager .home{grid-column:1/3;grid-row:1;justify-content:center}
+}
+/* v3 fixes */
+.phead{padding-left:24px!important;padding-right:24px!important}
+.split{align-items:start}
+.roles{align-content:start}
+.xcard::after{background:linear-gradient(180deg,rgba(15,28,38,.1) 20%,rgba(15,28,38,.92) 85%)}
+.xcard h3,.xcard p{text-shadow:0 1px 8px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
 <header id="hdr">
   <div class="wrap nav">
-    <a href="#top" class="brand">L. Delgado-Cruzata<span>.</span></a>
-    <button class="menu-btn" aria-label="Open menu" id="menuBtn">☰</button>
-    <ul class="links" id="links">
-      <li><a href="#research">Research</a></li>
-      <li><a href="#global">Global</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#equity">STEM Equity</a></li>
-      <li><a href="#students">Students</a></li>
-      <li><a href="#gallery">In Action</a></li>
-      <li><a href="#leadership">Leadership</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <a href="#/home" class="brand">L. Delgado-Cruzata<span>.</span></a>
+    <div class="right"><a href="#/contact">Get in touch</a></div>
   </div>
+  <nav class="tabsbar" aria-label="Sections"><ul id="links">
+    <li><a href="#/home" data-route="home">Home</a></li>
+    <li><a href="#/research" data-route="research">Research</a></li>
+    <li><a href="#/global" data-route="global">Global</a></li>
+    <li><a href="#/publications" data-route="publications">Publications</a></li>
+    <li><a href="#/equity" data-route="equity">STEM Equity</a></li>
+    <li><a href="#/students" data-route="students">Students</a></li>
+    <li><a href="#/gallery" data-route="gallery">Moments</a></li>
+    <li><a href="#/leadership" data-route="leadership">Leadership</a></li>
+    <li><a href="#/contact" data-route="contact">Contact</a></li>
+  </ul></nav>
 </header>
-
 <main id="top">
+<div class="page" id="pg-home" data-title="Home">
 
 <!-- ================= HERO ================= -->
 <div class="wrap hero">
@@ -398,19 +538,16 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
     <h1>Lissette Delgado&#8209;Cruzata, <em>PhD, MPH</em></h1>
     <p class="lead">Associate Professor of Molecular Biology at John Jay College of Criminal Justice (CUNY). She studies how epigenetic marks connect ancestry, environment and lifestyle to cancer and chronic disease, and she builds programs that widen who gets to do that science.</p>
     <div class="btns">
-      <a class="btn primary" href="#research">Explore her research →</a>
-      <a class="btn ghost" href="#publications">Publications</a>
+      <a class="btn primary" href="#/research">Explore her research →</a>
+      <a class="btn ghost" href="#/publications">Publications</a>
     </div>
   </div>
 
   <div class="collage rv" aria-label="Photos and video of Dr. Delgado-Cruzata">
-    <div class="tile t1">
-      <video src="media/hero-loop.mp4" poster="media/hero-loop.jpg" autoplay muted loop playsinline></video>
-      <span class="live">VOICES FACULTY MEETING</span>
-    </div>
-    <div class="tile t2"><img src="media/reunion/podium-speaking.jpg" alt="Dr. Delgado-Cruzata speaking at the 2026 Alumni Reunion"></div>
-    <div class="tile t3"><img src="media/reunion/award-with-student.jpg" alt="Dr. Delgado-Cruzata with a student at the award ceremony" style="object-position:center 20%"></div>
-    <div class="badge"><b>2026 Distinguished Faculty Award</b><small>John Jay College Alumni Association</small></div>
+    <div class="tile t1"><img src="media/photos/portrait-lab.jpg" alt="Dr. Lissette Delgado-Cruzata in her epigenetics lab"></div>
+    <div class="tile t2"><video src="media/video/lab-loop.mp4" poster="media/video/lab-loop.jpg" autoplay muted loop playsinline aria-label="Dr. Delgado-Cruzata in the teaching lab"></video></div>
+    <div class="tile t3"><img src="media/reunion/podium-speaking.jpg" alt="Dr. Delgado-Cruzata speaking at the 2026 Alumni Reunion"></div>
+    <a class="badge" href="#/leadership" style="text-decoration:none;color:inherit"><b>2026 Distinguished Faculty Award</b><small>John Jay College Alumni Association</small></a>
   </div>
 </div>
 
@@ -428,20 +565,22 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
   <span>DNA methylation</span><span class="dot">✦</span><span>Breast cancer disparities</span><span class="dot">✦</span><span>Genetic ancestry</span><span class="dot">✦</span><span>Rheumatoid arthritis</span><span class="dot">✦</span><span>Peer mentoring</span><span class="dot">✦</span><span>Culturally affirming teaching</span><span class="dot">✦</span><span>Havana → New York → Rio de Janeiro</span><span class="dot">✦</span>
 </div></div>
 
-<!-- ================= PILLARS ================= -->
-<section style="padding-bottom:40px">
+
+<section style="padding-top:64px;padding-bottom:40px">
   <div class="wrap">
-    <div class="pillars">
-      <a class="pillar rv" href="#research"><div class="ic">🧬</div><h3>Cancer & chronic disease</h3><p>Epigenetic biomarkers of breast cancer, rheumatoid arthritis and other diseases in minority populations.</p><span class="go">Research →</span></a>
-      <a class="pillar rv" href="#global"><div class="ic">🌎</div><h3>International collaboration</h3><p>Partnerships in Brazil and Serbia, and a career that began in Havana.</p><span class="go">Global work →</span></a>
-      <a class="pillar rv" href="#equity"><div class="ic">🔬</div><h3>Women & minorities in science</h3><p>Over a decade of funded work on who enters science and who stays.</p><span class="go">STEM equity →</span></a>
-      <a class="pillar rv" href="#leadership"><div class="ic">🏛️</div><h3>Leadership & service</h3><p>VOICES, FEMMS, college governance, peer review and service to her field.</p><span class="go">Leadership →</span></a>
+    <div class="sec-head rv"><div class="sec-num">✦</div><div><h2>Explore her work</h2><p>Each area has its own page. Pick one to start, and use the tabs above or the Home button to get back here at any time.</p></div></div>
+    <div class="explore">
+      <a class="xcard rv" href="#/research"><img src="media/photos/lab-team-1.jpg" alt="" loading="lazy"><span class="n">01</span><h3>Cancer & chronic disease</h3><p>Epigenetic biomarkers of breast cancer, rheumatoid arthritis and more.</p><span class="go">Research →</span></a>
+      <a class="xcard rv" href="#/global"><img src="media/photos/brazil-icb.jpg" alt="" loading="lazy" style="object-position:30% center"><span class="n">1A</span><h3>International collaboration</h3><p>Brazil, Serbia, and a career that began in Havana.</p><span class="go">Global work →</span></a>
+      <a class="xcard rv" href="#/publications"><img src="media/photos/poster-ra.jpg" alt="" loading="lazy" style="object-position:center 30%"><span class="n">≡</span><h3>Publications</h3><p>A searchable list of her papers and preprints.</p><span class="go">Publications →</span></a>
+      <a class="xcard rv" href="#/equity"><img src="media/video/equity-talk.jpg" alt="" loading="lazy"><span class="n">02</span><h3>Women & minorities in science</h3><p>VOICES, FEMMS and NSF-funded research on who stays in STEM.</p><span class="go">STEM equity →</span></a>
+      <a class="xcard rv" href="#/students"><img src="media/photos/prism-group-2.jpg" alt="" loading="lazy"><span class="n">03</span><h3>Work with students</h3><p>Lab mentees, awards and where they went next.</p><span class="go">Students →</span></a>
+      <a class="xcard rv" href="#/leadership"><img src="media/reunion/award-honorees.jpg" alt="" loading="lazy" style="object-position:center 25%"><span class="n">04</span><h3>Leadership & service</h3><p>Programs she leads, college governance and honors.</p><span class="go">Leadership →</span></a>
     </div>
   </div>
 </section>
-
 <!-- ================= JOURNEY ================= -->
-<section id="journey">
+<section id="journey" style="margin-top:40px">
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-num">✦</div>
@@ -468,6 +607,22 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
   </div>
 </section>
 
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="sec-num">▶</div><div><h2>Watch</h2><p>Hear from Dr. Delgado-Cruzata in her own words.</p></div></div>
+    <div class="watch">
+      <a class="wcard rv" href="#/research"><div class="th"><img src="media/video/dna-lab.jpg" alt="" loading="lazy"><span>▶</span></div><b>Inside the DNA lab</b><small>Research · 1 min</small></a>
+      <a class="wcard rv" href="#/equity"><div class="th"><img src="media/video/equity-talk.jpg" alt="" loading="lazy"><span>▶</span></div><b>Equity in Education</b><small>STEM equity · HSI STEM Hub talk, 5 min</small></a>
+      <a class="wcard rv" href="#/leadership"><div class="th"><img src="media/video/interview.jpg" alt="" loading="lazy"><span>▶</span></div><b>In conversation with Dr. Nelson Núñez Rodríguez</b><small>Leadership · HSI STEM Hub interview, 9 min</small></a>
+    </div>
+  </div>
+</section>
+
+
+</div>
+<div class="page" id="pg-research" data-title="Research">
+<div class="wrap phead"><div class="crumb"><a href="#/home">Home</a> / Research</div></div>
 <!-- ================= 01 RESEARCH ================= -->
 <section id="research">
   <div class="wrap">
@@ -479,6 +634,16 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
       </div>
     </div>
 
+
+    <div class="vfeature rv">
+      <div><div class="vplayer"><video src="media/video/dna-lab.mp4" poster="media/video/dna-lab.jpg" playsinline preload="none"></video><button class="pbtn" aria-label="Play: Inside John Jay's DNA lab"><span>▶</span></button></div></div>
+      <div class="side">
+        <span class="eyebrow">Watch · 1 min</span>
+        <h3>Inside John Jay's DNA lab</h3>
+        <p>A short John Jay College video in which Dr. Delgado-Cruzata introduces the college's DNA lab and the hands-on molecular work students do there.</p>
+        <span class="dur">Video by John Jay College</span>
+      </div>
+    </div>
     <div class="tabs rv" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-panel="p1">Breast cancer & ancestry</button>
       <button class="tab" role="tab" aria-selected="false" data-panel="p2">Rheumatoid arthritis</button>
@@ -521,6 +686,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
         <span class="eyebrow">ERA Study · Principal Investigator</span>
         <h3>Epigenetic signatures of rheumatoid arthritis</h3>
         <p>Through the Epigenetics of Rheumatoid Arthritis (ERA) study, which she leads as PI, her team looks for epigenetic biomarkers of rheumatoid arthritis in minority populations. They measure methylation of the DUSP22 gene promoter in cell-free DNA from blood plasma, a minimally invasive approach, and link it to joint damage, neuropathic pain and treatment. Many co-authors are John Jay undergraduates.</p>
+        <figure class="fig zoom" data-full="media/photos/poster-ra.jpg" style="margin-top:20px;max-width:320px"><img src="media/photos/poster-ra.jpg" alt="Dr. Delgado-Cruzata with a student researcher at her poster on rheumatoid arthritis disparities" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;object-position:center 35%"><figcaption>With a student presenting research on RA disparities among Latinx patients</figcaption></figure>
         <div class="chips"><span class="chip">Cell-free DNA</span><span class="chip">DUSP22</span><span class="chip">Methotrexate</span><span class="chip">Hispanic patients</span><span class="chip">Student co-authors</span></div>
       </div>
       <div class="lists">
@@ -596,9 +762,21 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
         <button class="seepubs" data-filter="env">See these papers →</button>
       </div>
     </div>
+    <div class="mosaic rv" style="margin-top:44px">
+      <figure class="zoom" data-full="media/photos/lab-team-1.jpg"><img src="media/photos/lab-team-1.jpg" alt="Students working in Dr. Delgado-Cruzata's lab" loading="lazy"><figcaption>Her research students at work in the lab</figcaption></figure>
+      <figure class="zoom" data-full="media/photos/epigenetic-lab-duo.jpg"><img src="media/photos/epigenetic-lab-duo.jpg" alt="Dr. Delgado-Cruzata with a colleague in the Epigenetic Lab" loading="lazy" style="object-position:70% center"><figcaption>In the Epigenetic Lab</figcaption></figure>
+      <figure class="zoom" data-full="media/photos/lab-tablet.jpg"><img src="media/photos/lab-tablet.jpg" alt="Reviewing results with a student" loading="lazy"><figcaption>Reviewing results with a student</figcaption></figure>
+      <figure class="zoom" data-full="media/photos/coats-outside.jpg"><img src="media/photos/coats-outside.jpg" alt="Dr. Delgado-Cruzata and a colleague in Epigenetic Lab coats" loading="lazy" style="object-position:center 30%"><figcaption>Epigenetic Lab, John Jay College</figcaption></figure>
+      <figure class="zoom" data-full="media/photos/lab-team-2.jpg"><img src="media/photos/lab-team-2.jpg" alt="Lab team at the bench" loading="lazy"><figcaption>At the bench</figcaption></figure>
+    </div>
   </div>
 </section>
 
+
+<div class="wrap"><nav class="pager"><a class="prev ghost"></a><a class="home" href="#/home">⌂ Home</a><a class="next" href="#/global"><small>Next →</small><b>Global</b></a></nav></div>
+</div>
+<div class="page" id="pg-global" data-title="Global">
+<div class="wrap phead"><div class="crumb"><a href="#/home">Home</a> / Global</div></div>
 <!-- ================= 01A GLOBAL ================= -->
 <section id="global">
   <div class="wrap">
@@ -611,6 +789,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
     </div>
 
     <div class="globe-wrap">
+      <div class="globe-left">
       <div class="mapbox rv">
         <svg viewBox="0 0 900 600" role="img" aria-label="Map of collaborations connecting New York with Rio de Janeiro, Serbia and Havana">
           <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#2a4556"/></pattern></defs>
@@ -625,6 +804,8 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
           <g class="pin" data-place="rs" transform="translate(779 89)"><circle class="halo" r="10"/><circle r="7" fill="#d7a441"/><text x="-90" y="-16">Serbia</text><text class="sub" x="-150" y="30">Twin epigenetics studies</text></g>
           <g class="pin" data-place="cu" transform="translate(166 221)"><circle r="6" fill="#93a4b0"/><text x="-82" y="22" style="fill:#c9d3da">Havana</text><text class="sub" x="-118" y="38">Where it began</text></g>
         </svg>
+      </div>
+      <figure class="fig zoom rv" data-full="media/photos/brazil-icb.jpg"><img src="media/photos/brazil-icb.jpg" alt="Dr. Delgado-Cruzata at the Instituto de Ciências Biológicas in Brazil" loading="lazy"><figcaption>At the Instituto de Ciências Biológicas, Brazil</figcaption></figure>
       </div>
 
       <div class="places">
@@ -655,6 +836,11 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
   </div>
 </section>
 
+
+<div class="wrap"><nav class="pager"><a class="prev" href="#/research"><small>← Previous</small><b>Research</b></a><a class="home" href="#/home">⌂ Home</a><a class="next" href="#/publications"><small>Next →</small><b>Publications</b></a></nav></div>
+</div>
+<div class="page" id="pg-publications" data-title="Publications">
+<div class="wrap phead"><div class="crumb"><a href="#/home">Home</a> / Publications</div></div>
 <!-- ================= PUBLICATIONS ================= -->
 <section id="publications">
   <div class="wrap">
@@ -682,6 +868,11 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
   </div>
 </section>
 
+
+<div class="wrap"><nav class="pager"><a class="prev" href="#/global"><small>← Previous</small><b>Global</b></a><a class="home" href="#/home">⌂ Home</a><a class="next" href="#/equity"><small>Next →</small><b>STEM Equity</b></a></nav></div>
+</div>
+<div class="page" id="pg-equity" data-title="STEM Equity">
+<div class="wrap phead"><div class="crumb"><a href="#/home">Home</a> / STEM Equity</div></div>
 <!-- ================= 02 STEM EQUITY ================= -->
 <section id="equity">
   <div class="wrap">
@@ -693,12 +884,27 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
       </div>
     </div>
 
+
+    <div class="vfeature rv">
+      <div><div class="vplayer"><video src="media/video/equity-talk.mp4" poster="media/video/equity-talk.jpg" playsinline preload="none"></video><button class="pbtn" aria-label="Play: Equity in Education talk"><span>▶</span></button></div></div>
+      <div class="side">
+        <span class="eyebrow">Watch · HSI STEM Hub · March 22, 2024</span>
+        <h3>Equity in Education</h3>
+        <p>In this lightning talk she lays out John Jay's "leaky pipeline": students who arrive ready and committed to science leave science majors at uneven rates. She then explains the multilevel approach her team built to keep first-year students in STEM.</p>
+        <div class="datarow">
+          <div class="datum"><b>−49%</b><span>Drop from STEM enrollment to the sophomore class (2017–19 cohorts)</span></div>
+          <div class="datum"><b>39%</b><span>Latinas in STEM who changed to non-science majors</span></div>
+          <div class="datum"><b>2</b><span>NSF HSI STEM awards behind the response</span></div>
+        </div>
+        <div class="award-nums"><span>VOICES · NSF #2150423 (Track 1 Pilot)</span><span>Pre-College Program · NSF #2345273 (Track 2)</span></div>
+      </div>
+    </div>
     <div class="etl rv">
       <div><b>2014</b><span>CUNY Diversity Project grant: a support network for minority women in science</span></div>
       <div><b>2015–20</b><span>Co-PD, NIEHS R25 program to diversify environmental health sciences</span></div>
       <div><b>2016–18</b><span>ASCB Linkage Fellow: research experiences for minority students in the new Cell & Molecular Biology major</span></div>
       <div><b>2020</b><span>Launches FEMMS peer mentoring for first-year women in science</span></div>
-      <div><b>2023</b><span>$200K NSF grant to make introductory science courses culturally affirming and anti-racist</span></div>
+      <div><b>2023</b><span>$200K NSF pilot (#2150423) to make introductory science courses culturally affirming: the start of VOICES</span></div>
       <div class="hl"><b>2024</b><span>PI, ~$500K NSF HSI grant for STEM retention and degree completion</span></div>
     </div>
 
@@ -710,10 +916,8 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
           <p>An NSF-funded initiative that trains STEM faculty to build classroom activities around students' own experiences, communities and identities, aimed at Black, Brown, first-generation and underserved students. The activities are published so faculty at other institutions can adapt them.</p>
           <p style="margin-top:14px"><a href="https://stemvoices.commons.gc.cuny.edu/" target="_blank" rel="noopener"><b>Visit the VOICES site ↗</b></a></p>
         </div>
-        <div class="vid">
-          <video id="v1" src="media/voices-talk.mp4" poster="media/voices-talk.jpg" playsinline preload="none"></video>
-          <button class="play" data-video="v1" aria-label="Play video"><span>▶</span></button>
-          <span class="cap">Leading a VOICES faculty meeting</span>
+        <div class="vid" style="padding:0">
+          <video src="media/voices-talk.mp4" poster="media/voices-talk.jpg" autoplay muted loop playsinline aria-label="Dr. Delgado-Cruzata leading a VOICES faculty meeting"></video>
         </div>
       </div>
 
@@ -740,11 +944,13 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
       <div class="card rv">
         <span class="tag">Talks</span>
         <h3>Speaking on Latinas and women in STEM</h3>
+        <figure class="fig zoom" data-full="media/photos/speaking-mic.jpg" style="margin:12px 0 4px;max-height:260px"><img src="media/photos/speaking-mic.jpg" alt="Dr. Delgado-Cruzata speaking to an audience" loading="lazy" style="height:260px;object-fit:cover;object-position:center 20%"></figure>
         <ul class="talks">
           <li><b>Keynote:</b> "Successes and challenges of a Latinx scientist: a personal trajectory into epigenetic research," 3rd Annual Dr. Dale Blackstock Lecture, SUNY Downstate, 2019</li>
           <li>"Personal Perspectives: Voices of STEM Latinas," NSF INCLUDES Symposium, UT Rio Grande Valley, 2019</li>
           <li>Mentor, Creating a Community for Women Graduate Students in STEM, CUNY Graduate Center, 2018</li>
           <li>"Minority Women in STEM: The Road Ahead," University of Connecticut, 2016</li>
+          <li>"Equity in Education," HSI STEM Hub, 2024 (video above)</li>
           <li>CUNY Faculty Diversity & Inclusion Conference, 2021 · Understanding Interventions Conference, 2023</li>
         </ul>
       </div>
@@ -752,8 +958,13 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
   </div>
 </section>
 
+
+<div class="wrap"><nav class="pager"><a class="prev" href="#/publications"><small>← Previous</small><b>Publications</b></a><a class="home" href="#/home">⌂ Home</a><a class="next" href="#/students"><small>Next →</small><b>Students</b></a></nav></div>
+</div>
+<div class="page" id="pg-students" data-title="Students">
+<div class="wrap phead"><div class="crumb"><a href="#/home">Home</a> / Students</div></div>
 <!-- ================= 03 STUDENTS ================= -->
-<section id="students" style="padding-top:20px">
+<section id="students">
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-num">03</div>
@@ -761,6 +972,13 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
         <h2>Work with students</h2>
         <p>She brings undergraduates, most of them women and students from underrepresented groups, into real research. They present at national conferences, network with scientists and go on to graduate school. Her recent mentees are now in doctoral programs at:</p>
       </div>
+    </div>
+    <div class="mosaic rv">
+      <figure class="zoom" data-full="media/photos/lab-mentoring.jpg"><img src="media/photos/lab-mentoring.jpg" alt="Dr. Delgado-Cruzata with her student research team in the lab" loading="lazy" style="object-position:center 40%"><figcaption>With her PRISM research team in the lab</figcaption></figure>
+      <figure class="zoom" data-full="media/photos/prism-group-1.jpg"><img src="media/photos/prism-group-1.jpg" alt="Research team posing in lab coats" loading="lazy"><figcaption>Her PRISM research students</figcaption></figure>
+      <figure class="zoom" data-full="media/photos/lab-tablet.jpg"><img src="media/photos/lab-tablet.jpg" alt="Reviewing data with a student" loading="lazy" style="object-position:30% center"><figcaption>One-on-one mentoring</figcaption></figure>
+      <figure class="zoom" data-full="media/photos/poster-ra.jpg"><img src="media/photos/poster-ra.jpg" alt="With a student at a research poster" loading="lazy" style="object-position:center 30%"><figcaption>Undergraduate research day</figcaption></figure>
+      <figure class="zoom" data-full="media/photos/lab-team-2.jpg"><img src="media/photos/lab-team-2.jpg" alt="Students at work in the lab" loading="lazy"><figcaption>Hands-on bench work</figcaption></figure>
     </div>
     <div class="phd rv"><span>Princeton</span><span>Stanford</span><span>Cornell</span><span>Texas A&M</span><span>Rutgers</span><span>Duke</span></div>
 
@@ -787,50 +1005,67 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
   </div>
 </section>
 
+
+<div class="wrap"><nav class="pager"><a class="prev" href="#/equity"><small>← Previous</small><b>STEM Equity</b></a><a class="home" href="#/home">⌂ Home</a><a class="next" href="#/gallery"><small>Next →</small><b>Moments</b></a></nav></div>
+</div>
+<div class="page" id="pg-gallery" data-title="Moments">
+<div class="wrap phead"><div class="crumb"><a href="#/home">Home</a> / Moments</div></div>
 <!-- ================= GALLERY ================= -->
-<section id="gallery">
+<section id="gallery" style="background:transparent">
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-num">✦</div>
       <div>
-        <h2>In action</h2>
-        <p>Meetings, classrooms, labs and celebrations. Hover over a video to play it, or tap any tile to open it full size.</p>
+        <h2>Moments</h2>
+        <p>Labs, classrooms, talks and celebrations. Hover over a video to play it, or tap any tile to open it full size.</p>
       </div>
     </div>
 
-    <div class="vduo" style="margin-bottom:28px">
-      <div class="rv">
-        <div class="yt" data-id="jUfvbYqNwsk" role="button" tabindex="0" aria-label="Play DNA lab video">
-          <div class="inner"><div class="play" style="position:static;background:none"><span>▶</span></div><h3>Inside the DNA lab</h3><p>Plays from YouTube</p></div>
-        </div>
-        <div class="meta"><b>Inside the DNA lab</b><span>Dr. Delgado-Cruzata walks through her lab and the work done there.</span></div>
-      </div>
-      <div class="rv">
-        <div class="yt" data-id="f0bDlWOpuWg" role="button" tabindex="0" aria-label="Play keynote lecture video" style="background:linear-gradient(135deg,var(--clay),var(--night))">
+    <div class="vfeature rv" style="margin-bottom:40px">
+      <div><div class="yt" data-id="f0bDlWOpuWg" role="button" tabindex="0" aria-label="Play keynote lecture video" style="background:linear-gradient(135deg,var(--clay),var(--night));border-radius:20px">
           <div class="inner"><div class="play" style="position:static;background:none"><span>▶</span></div><h3>Keynote: A Latinx scientist's path into epigenetics</h3><p>Plays from YouTube</p></div>
-        </div>
-        <div class="meta"><b>3rd Annual Dr. Dale Blackstock Lecture</b><span>Her keynote on the successes and challenges of her path as a Latinx scientist.</span></div>
-      </div>
+        </div></div>
+      <div class="side"><span class="eyebrow">Watch · Keynote, 2019</span><h3>3rd Annual Dr. Dale Blackstock Lecture</h3><p>Her keynote at SUNY Downstate on the successes and challenges of her path as a Latinx scientist into epigenetic research.</p></div>
     </div>
 
-    <div class="masonry">
-      <div class="m rv" data-full="media/reunion/podium-speaking-2.jpg"><img src="media/reunion/podium-speaking-2.jpg" alt="Accepting the Distinguished Faculty Award at the podium" loading="lazy"><div class="lbl">Accepting the Distinguished Faculty Award · Oct 2026</div></div>
-      <div class="m rv" data-video="media/voices-talk-2.mp4"><video src="media/voices-talk-2.mp4" poster="media/voices-talk-2.jpg" muted loop playsinline preload="none"></video><div class="lbl">▶ Sharing goals for Spring 2025</div></div>
-      <div class="m rv" data-full="media/reunion/award-with-student.jpg"><img src="media/reunion/award-with-student.jpg" alt="With a student holding the award" loading="lazy"><div class="lbl">Sharing the moment with a student</div></div>
-      <div class="m rv" data-full="media/teaching-1-wide.jpg"><img src="media/teaching-1.jpg" alt="Speaking at a VOICES meeting" loading="lazy"><div class="lbl">VOICES faculty meeting · Fall 2024</div></div>
-      <div class="m rv" data-full="media/reunion/award-trophy.jpg"><img src="media/reunion/award-trophy.jpg" alt="The Distinguished Faculty Award trophy engraved with her name" loading="lazy"><div class="lbl">Distinguished Faculty Award</div></div>
-      <div class="m rv" data-full="media/reunion/talking-with-guests.jpg"><img src="media/reunion/talking-with-guests.jpg" alt="In conversation at the reunion" loading="lazy"><div class="lbl">In conversation at the reunion</div></div>
-      <div class="m rv" data-video="media/voices-talk.mp4"><video src="media/voices-talk.mp4" poster="media/voices-talk.jpg" muted loop playsinline preload="none"></video><div class="lbl">▶ Faculty development in action</div></div>
-      <div class="m rv" data-full="media/reunion/award-greeting-student.jpg"><img src="media/reunion/award-greeting-student.jpg" alt="Greeting a student on stage" loading="lazy"><div class="lbl">Greeting a student on stage</div></div>
-      <div class="m rv" data-full="media/reunion/reunion-portrait.jpg"><img src="media/reunion/reunion-portrait.jpg" alt="Smiling at the reunion dinner" loading="lazy"><div class="lbl">2026 Alumni Reunion</div></div>
-      <div class="m rv" data-full="media/teaching-2-wide.jpg"><img src="media/teaching-2.jpg" alt="Leading a discussion with faculty" loading="lazy"><div class="lbl">Training talk on student assets & inclusion</div></div>
-      <div class="m rv" data-full="media/reunion/listening.jpg"><img src="media/reunion/listening.jpg" alt="Listening during the ceremony" loading="lazy"><div class="lbl">At the 2026 Alumni Reunion</div></div>
-      <div class="m ph rv" style="min-height:220px"><div><b>Fieldwork · Brazil</b>INCA research center, Rio de Janeiro</div></div>
-      <div class="m ph rv"><div><b>Lab photo</b>Students at the bench in her lab</div></div>
+    <div class="gfilter rv">
+      <button class="pf on" data-g="all">All</button><button class="pf" data-g="lab">Lab & students</button><button class="pf" data-g="talks">Talks & teaching</button><button class="pf" data-g="honors">Honors</button><button class="pf" data-g="global">Global</button>
+    </div>
+    <div class="masonry" id="masonry">
+      <div class="m rv" data-g="lab" data-full="media/photos/lab-mentoring.jpg"><img src="media/photos/lab-mentoring.jpg" alt="With her research team in the lab" loading="lazy"><div class="lbl">With her research team in the lab</div></div>
+      <div class="m rv" data-g="honors" data-full="media/reunion/podium-speaking-2.jpg"><img src="media/reunion/podium-speaking-2.jpg" alt="Accepting the Distinguished Faculty Award" loading="lazy"><div class="lbl">Accepting the Distinguished Faculty Award · Oct 2026</div></div>
+      <div class="m vid rv" data-g="lab" data-video="media/video/lab-loop.mp4"><video src="media/video/lab-loop.mp4" poster="media/video/lab-loop.jpg" muted loop playsinline preload="none" aria-label="In the teaching lab"></video></div>
+      <div class="m rv" data-g="global" data-full="media/photos/brazil-icb.jpg"><img src="media/photos/brazil-icb.jpg" alt="At the Instituto de Ciências Biológicas in Brazil" loading="lazy"><div class="lbl">Instituto de Ciências Biológicas, Brazil</div></div>
+      <div class="m rv" data-g="honors" data-full="media/photos/latinas-honorees.jpg"><img src="media/photos/latinas-honorees.jpg" alt="Honorees on stage at the Latinas in Higher Education Conference" loading="lazy"><div class="lbl">Honored at the Latinas in Higher Education Conference, Bronx Community College</div></div>
+      <div class="m rv" data-g="lab" data-full="media/photos/epigenetic-lab-duo.jpg"><img src="media/photos/portrait-lab.jpg" alt="Portrait in the Epigenetic Lab" loading="lazy"><div class="lbl">In the Epigenetic Lab</div></div>
+      <div class="m vid rv" data-g="talks" data-video="media/voices-talk-2.mp4"><video src="media/voices-talk-2.mp4" poster="media/voices-talk-2.jpg" muted loop playsinline preload="none" aria-label="Leading a VOICES faculty meeting"></video></div>
+      <div class="m rv" data-g="lab" data-full="media/photos/prism-group-2.jpg"><img src="media/photos/prism-group-2.jpg" alt="Her research team in lab coats" loading="lazy"><div class="lbl">Her PRISM research students</div></div>
+      <div class="m rv" data-g="honors" data-full="media/reunion/award-with-student.jpg"><img src="media/reunion/award-with-student.jpg" alt="With a student holding the award" loading="lazy"><div class="lbl">Sharing the moment with a student</div></div>
+      <div class="m rv" data-g="talks" data-full="media/photos/speaking-mic.jpg"><img src="media/photos/speaking-mic.jpg" alt="Speaking to an audience" loading="lazy" style="object-position:center 20%"><div class="lbl">Speaking with students and colleagues</div></div>
+      <div class="m rv" data-g="lab" data-full="media/photos/coats-outside.jpg"><img src="media/photos/coats-outside.jpg" alt="In Epigenetic Lab coats outside John Jay" loading="lazy"><div class="lbl">Epigenetic Lab, John Jay College</div></div>
+      <div class="m rv" data-g="talks" data-full="media/teaching-1-wide.jpg"><img src="media/teaching-1.jpg" alt="Speaking at a VOICES meeting" loading="lazy"><div class="lbl">VOICES faculty meeting · Fall 2024</div></div>
+      <div class="m rv" data-g="honors" data-full="media/reunion/award-trophy.jpg"><img src="media/reunion/award-trophy.jpg" alt="The Distinguished Faculty Award trophy" loading="lazy"><div class="lbl">Distinguished Faculty Award</div></div>
+      <div class="m rv" data-g="lab" data-full="media/photos/lab-team-1.jpg"><img src="media/photos/lab-team-1.jpg" alt="Students working in the lab" loading="lazy"><div class="lbl">Students at work in her lab</div></div>
+      <div class="m vid rv" data-g="talks" data-video="media/hero-loop.mp4"><video src="media/hero-loop.mp4" poster="media/hero-loop.jpg" muted loop playsinline preload="none" aria-label="Speaking at a VOICES faculty meeting"></video></div>
+      <div class="m rv" data-g="honors" data-full="media/photos/latinas-stage.jpg"><img src="media/photos/latinas-stage.jpg" alt="On stage at the Latinas in Higher Education Conference" loading="lazy"><div class="lbl">Latinas in Higher Education Conference</div></div>
+      <div class="m rv" data-g="honors" data-full="media/reunion/talking-with-guests.jpg"><img src="media/reunion/talking-with-guests.jpg" alt="In conversation at the reunion" loading="lazy"><div class="lbl">In conversation at the 2026 Alumni Reunion</div></div>
+      <div class="m rv" data-g="lab" data-full="media/photos/poster-ra.jpg"><img src="media/photos/poster-ra.jpg" alt="With a student at a research poster" loading="lazy"><div class="lbl">Undergraduate research day</div></div>
+      <div class="m rv" data-g="talks" data-full="media/teaching-2-wide.jpg"><img src="media/teaching-2.jpg" alt="Leading a discussion with faculty" loading="lazy"><div class="lbl">Training talk on student assets & inclusion</div></div>
+      <div class="m rv" data-g="honors" data-full="media/reunion/award-greeting-student.jpg"><img src="media/reunion/award-greeting-student.jpg" alt="Greeting a student on stage" loading="lazy"><div class="lbl">Greeting a student on stage</div></div>
+      <div class="m rv" data-g="lab" data-full="media/photos/prism-group-1.jpg"><img src="media/photos/prism-group-1.jpg" alt="Research team portrait" loading="lazy"><div class="lbl">Her research team</div></div>
+      <div class="m vid rv" data-g="talks" data-video="media/voices-talk.mp4"><video src="media/voices-talk.mp4" poster="media/voices-talk.jpg" muted loop playsinline preload="none" aria-label="Faculty development meeting"></video></div>
+      <div class="m rv" data-g="honors" data-full="media/reunion/reunion-portrait.jpg"><img src="media/reunion/reunion-portrait.jpg" alt="At the reunion dinner" loading="lazy"><div class="lbl">2026 Alumni Reunion</div></div>
+      <div class="m rv" data-g="lab" data-full="media/photos/lab-team-2.jpg"><img src="media/photos/lab-team-2.jpg" alt="Students at the bench" loading="lazy"><div class="lbl">Hands-on bench work</div></div>
+      <div class="m rv" data-g="honors" data-full="media/reunion/listening.jpg"><img src="media/reunion/listening.jpg" alt="At the ceremony" loading="lazy"><div class="lbl">At the 2026 Alumni Reunion</div></div>
     </div>
   </div>
 </section>
 
+
+<div class="wrap"><nav class="pager"><a class="prev" href="#/students"><small>← Previous</small><b>Students</b></a><a class="home" href="#/home">⌂ Home</a><a class="next" href="#/leadership"><small>Next →</small><b>Leadership</b></a></nav></div>
+</div>
+<div class="page" id="pg-leadership" data-title="Leadership">
+<div class="wrap phead"><div class="crumb"><a href="#/home">Home</a> / Leadership</div></div>
 <!-- ================= 04 LEADERSHIP ================= -->
 <section id="leadership">
   <div class="wrap">
@@ -854,6 +1089,15 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
         <p>Her work inside and outside John Jay: leading programs, governing the college, shaping curriculum and serving her scientific field.</p>
       </div>
     </div>
+
+    <div class="vfeature rv">
+      <div><div class="vplayer"><video src="media/video/interview.mp4" poster="media/video/interview.jpg" playsinline preload="none"></video><button class="pbtn" aria-label="Play: Interview with Dr. Nelson Núñez Rodríguez"><span>▶</span></button></div></div>
+      <div class="side">
+        <span class="eyebrow">Watch · HSI STEM Hub · 9 min</span>
+        <h3>In conversation with Dr. Nelson Núñez Rodríguez</h3>
+        <p>A conversation between Dr. Delgado-Cruzata and Dr. Nelson Núñez Rodríguez, recorded by the HSI STEM Hub, the NSF-supported network for STEM education at Hispanic-Serving Institutions.</p>
+      </div>
+    </div>
     <div class="lead-grid">
       <div class="roles rv">
         <div class="role"><div class="ic">◆</div><div><b>Project Lead, VOICES</b><span>NSF-funded faculty development for inclusive STEM teaching</span></div></div>
@@ -866,10 +1110,12 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
       </div>
 
       <div class="rv">
+        <figure class="fig zoom" data-full="media/photos/latinas-honorees.jpg" style="margin-bottom:24px"><img src="media/photos/latinas-honorees.jpg" alt="Dr. Delgado-Cruzata among the honorees at the Latinas in Higher Education Conference" loading="lazy"><figcaption>Among the honorees at CUNY's Latinas in Higher Education Conference, Bronx Community College</figcaption></figure>
         <h3 style="font-size:1.3rem;margin-bottom:20px">Honors</h3>
         <ul class="timeline">
           <li class="hl"><span class="when">2026</span><b>Distinguished Faculty Award</b><p>John Jay College Alumni Association</p></li>
           <li><span class="when">2025</span><b>Faculty Research & Scholarship Award</b><p>John Jay College</p></li>
+          <li><span class="when">Honoree</span><b>Latinas in Higher Education Conference</b><p>"Our Journey… Our Legacy," Bronx Community College, CUNY</p></li>
           <li class="hl"><span class="when">2021–22</span><b>Fulbright Scholar</b><p>Brazil's National Cancer Institute, Rio de Janeiro</p></li>
           <li><span class="when">2019</span><b>Outstanding Scholarly Mentoring Award</b><p>John Jay College</p></li>
           <li><span class="when">2017–18</span><b>Linkage Fellow</b><p>American Society for Cell Biology</p></li>
@@ -889,9 +1135,15 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
   </div>
 </section>
 
+
+<div class="wrap"><nav class="pager"><a class="prev" href="#/gallery"><small>← Previous</small><b>Moments</b></a><a class="home" href="#/home">⌂ Home</a><a class="next" href="#/contact"><small>Next →</small><b>Contact</b></a></nav></div>
+</div>
+<div class="page" id="pg-contact" data-title="Contact">
+<div class="wrap phead"><div class="crumb"><a href="#/home">Home</a> / Contact</div></div>
 <!-- ================= CONTACT ================= -->
-<section id="contact" style="padding-top:0">
+<section id="contact">
   <div class="wrap">
+    <div class="contact-wrap">
     <div class="contact rv">
       <div>
         <h2>Get in touch</h2>
@@ -904,14 +1156,18 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:.84rem;text-align:center
         <li><small>Elsewhere</small><a href="https://www.jjay.cuny.edu/faculty/lissette-delgado-cruzata" target="_blank" rel="noopener">Faculty profile</a> · <a href="https://stemvoices.commons.gc.cuny.edu/" target="_blank" rel="noopener">VOICES</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Delgado-Cruzata+L" target="_blank" rel="noopener">PubMed</a> · <a href="https://www.researchgate.net/profile/Lissette-Delgado-Cruzata" target="_blank" rel="noopener">ResearchGate</a></li>
       </ul>
     </div>
+    <figure class="fig rv"><img src="media/photos/coats-outside.jpg" alt="Dr. Delgado-Cruzata outside John Jay College" loading="lazy" style="object-position:center 25%"></figure>
+    </div>
   </div>
 </section>
+
+<div class="wrap"><nav class="pager"><a class="prev" href="#/leadership"><small>← Previous</small><b>Leadership</b></a><a class="home" href="#/home">⌂ Home</a><a class="next" href="#/home"><small>Back to start →</small><b>Home</b></a></nav></div>
+</div>
 </main>
 
-<footer>© <span id="y"></span> Lissette Delgado-Cruzata · John Jay College of Criminal Justice, CUNY<br><span style="font-size:.78rem">Reunion photographs: John Jay College 2026 Alumni Reunion</span></footer>
+<footer>© <span id="y"></span> Lissette Delgado-Cruzata · John Jay College of Criminal Justice, CUNY<br><span style="font-size:.78rem">Photographs courtesy of Dr. Delgado-Cruzata and the John Jay College 2026 Alumni Reunion · Videos: John Jay College and the HSI STEM Hub</span></footer>
 
 <div class="lightbox" id="lb" aria-hidden="true"><button aria-label="Close" id="lbClose">×</button><div id="lbBody"></div></div>
-
 <script>
 const PUBS=[
  {y:2026,s:'Preprint',t:'Peer Mentoring Supports Persistence of Urban First-Year STEM Female Students Attending a Public Hispanic Serving Institution During COVID-19',a:'<b>Delgado-Cruzata L</b>, Lau Y-T, Gale T',j:'Preprints.org',tg:['edu'],u:'https://doi.org/10.20944/preprints202603.0465.v1'},
@@ -954,18 +1210,12 @@ function renderPubs(){
 document.querySelectorAll('.pf').forEach(b=>b.onclick=()=>{pf=b.dataset.f;document.querySelectorAll('.pf').forEach(x=>x.classList.toggle('on',x===b));renderPubs()});
 document.getElementById('psearch').oninput=e=>{pq=e.target.value;renderPubs()};
 pmore.onclick=()=>{pall=true;renderPubs()};
-document.querySelectorAll('.seepubs').forEach(b=>b.onclick=()=>{const t=document.querySelector('.pf[data-f="'+b.dataset.filter+'"]');t.click();document.getElementById('publications').scrollIntoView({behavior:'smooth'})});
+document.querySelectorAll('.seepubs').forEach(b=>b.onclick=()=>{const t=document.querySelector('.pf[data-f="'+b.dataset.filter+'"]');t.click();location.hash='#/publications'});
 renderPubs();
 
 document.getElementById('y').textContent=new Date().getFullYear();
 const hdr=document.getElementById('hdr'),links=document.getElementById('links');
-document.getElementById('menuBtn').onclick=()=>links.classList.toggle('open');
-links.addEventListener('click',()=>links.classList.remove('open'));
 addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
-const navAs=[...links.querySelectorAll('a')];
-const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navAs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-navAs.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&secObs.observe(s)});
-
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
   e.target.querySelectorAll('[data-count]').forEach(n=>{const end=+n.dataset.count,t0=performance.now();
     const step=t=>{const p=Math.min((t-t0)/1400,1);n.textContent=Math.round(end*(1-Math.pow(1-p,3)));p<1&&requestAnimationFrame(step)};requestAnimationFrame(step)});
@@ -984,7 +1234,8 @@ function selectPlace(k){document.querySelectorAll('.place').forEach(p=>p.classLi
 document.querySelectorAll('.pin').forEach(p=>p.addEventListener('click',()=>{selectPlace(p.dataset.place);const c=document.querySelector('.place[data-place="'+p.dataset.place+'"]');if(innerWidth<980)c.scrollIntoView({behavior:'smooth',block:'center'})}));
 document.querySelectorAll('.place').forEach(p=>p.addEventListener('click',()=>selectPlace(p.dataset.place)));
 
-document.querySelectorAll('button.play[data-video]').forEach(b=>b.onclick=()=>{const v=document.getElementById(b.dataset.video);v.controls=true;v.play();b.classList.add('hidden')});
+document.querySelectorAll('.vplayer').forEach(p=>{const v=p.querySelector('video'),b=p.querySelector('.pbtn');
+  b.onclick=()=>{document.querySelectorAll('.vplayer video').forEach(o=>{if(o!==v)o.pause()});v.controls=true;p.classList.add('playing');v.play()};});
 
 const lb=document.getElementById('lb'),lbBody=document.getElementById('lbBody');
 function closeLb(){lb.classList.remove('open');lbBody.innerHTML='';}
@@ -992,17 +1243,36 @@ function openLb(html){lbBody.innerHTML=html;lb.classList.add('open');}
 document.getElementById('lbClose').onclick=closeLb;
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+document.querySelectorAll('.gfilter .pf').forEach(b=>b.onclick=()=>{document.querySelectorAll('.gfilter .pf').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#masonry .m').forEach(m=>m.classList.toggle('hide',b.dataset.g!=='all'&&m.dataset.g!==b.dataset.g))});
 document.querySelectorAll('.m:not(.ph)').forEach(m=>{
   const v=m.querySelector('video');
   if(v){m.addEventListener('mouseenter',()=>v.play().catch(()=>{}));m.addEventListener('mouseleave',()=>v.pause());}
   m.addEventListener('click',()=>openLb(m.dataset.video?'<video src="'+m.dataset.video+'" controls autoplay playsinline></video>':'<img src="'+m.dataset.full+'" alt="">'));
 });
-document.querySelectorAll('.zoom,.award .imgs img').forEach(el=>el.addEventListener('click',()=>openLb('<img src="'+el.dataset.full+'" alt="">')));
+document.querySelectorAll('.zoom,.award .imgs img,.mosaic figure').forEach(el=>el.addEventListener('click',()=>openLb('<img src="'+el.dataset.full+'" alt="">')));
 
 document.querySelectorAll('.yt').forEach(yt=>{
   const load=()=>{if(yt.querySelector('iframe'))return;yt.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yt.dataset.id+'?autoplay=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'};
   yt.onclick=load;yt.onkeydown=e=>{if(e.key==='Enter')load()};
 });
+
+// ---------- tab router ----------
+const ROUTES=[...document.querySelectorAll('.page')].map(p=>p.id.slice(3));
+function route(){
+  let h=location.hash.replace(/^#\/?/,'');
+  if(!ROUTES.includes(h)) h='home';
+  document.querySelectorAll('.page').forEach(p=>{const on=p.id==='pg-'+h;
+    if(!on&&p.classList.contains('on')){p.querySelectorAll('video').forEach(v=>{if(!v.autoplay)v.pause()})}
+    p.classList.toggle('on',on)});
+  document.querySelectorAll('#links a').forEach(a=>{const on=a.dataset.route===h;a.classList.toggle('active',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});
+  const pg=document.getElementById('pg-'+h);
+  document.title=(h==='home'?'':pg.dataset.title+' · ')+'Dr. Lissette Delgado-Cruzata';
+  window.scrollTo({top:0,behavior:'instant'});
+  pg.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+  pg.querySelectorAll('video[autoplay]').forEach(v=>v.play().catch(()=>{}));
+}
+addEventListener('hashchange',route);
+route();
 </script>
 </body>
 </html>
